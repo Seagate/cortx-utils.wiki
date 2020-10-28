@@ -1,4 +1,3 @@
-# Validation Framework
 ## Overview
 Validation Framework offers an infrastructure and collection of checks for various things in the system. While performing activities on the system, these simple checks can be invoked to ensure that preconditions are met before any operation is performed on the system. The checks include the following 
 * Network Connectivity 
@@ -22,6 +21,6 @@ $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 ## Validation Framework Python API
 Below are the list of validation classes and interfaces. 
 * v_network.NetworkV
-** validate_connectivity(ip_list) 
+validate_connectivity(ip_list) 
 
 
