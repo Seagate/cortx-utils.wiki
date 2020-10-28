@@ -38,7 +38,7 @@ NetworkV().validate(['connectivity', ip1, ip2])
 * validate(args)
 #### Usage
 ```
-ConsulV().validate(['service', 'localhost', '8500'])
+ConsulV().validate(['service', <hostname/ip>, <port>])
 ```
 E.g.:
 ```python
