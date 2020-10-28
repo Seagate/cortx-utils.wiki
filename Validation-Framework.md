@@ -20,7 +20,7 @@ $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 
 ## Validation Framework Python API
 Below are the list of validation classes and interfaces. 
-* v_network.NetworkV
-validate_connectivity(ip_list) 
+###  v_network.NetworkV
+* validate_connectivity(ip_list) 
 
 
