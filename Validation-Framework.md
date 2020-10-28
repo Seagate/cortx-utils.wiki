@@ -20,7 +20,30 @@ $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 
 ## Validation Framework Python API
 Below are the list of validation classes and interfaces. 
-###  v_network.NetworkV
-* validate_connectivity(ip_list) 
+###  utils.validator.v_network.NetworkV
+* validate(args)
+#### Usage
+```
+NetworkV().validate(['connectivity', ip1, ip2, ...])
+```
+E.g.:
+```python
+cortx.utils.validator.v_network import NetworkV
 
+ip1 = 192.168.1.1
+ip2 = 192.168.1.2
+NetworkV().validate(['connectivity', ip1, ip2])
+```
+###  utils.validator.v_consul.ConsulV
+* validate(args)
+#### Usage
+```
+ConsulV().validate(['service', 'localhost', '8500'])
+```
+E.g.:
+```python
+cortx.utils.validator.v_consul import ConsulV
+
+ConsulV().validate(['service', 'localhost', '8500'])
+```
 
