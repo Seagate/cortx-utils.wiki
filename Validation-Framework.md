@@ -47,6 +47,9 @@ except VError as e:
 ```
 
 ###  utils.validator.v_consul.ConsulV
+```
+ConsulV().validate('service', [host, port])
+```
 Example:
 ```python
 cortx.utils.validator.v_consul import ConsulV
