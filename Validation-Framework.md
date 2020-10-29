@@ -8,15 +8,8 @@ Validation Framework offers an infrastructure and collection of checks for vario
 
 ## Using Validation Framework
 There are two ways the validations can be invoked. 
-* Command line 
-* Python APIs
-
-## Validation Framework CLI
-Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
-
-`
-$ validate network connectivity <ip1> <ip2> <ip3> <ip4>
-`
+* Python APIs (For Python SW Components)
+* Command line (For Shell script or programs in other languages)
 
 ## Validation Framework Python API
 Below are the list of validation classes and interfaces. 
@@ -46,4 +39,10 @@ cortx.utils.validator.v_consul import ConsulV
 
 ConsulV().validate(['service', 'localhost', '8500'])
 ```
+## Validation Framework CLI
+Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
+
+`
+$ validate network connectivity <ip1> <ip2> <ip3> <ip4>
+`
 
