@@ -17,6 +17,7 @@ If validation fails successfully, cortx.utils.validator.error.VError exception i
 * desc: Description of the Error
 
 If validation completes successfully no output is generated. 
+`Note: When invoking from command line return code can be checked for errors in validation along with output posted on Standard Error.`
 
 ## Validation Framework Python API
 All kinds of validations in the framework provides following interface pattern
