@@ -12,6 +12,12 @@ There are two ways the validations can be invoked.
 * Python APIs (For Python SW Components)
 * Command line (For Shell script or programs in other languages)
 
+If validation fails successfully, cortx.utils.validator.error.VError exception is generated. VError has following properties
+* rc: Error Code
+* desc: Description of the Error
+
+If validation completes successfully no output is generated. 
+
 ## Validation Framework Python API
 All kinds of validations in the framework provides following interface pattern
 ```
