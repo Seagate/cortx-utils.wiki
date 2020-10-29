@@ -14,10 +14,10 @@ There are two ways the validations can be invoked.
 ## Validation Framework Python API
 Below are the list of validation classes and interfaces. 
 ###  utils.validator.v_network.NetworkV
-* validate(args)
+* validate(v_type, args=[])
 #### Usage
 ```
-NetworkV().validate(['connectivity', ip1, ip2, ...])
+NetworkV().validate('connectivity', [ip1, ip2, ...])
 ```
 E.g.:
 ```python
@@ -25,24 +25,27 @@ cortx.utils.validator.v_network import NetworkV
 
 ip1 = 192.168.1.1
 ip2 = 192.168.1.2
-NetworkV().validate(['connectivity', ip1, ip2])
+NetworkV().validate('connectivity', [ip1, ip2])
 ```
 ###  utils.validator.v_consul.ConsulV
 * validate(args)
 #### Usage
 ```
-ConsulV().validate(['service', <hostname/ip>, <port>])
+ConsulV().validate('service', [<hostname/ip>, <port>])
 ```
 E.g.:
 ```python
 cortx.utils.validator.v_consul import ConsulV
 
-ConsulV().validate(['service', 'localhost', '8500'])
+ConsulV().validate('service', ['localhost', '8500'])
 ```
 ## Validation Framework CLI
 Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
 
 `
+Usage: 
+$ validate <domain> <validation type> [<arg> <arg> ....]
+
+Example: 
 $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 `
-
