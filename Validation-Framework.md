@@ -45,17 +45,19 @@ except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
-###  utils.validator.v_consul.ConsulV
-* validate(args)
-```
-ConsulV().validate('service', [<hostname/ip>, <port>])
-```
 
+###  utils.validator.v_consul.ConsulV
 Example:
 ```python
 cortx.utils.validator.v_consul import ConsulV
 
-ConsulV().validate('service', ['localhost', '8500'])
+try:
+    # Check Consul Service is UP
+    ConsulV().validate('service', ['localhost', '8500'])
+
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
 ```
 ## Validation Framework CLI
 Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
