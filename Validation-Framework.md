@@ -38,11 +38,15 @@ cortx.utils.validator.v_network import NetworkV
 
 ip1 = 192.168.1.1
 ip2 = 192.168.1.2
-NetworkV().validate('connectivity', [ip1, ip2])
+try:
+    # Perform Network Validation 
+    NetworkV().validate('connectivity', [ip1, ip2])
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
 ```
 ###  utils.validator.v_consul.ConsulV
 * validate(args)
-#### Usage
 ```
 ConsulV().validate('service', [<hostname/ip>, <port>])
 ```
@@ -61,4 +65,5 @@ $ validate <domain> <validation type> [<arg> <arg> ....]
 
 Example: 
 $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
+$ validate consul service <host> <port>
 ```
