@@ -15,8 +15,9 @@ There are two ways the validations can be invoked.
 ## Validation Framework Python API
 All kinds of validations in the framework provides following interface pattern
 ```
-**validate(v_type, args=[])**
+validate(v_type, args=[])
 ```
+
 Below are the list of validation classes and interfaces.
 
 ###  utils.validator.v_network.NetworkV
