@@ -99,6 +99,25 @@ except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
+###  utils.validator.v_bmc.BmcV
+```
+BmcV().validate('accessible', [])
+BmcV().validate('stonith_cfg', [])
+```
+Example:
+```python
+cortx.utils.validator.v_storage import BmcV
+
+try:
+    # Check if BMC is accessible
+    BmcV().validate('accessible', [])
+    # Check stonith configuration is correct or not
+    BmcV().validate('stonith_cfg', [])
+
+except VError as e:
+    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+    # Abort operation 
+```
 ## Validation Framework CLI
 Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
 
@@ -112,4 +131,6 @@ $ validate storage luns <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt connectivity <node-1> <node-2>
+$ validate bmc accessible
+$ validate bmc stonith_cfg
 ```
