@@ -92,8 +92,8 @@ Example:
 cortx.utils.validator.v_salt import SaltV
 
 try:
-    # Check salt connectivity on given nodes
-    SaltV().validate('connectivity', [node1, node2])
+    # Check salt minion connectivity
+    SaltV().validate('minions', [node1, node2])
 
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
@@ -130,7 +130,7 @@ $ validate network passwordless root <node-1> <node-2>
 $ validate storage luns <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
-$ validate salt connectivity <node-1> <node-2>
+$ validate salt minions <node-1> <node-2>
 $ validate bmc accessible
 $ validate bmc stonith_cfg
 ```
