@@ -106,7 +106,7 @@ BmcV().validate('stonith_cfg', [])
 ```
 Example:
 ```python
-cortx.utils.validator.v_storage import BmcV
+cortx.utils.validator.v_bmc import BmcV
 
 try:
     # Check if BMC is accessible
