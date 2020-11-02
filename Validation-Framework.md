@@ -31,6 +31,7 @@ Below are the list of validation classes and interfaces.
 ###  utils.validator.v_network.NetworkV
 ```
 NetworkV().validate('connectivity', [ip1, ip2, ...])
+NetworkV().validate('passwordless', [root, node1, node2, ...])
 ```
 Example:
 ```python
@@ -38,9 +39,11 @@ cortx.utils.validator.v_network import NetworkV
 
 ip1 = 192.168.1.1
 ip2 = 192.168.1.2
+
 try:
     # Perform Network Validation 
     NetworkV().validate('connectivity', [ip1, ip2])
+    NetworkV().validate('passwordless', [root, 'srvnode-1', 'srvnode-2', ...])
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
@@ -62,6 +65,40 @@ except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
+###  utils.validator.v_storag.StorageV
+```
+StorageV().validate('luns', [node1,node2])
+StorageV().validate('lvms', [node1,node2])
+```
+Example:
+```python
+cortx.utils.validator.v_storage import StorageV
+
+try:
+    # Check luns and lvms on given nodes
+    StorageV().validate('luns', [node1,node2])
+    StorageV().validate('lvms', [node1,node2])
+
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
+```
+###  utils.validator.v_salt.SaltV
+```
+SaltV().validate('connectivity', [node1, node2])
+```
+Example:
+```python
+cortx.utils.validator.v_salt import SaltV
+
+try:
+    # Check salt connectivity on given nodes
+    SaltV().validate('connectivity', [node1, node2])
+
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
+```
 ## Validation Framework CLI
 Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
 
@@ -70,5 +107,9 @@ $ validate <domain> <validation type> [<arg> <arg> ....]
 
 Example: 
 $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
+$ validate network passwordless root <node-1> <node-2>
+$ validate storage luns <node-1> <node-2>
+$ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
+$ validate salt connectivity <node-1> <node-2>
 ```
