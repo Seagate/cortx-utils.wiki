@@ -101,8 +101,8 @@ except VError as e:
 ```
 ###  utils.validator.v_bmc.BmcV
 ```
-BmcV().validate('accessible', [])
-BmcV().validate('stonith_cfg', [])
+BmcV().validate('accessible', [node1, node2])
+BmcV().validate('stonith', [node1, node2])
 ```
 Example:
 ```python
@@ -110,9 +110,9 @@ cortx.utils.validator.v_bmc import BmcV
 
 try:
     # Check if BMC is accessible
-    BmcV().validate('accessible', [])
+    BmcV().validate('accessible', [node1, node2])
     # Check stonith configuration is correct or not
-    BmcV().validate('stonith_cfg', [])
+    BmcV().validate('stonith', [node1, node2])
 
 except VError as e:
     sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
@@ -131,6 +131,6 @@ $ validate storage luns <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
-$ validate bmc accessible
-$ validate bmc stonith_cfg
+$ validate bmc accessible <node-1> <node-2>
+$ validate bmc stonith <node-1> <node-2>
 ```
