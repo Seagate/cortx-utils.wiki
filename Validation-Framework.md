@@ -102,7 +102,7 @@ except VError as e:
 ###  utils.validator.v_bmc.BmcV
 ```
 BmcV().validate('accessible', [node1, node2])
-BmcV().validate('stonith', [node1, node2])
+BmcV().validate('stonith', [node, bmc_ip, bmc_user, bmc_pw])
 ```
 Example:
 ```python
@@ -112,7 +112,7 @@ try:
     # Check if BMC is accessible
     BmcV().validate('accessible', [node1, node2])
     # Check stonith configuration is correct or not
-    BmcV().validate('stonith', [node1, node2])
+    BmcV().validate('stonith', [node, bmc_ip, bmc_user, bmc_pw])
 
 except VError as e:
     sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
@@ -132,5 +132,5 @@ $ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
 $ validate bmc accessible <node-1> <node-2>
-$ validate bmc stonith <node-1> <node-2>
+$ validate bmc stonith <node> <bmc_ip> <bmc_user> <bmc_pw>
 ```
