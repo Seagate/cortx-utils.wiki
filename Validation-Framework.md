@@ -185,7 +185,7 @@ Below are the list of validation commands. Callers must check the return code of
 $ validate <domain> <validation type> [<arg> <arg> ....]
 
 Example: 
-$ validate hardware rpm rpm_name <node-1> <node-2>
+$ validate hardware rpm <rpm_name> <node-1> <node-2>
 $ validate hardware hca <node-1> <node-2>
 $ validate hardware hca_ports <node-1> <node-2>
 $ validate hardware lsb_hba <node-1> <node-2>
