@@ -1,9 +1,10 @@
 ## Overview
 Validation Framework offers an infrastructure and collection of checks for various things in the system. While performing activities on the system, these simple checks can be invoked to ensure that preconditions are met before any operation is performed on the system. The checks include the following 
 
+* Hardware Requirements
 * Network Connectivity 
 * Service Status
-* Storage Connectivity 
+* Storage Connectivity
 * System Health 
 * etc. 
 
@@ -49,6 +50,31 @@ except VError as e:
    # Abort operation 
 ```
 
+###  utils.validator.v_hardware.HardwareV
+```
+HardwareV().validate('rpm', rpm_name, [node1,node2])
+HardwareV().validate('hca', [node1,node2])
+HardwareV().validate('hca_ports', [node1,node2])
+HardwareV().validate('lsb_hba', [node1,node2])
+HardwareV().validate('lsb_hba_ports', [node1,node2])
+```
+Example:
+```python
+cortx.utils.validator.v_hardware import HardwareV
+
+try:
+    # Hardware Pre-Checks
+    HardwareV().validate('rpm', rpm_name, [node1,node2])
+    HardwareV().validate('hca', [node1,node2])
+    HardwareV().validate('hca_ports', [node1,node2])
+    HardwareV().validate('lsb_hba', [node1,node2])
+    HardwareV().validate('lsb_hba_ports', [node1,node2])
+
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
+```
+
 ###  utils.validator.v_consul.ConsulV
 ```
 ConsulV().validate('service', [host, port])
@@ -65,24 +91,32 @@ except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
-###  utils.validator.v_storag.StorageV
+
+###  utils.validator.v_storage.StorageV
 ```
 StorageV().validate('luns', [node1,node2])
 StorageV().validate('lvms', [node1,node2])
+StorageV().validate('luns_accessible', [node1,node2])
+StorageV().validate('volumes_mapped', [node1,node2])
+StorageV().validate('lvm_size', [node1,node2])
 ```
 Example:
 ```python
 cortx.utils.validator.v_storage import StorageV
 
 try:
-    # Check luns and lvms on given nodes
+    # Check luns and lvms details on given nodes
     StorageV().validate('luns', [node1,node2])
     StorageV().validate('lvms', [node1,node2])
+    StorageV().validate('luns_accessible', [node1,node2])
+    StorageV().validate('volumes_mapped', [node1,node2])
+    StorageV().validate('lvm_size', [node1,node2])
 
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
+
 ###  utils.validator.v_salt.SaltV
 ```
 SaltV().validate('connectivity', [node1, node2])
@@ -99,6 +133,7 @@ except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
 ```
+
 ###  utils.validator.v_bmc.BmcV
 ```
 BmcV().validate('accessible', [node1, node2])
@@ -125,10 +160,18 @@ Below are the list of validation commands. Callers must check the return code of
 $ validate <domain> <validation type> [<arg> <arg> ....]
 
 Example: 
+$ validate hardware rpm rpm_name <node-1> <node-2>
+$ validate hardware hca <node-1> <node-2>
+$ validate hardware hca_ports <node-1> <node-2>
+$ validate hardware lsb_hba <node-1> <node-2>
+$ validate hardware lsb_hba_ports <node-1> <node-2>
 $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 $ validate network passwordless root <node-1> <node-2>
 $ validate storage luns <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
+$ validate storage luns_accessible <node-1> <node-2>
+$ validate storage volumes_mapped <node-1> <node-2>
+$ validate storage lvm_size <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
 $ validate bmc accessible <node-1> <node-2>
