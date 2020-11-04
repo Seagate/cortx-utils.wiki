@@ -5,7 +5,7 @@ Validation Framework offers an infrastructure and collection of checks for vario
 * Network Connectivity 
 * Service Status
 * Storage Connectivity
-* System Health 
+* System Health
 * etc. 
 
 ## Using Validation Framework
@@ -111,6 +111,31 @@ try:
     StorageV().validate('luns_accessible', [node1,node2])
     StorageV().validate('volumes_mapped', [node1,node2])
     StorageV().validate('lvm_size', [node1,node2])
+
+except VError as e:
+   sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+   # Abort operation 
+```
+
+###  utils.validator.v_cluster.ClusterV
+```
+ClusterV().validate('pacemaker', [node1,node2])
+ClusterV().validate('nodes', [node1,node2])
+ClusterV().validate('failcount', [node1,node2])
+ClusterV().validate('status', [node1,node2])
+ClusterV().validate('stonith_issues', [node1,node2])
+```
+Example:
+```python
+cortx.utils.validator.v_cluster import ClusterV
+
+try:
+    # All pcs checks on given nodes
+    ClusterV().validate('pacemaker', [node1,node2])
+    ClusterV().validate('nodes', [node1,node2])
+    ClusterV().validate('failcount', [node1,node2])
+    ClusterV().validate('status', [node1,node2])
+    ClusterV().validate('stonith_issues', [node1,node2])
 
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
