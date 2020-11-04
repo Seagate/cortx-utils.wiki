@@ -197,6 +197,11 @@ $ validate storage lvms <node-1> <node-2>
 $ validate storage luns_accessible <node-1> <node-2>
 $ validate storage volumes_mapped <node-1> <node-2>
 $ validate storage lvm_size <node-1> <node-2>
+$ validate cluster pacemaker <node-1> <node-2>
+$ validate cluster nodes <node-1> <node-2>
+$ validate cluster failcount <node-1> <node-2>
+$ validate cluster status <node-1> <node-2>
+$ validate cluster stonith <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
 $ validate bmc accessible <node-1> <node-2>
