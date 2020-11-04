@@ -201,7 +201,7 @@ $ validate cluster pacemaker <node-1> <node-2>
 $ validate cluster nodes <node-1> <node-2>
 $ validate cluster failcount <node-1> <node-2>
 $ validate cluster status <node-1> <node-2>
-$ validate cluster stonith <node-1> <node-2>
+$ validate cluster stonith_issues <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
 $ validate bmc accessible <node-1> <node-2>
