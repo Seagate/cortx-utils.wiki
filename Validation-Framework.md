@@ -32,6 +32,8 @@ Below are the list of validation classes and interfaces.
 ```
 NetworkV().validate('connectivity', [ip1, ip2, ...])
 NetworkV().validate('passwordless', [root, node1, node2, ...])
+NetworkV().validate('drivers', [driver_name, node-1, node-2])
+NetworkV().validate('hca', [provider, node-1, node-2])
 ```
 Example:
 ```python
@@ -44,6 +46,8 @@ try:
     # Perform Network Validation 
     NetworkV().validate('connectivity', [ip1, ip2])
     NetworkV().validate('passwordless', [root, 'srvnode-1', 'srvnode-2', ...])
+    NetworkV().validate('drivers', [driver_name, node-1, node-2])
+    NetworkV().validate('hca', [provider, node-1, node-2])
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
    # Abort operation 
@@ -68,14 +72,9 @@ except VError as e:
 
 ###  utils.validator.v_storage.StorageV
 ```
-StorageV().validate('rpm', rpm_name, [node1,node2])
-StorageV().validate('hca', [node1,node2])
-StorageV().validate('hca_ports', [node1,node2])
-StorageV().validate('lsb_hba', [node1,node2])
-StorageV().validate('lsb_hba_ports', [node1,node2])
-StorageV().validate('luns', [node1,node2])
+StorageV().validate('hba', [provider, node1, node2])
+StorageV().validate('luns', [v_check, node1, node2])
 StorageV().validate('lvms', [node1,node2])
-StorageV().validate('volumes', [node1,node2])
 ```
 Example:
 ```python
@@ -83,14 +82,10 @@ cortx.utils.validator.v_storage import StorageV
 
 try:
     # Check luns and lvms details on given nodes
-    StorageV().validate('rpm', rpm_name, [node1,node2])
-    StorageV().validate('hca', [node1,node2])
-    StorageV().validate('hca_ports', [node1,node2])
-    StorageV().validate('lsb_hba', [node1,node2])
-    StorageV().validate('lsb_hba_ports', [node1,node2])
-    StorageV().validate('luns', [node1,node2])
+    StorageV().validate('hba', [provider, node1, node2])
+    # v_check = ["accessible", "size", "mapped"]
+    StorageV().validate('luns', [v_check, node1, node2])
     StorageV().validate('lvms', [node1,node2])
-    StorageV().validate('volumes', [node1,node2])
 
 except VError as e:
    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
@@ -144,14 +139,11 @@ $ validate <domain> <validation type> [<arg> <arg> ....]
 Example: 
 $ validate network connectivity <ip1> <ip2> <ip3> <ip4>
 $ validate network passwordless root <node-1> <node-2>
-$ validate storage rpm <rpm_name> <node-1> <node-2>
-$ validate storage hca <node-1> <node-2>
-$ validate storage hca_ports <node-1> <node-2>
-$ validate storage lsb_hba <node-1> <node-2>
-$ validate storage lsb_hba_ports <node-1> <node-2>
-$ validate storage luns <node-1> <node-2>
+$ validate network drivers <driver_name> <node-1> <node-2>
+$ validate network hca <provider> <node-1> <node-2>
+$ validate storage hba <provider> <node-1> <node-2>
+$ validate storage luns <v_check> <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
-$ validate storage volumes <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
 $ validate bmc accessible <node-1> <node-2>
