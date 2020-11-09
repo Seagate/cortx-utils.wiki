@@ -113,7 +113,7 @@ except VError as e:
 
 ###  utils.validator.v_bmc.BmcV
 ```
-BmcV().validate('accessible', [node1, node2])
+BmcV().validate('accessible', [node, bmc_ip, bmc_user, bmc_pw])
 BmcV().validate('stonith', [node, bmc_ip, bmc_user, bmc_pw])
 ```
 Example:
@@ -122,7 +122,7 @@ cortx.utils.validator.v_bmc import BmcV
 
 try:
     # Check if BMC is accessible
-    BmcV().validate('accessible', [node1, node2])
+    BmcV().validate('accessible', [node, bmc_ip, bmc_user, bmc_pw])
     # Check stonith configuration is correct or not
     BmcV().validate('stonith', [node, bmc_ip, bmc_user, bmc_pw])
 
@@ -130,6 +130,27 @@ except VError as e:
     sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
     # Abort operation 
 ```
+
+###  utils.validator.v_controller.ControllerV
+```
+ControllerV().validate('accessible', [ip, username, password])
+ControllerV().validate('firmware', [ip, username, password, mc_version])
+```
+Example:
+```python
+cortx.utils.validator.v_controller import ControllerV
+
+try:
+    # Check if controller is accessible
+    ControllerV().validate('accessible', [ip, username, password])
+    # Check controller bundle version
+    ControllerV().validate('firmware', [ip, username, password, mc_version])
+
+except VError as e:
+    sys.stderr.write("error(%s): validation failed. %s" %(e.rc, e.desc))
+    # Abort operation 
+```
+
 ## Validation Framework CLI
 Below are the list of validation commands. Callers must check the return code of the command to know the result. Non Zero return code indicates, validation failed. Output of the command can be referred for the reasons of the failure. 
 
@@ -146,6 +167,8 @@ $ validate storage luns <v_check> <node-1> <node-2>
 $ validate storage lvms <node-1> <node-2>
 $ validate consul service <host> <port>
 $ validate salt minions <node-1> <node-2>
-$ validate bmc accessible <node-1> <node-2>
+$ validate bmc accessible <node> <bmc_ip> <bmc_user> <bmc_pw>
 $ validate bmc stonith <node> <bmc_ip> <bmc_user> <bmc_pw>
+$ validate controller accessible <ip> <username> <password>
+$ validate controller firmware <ip> <username> <password> <mc_version>
 ```
