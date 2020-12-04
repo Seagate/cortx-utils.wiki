@@ -48,7 +48,7 @@ message = Message("This is message", "Alert", "json")
 producer.send(message)
 ```
 
-## Sending Message
+## Sending Multiple Messages
 ```
 from cortx.utils.message_bus import MessageProducer
 
