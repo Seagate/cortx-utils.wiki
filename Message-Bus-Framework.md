@@ -60,7 +60,15 @@ message = Message("This is message", "Alert", "json")
 # Send Messages
 <sk: add code to send multiple messages>
 ```
+## Receiving Messages
+```
+from cortx.utils.message_bus import MessageConsumer
 
+consumer = MessageConsumer(message_bus)
+<sk: add code to receive a simple message>
+<sk: How to process message>
+
+```
 
 ## Receiving Messages
 ```
