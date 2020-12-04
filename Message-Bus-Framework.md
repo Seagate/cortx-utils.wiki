@@ -144,13 +144,24 @@ cons_obj = Consumer({Configured MessageBus object as argument})
 from cortx.utils.message_bus import Consumer
 cons_obj = Consumer(bus_start)
 ```
-For subscribing and receiving messages from the Message server in MessageBus framework one has to subscribe to a topic first and then receive the message where they are required.
+## Subscribe
+For receiving messages from the Message server in MessageBus framework one has to subscribe to a topic first and then receive the message where they are required.
+subscription = cons_obj.subscribe('List of topics need to be subscribed for receiving messages' : list, 'notifier function' : function object/functors)
 
 ```
 # Consumer subscribing to Alert messageType/Topic
 subscription = cons_obj.subscribe(['Alert'], check)
+```
+_Note: Will see the explanation later, for what is that optional **check** argument passed_
 
+## Receive
+For receiving messages from the Message server in MessageBus framework one has to call receive method with subscription object from above step.
+
+msg_list = cons_obj.receive(subscription object created by above method : object)
+
+```
 #Consumer started receiving messages from the message server
 msg_list = cons_obj.receive(subscription)
 ```
-_Note: Will see the explanation later, for what is that optional **check** argument passed_
+Above code will return a list of received messages. Users can iterate through it to do useful things as they need.
+
