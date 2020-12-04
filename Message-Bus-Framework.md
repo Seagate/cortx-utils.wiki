@@ -55,7 +55,7 @@ cons_obj.unsubscribe(subscription)
 
 # Using MessageBus
 ## Importing Message Bus
-MessageBus is the ultimate singleton(Will explain later here below) class which is going to implement the solution provided by this framework. It can be imported from cortx.utils.message_bus.bus package as given below.
+MessageBus is the ultimate **singleton(Will explain later here below)** class which is going to implement the solution provided by this framework. It can be imported from cortx.utils.message_bus.bus package as given below.
 
 ```
 from message_bus.bus import MessageBus
@@ -89,4 +89,13 @@ config = {
     'producer': [{'bootstrap_servers': 'localhost:9092'}],
     'consumer': [{'bootstrap_servers': 'localhost:9092', 'auto_offset_reset': 'earliest', 'consumer_timeout_ms': 1000}]
     }
+```
+
+## Singleton
+MessageBus class was implemented with a singleton pattern means users are able to create multiple objects with the MessageBus class in the same place but the MessageBus singleton pattern will return the same object if the object is created already.
+```
+bus_instance1 = MessageBus({**config})
+bus_instance2 = MessageBus({**config})
+#Will return same object    
+assert id(bus_instance1) == id(bus_instance2)
 ```
