@@ -22,8 +22,6 @@ Message Bus exposes following Interfaces for messages
 from cortx.utils.message_bus import MessageBus
 form cortx.utils.message_bus import MessageBusConfig
 
-config = MessageBusConfig(config)
-
 message_bus_config = {
   'message_broker': 'kafka'
   'message_type': [{'name': "Alert", 'replication_factor': 3, 'policy': "Remove_on_ACK"}],
