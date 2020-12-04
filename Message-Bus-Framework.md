@@ -152,7 +152,7 @@ subscription = cons_obj.subscribe('List of topics need to be subscribed for rece
 # Consumer subscribing to Alert messageType/Topic
 subscription = cons_obj.subscribe(['Alert'], check)
 ```
-_Note: Will see the explanation later, for what is that optional **check** argument passed_
+_Note: Will see the explanation later, for what is that optional **check (functors)** argument passed_
 
 ## Receive
 For receiving messages from the Message server in MessageBus framework one has to call receive method with subscription object from above step.
@@ -165,3 +165,78 @@ msg_list = cons_obj.receive(subscription)
 ```
 Above code will return a list of received messages. Users can iterate through it to do useful things as they need.
 
+# Notifier (Functors which passed as argument to subscribe)
+Notifier is an argument to subscribe function. This is how clients can configure a notifier. In some cases users intend to be notified when messages arrive this is achieved by the setup of a notification object. Some clients can use it as a filter function so that filtered messages can be received.
+In case we subscribe to multiple messageTypes but if we only want to receive messages of  Alert messageTyp this can be achieved as shown below.
+
+def functor_name(topic: string):
+    ##your conditions here
+    return "Boolean flag as True or False"
+
+**Example:**
+```
+#Define a check function as notifier/filter
+def check(topic):
+    if 'Alert' in topic :
+        return True
+    else:
+        return False
+ 
+from message_bus import Consumer
+bus_instance = MessageBus('confluent')
+cons_obj = Consumer(bus_instance)
+ 
+Subscribing with notifier function as argument
+ 
+subscription = cons_obj.subscribe(['Info', 'Alert'], check)
+```
+# Topics
+Topics is a configurable object in the MessageBus framework. It is configured based on the configuration file.
+
+**Example:**
+```
+{
+'topics': [{'name': "Alert", 'replication_factor': 3, 'policy': "Remove_on_ACK"}]
+}
+```
+_Refer configuring MessageBus given above for detailed example_
+
+# Simple Example with Confluent
+```
+from cortx.utils.message_bus.bus import MessageBus
+from cortx.utils.message_bus import Producer
+from cortx.utils.message_bus import Consumer
+from cortx.utils.message_bus.config import Config
+from cortx.utils.message_bus.message import Message
+ 
+def check(topic):
+    if 'Critical' in topic :
+        return True
+    else:
+        return False
+ 
+def main():
+ 
+    bus_instance = MessageBus('confluent')
+    prod_obj = Producer(bus_instance)
+ 
+    #Creating Message
+    msg_obj = Message("Device heat seems too high", "Critical","json")
+    #Sending Message
+    prod_obj.send(msg_obj)
+ 
+    cons_obj = Consumer(bus_instance)
+    #Subscribe
+    subscription = cons_obj.subscribe(['Critical'], check)
+    #Receive
+    msg_list = cons_obj.receive(subscription)
+ 
+    # msg_list is iterable collection of messages
+    for each in msg_list:
+        print(each)
+    #Unsubscribe
+    unsubscription = cons_obj.unsubscribe(subscription)
+ 
+if __name__ == "__main__":
+    main()
+```
