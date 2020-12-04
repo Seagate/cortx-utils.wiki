@@ -21,6 +21,7 @@ Initially Message Bus will be based on Kafka
 from cortx.utils.message_bus.bus import MessageBus
 from cortx.utils.message_bus.message import Message
 from cortx.utils.message_bus import Producer, Consumer
+form cortx.utils.message_bus.config import Config
 
 ###Defining required config
 config = {
@@ -31,11 +32,13 @@ config = {
 'consumer': [{'bootstrap_servers': 'localhost:9092', 'auto_offset_reset': 'earliest', 'consumer_timeout_ms': 1000}]
 }
 
+config_obj = Config(config)
+
 ###Initialize MessageBus
-bus_instance = MessageBus({**config})
+busHandle = MessageBus(config_obj)
 
 ###Configuring Producer
-prod_obj = Producer(bus_instance)
+prod_obj = Producer(busHandle)
 
 
 ###Initializing a Message
@@ -45,10 +48,10 @@ msg_obj = Message("This is message", "Alert", "json")
 prod_obj.send(msg_obj)
 
 ###Configuring Consumer
-cons_obj = Consumer(bus_instance)
+cons_obj = Consumer(busHandle)
 
 ###Subscribe and Receive messages
-subscription = cons_obj.subscribe(['testing'], check)
+subscription = cons_obj.subscribe(['testing'])
 msg_list = cons_obj.receive(subscription)
 
 ### At end do Unsubscribe
@@ -60,10 +63,16 @@ cons_obj.unsubscribe(subscription)
 ## Importing Message Bus
 MessageBus is the ultimate **singleton(Will explain later here below)** class which is going to implement the solution provided by this framework. It can be imported from cortx.utils.message_bus.bus package as given below.
 
+busHandle = MessageBus(config_obj)
+
+**config_obj:** Config should be type of class configuration which you can import from cortx.utils.message_bus.config , It should be a object type.
+
 ```
 from cortx.utils.message_bus.bus import MessageBus
+from cortx.utils.message_bus.config import Config
 
-bus_instance1 = MessageBus({**config})
+config_obj = Config(config)
+busHandle = MessageBus(config_obj)
 ```
 ## Configuring MessageBus
 Using MessageBus class users are able to configure the MQ client of their own choice. Currently the framework supports two MQ clients that are Kafka-python and Confluent-Kafka-Python. Below given code will initialize a MessageBus with Kafka-python broker. So that the user can able to directly using produce and consume to send and receive message through kafka-python.
@@ -97,23 +106,24 @@ config = {
 ### Singleton
 MessageBus class was implemented with a singleton pattern means users are able to create multiple objects with the MessageBus class in the same place but the MessageBus singleton pattern will return the same object if the object is created already.
 ```
-bus_instance1 = MessageBus({**config})
-bus_instance2 = MessageBus({**config})
+busHandle1 = MessageBus(config_obj)
+busHandle2 = MessageBus(config_obj)
 #Will return same object    
-assert id(bus_instance1) == id(bus_instance2)
+assert id(busHandle1) == id(busHandle2)
 ```
-The above example will return the same object for both bus_instance.
+The above example will return the same object for both busHandle's.
 
 # Creating Producer
 ## Configuring Producer
 Producer is where the user is going to produce/send their message to the end consumer or consumer groups. In the MessageBus framework calling the producer with the above created MessageBus instance will initialize a configured MQ broker and connect with the environment configured.
 
-prod_obj = Producer({Configured MessageBus object as argument})
+prod_obj = Producer(busHandle)
+**busHandle:** Is the return value from the class MessageBus(conf). It should of type object
 
 **Example:**
 ```
 from cortx.utils.message_bus import Producer
-prod_obj = Producer(bus_instance)
+prod_obj = Producer(busHandle)
 ````
 Above code will initialize a producer object.
 
@@ -125,7 +135,11 @@ from cortx.utils.message_bus.message import Message
 
 After importing a message class, can define a message with its message string topic/ message type and format of message. Below given example serves the same as described.
 
-msg_obj = Message("Message need to send" : string , "MessageType / Topic in which message need to be send" : string, "MessageFormat in which message need to be delivered" : string)
+msg_obj = Message(msg , messageType, [messageFormat])
+
+**msg:** Message need to be sent. It should be of type string.
+**messageType/ Topic:** messateType/ Topic in which message need to be send. This messageType should be passed at the time of configuration. Eg. Alert, Critical. It should be of type string.
+**messageFormat:** MessageFormat in which message need to be delivered. **It's optional**. Eg. 'json', 'xml', 'yaml'. It should be of type string.
 
 **Example:**
 ```
@@ -133,6 +147,10 @@ msg_obj = Message("This is an emergency message from sector A", "Alert", "json")
 ```
 ## Sending Message
 Once the message object is created and ready to send. We can send the message using the producer object configured before.
+
+prod_obj.send(msg_obj)
+**msg_obj:** It's a return value from the class Message(msg, messageType, messageFormat). It should be of type object.
+
 ```
 prod_obj.send(msg_obj)
 ```
@@ -140,27 +158,33 @@ prod_obj.send(msg_obj)
 ## Configuring Consumer
 Consumer is the class where users are going to receive their subscribed topic messages. In MessageBus initialing the consumer can be done as given below.
 
-cons_obj = Consumer({Configured MessageBus object as argument})
+cons_obj = Consumer(busHandle)
+**busHandle:** Is the return value from the class MessageBus(conf). It should of type object
 
 **Example:**
 ```
 from cortx.utils.message_bus import Consumer
-cons_obj = Consumer(bus_start)
+cons_obj = Consumer(busHandle)
 ```
 ## Subscribe
 For receiving messages from the Message server in MessageBus framework one has to subscribe to a topic first and then receive the message where they are required.
-subscription = cons_obj.subscribe('List of topics need to be subscribed for receiving messages' : list, 'notifier function' : function object/functors)
+
+subscription = cons_obj.subscribe(list_of_messageTypes, [notifier])
+**topics:** It's a list of messageType for subscribing. the messageType passed here should be configured/ to be passed in config already. It should be of type list of strings ['type1', 'type2'].
+**notifier:** It's a functor and optional in subscribe. It act as a notifier/filter were the user can give conditions to get notified only on some conditions/ messageType. Refer notifier section below for more details.
 
 ```
 # Consumer subscribing to Alert messageType/Topic
-subscription = cons_obj.subscribe(['Alert'], check)
+subscription = cons_obj.subscribe(['Alert', 'Critical'], check)
 ```
 _Note: Will see the explanation later, for what is that optional **check (functors)** argument passed_
 
 ## Receive
 For receiving messages from the Message server in MessageBus framework one has to call receive method with subscription object from above step.
 
-msg_list = cons_obj.receive(subscription object created by above method : object)
+msg_list = cons_obj.receive(sub_obj)
+
+sub_obj: It's a return value of class subscribe(list_of_messageType,functor). It should be of type object.
 
 ```
 #Consumer started receiving messages from the message server
@@ -172,15 +196,18 @@ Above code will return a list of received messages. Users can iterate through it
 Notifier is an argument to subscribe function. This is how clients can configure a notifier. In some cases users intend to be notified when messages arrive this is achieved by the setup of a notification object. Some clients can use it as a filter function so that filtered messages can be received.
 In case we subscribe to multiple messageTypes but if we only want to receive messages of  Alert messageTyp this can be achieved as shown below.
 
-def functor_name(topic: string):
+def functor_name(messageType: string):
     ##your conditions here
-    return "Boolean flag as True or False"
+    return result
+
+**messageType:** Its a messageType/Topic created at the time of MessageBus configuration. It will be type of string. This function was involked and messageType argument were passed internally. User only have to do condition as per their needs.
+**result:** result is a return value of functor/notifier function. It must be a type of Boolean eg. True or False.
 
 **Example:**
 ```
 #Define a check function as notifier/filter
-def check(topic):
-    if 'Alert' in topic :
+def check(messageType):
+    if 'Alert' in messageType :
         return True
     else:
         return False
@@ -212,23 +239,23 @@ from cortx.utils.message_bus import Consumer
 from cortx.utils.message_bus.config import Config
 from cortx.utils.message_bus.message import Message
  
-def check(topic):
-    if 'Critical' in topic :
+def check(messageType):
+    if 'Critical' in messageType :
         return True
     else:
         return False
  
 def main():
  
-    bus_instance = MessageBus('confluent')
-    prod_obj = Producer(bus_instance)
+    busHandle = MessageBus('confluent')
+    prod_obj = Producer(busHandle)
  
     #Creating Message
     msg_obj = Message("Device heat seems too high", "Critical","json")
     #Sending Message
     prod_obj.send(msg_obj)
  
-    cons_obj = Consumer(bus_instance)
+    cons_obj = Consumer(busHandle)
     #Subscribe
     subscription = cons_obj.subscribe(['Critical'], check)
     #Receive
