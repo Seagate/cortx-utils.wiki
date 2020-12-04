@@ -1,12 +1,16 @@
 # Overview
-## MessageBus
-Message bus framework offers an infrastructure which can be interoperable with other MQ clients. Without getting more details into the configured MQ client, users are able to interact with the MQ in a generic way provided by the Message bus framework. Message bus objects can be constructed by passing user required configuration to it. Message bus returns a handle that is to be used to create a producer or consumer.
+# Overview
+Message Bus Framework implements a easy-to-use platform which can be used to send or receive messages across any component one a node to any other component on the other nodes, reliably and efficiently, using message queues protocols e.g. AMQP. It is a common framework and agnostic to the messaging software e.g. Kafka, Rabbit MQ, etc. 
 
-## Prerequisites
-Since this Messaging solution is going to work on the top of the following MQ. One of these must be installed on the cluster on which the MessageBus is going to be used.
+Typical list of features provided by 
+* Message Send and Receive
+* REST Interfaces
+* Obtain Analytics about Messages
 
-* Kafka-python installed (or)
-* Confluent-kafka-python installed
+# Prerequisite
+Initially Message Bus will be based on Kafka 
+* Kafka 
+* Confluent-kafka-python 
 
 # Quick start guide
 * Clients need to create just three objects to be able to send and receive messages to the bus. The objects must be of type MessageBus, Producer and Message to be able to produce a message.
