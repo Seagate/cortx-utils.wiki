@@ -37,6 +37,8 @@ message_bus = MessageBus(message_bus_config)
 
 ## Sending Message
 ```
+from cortx.utils.message_bus import MessageProducer
+
 producer = MessageProducer(message_bus)
 
 ###Initializing a Message
@@ -48,8 +50,10 @@ producer.send(message)
 
 ## Receiving Messages
 ```
+from cortx.utils.message_bus import MessageConsumer
+
 ###Configuring Consumer
-consumer = Consumer(busHandle)
+consumer = MessageConsumer(message_bus)
 
 ###Subscribe and Receive messages
 subscription = consumer.subscribe(['testing'])
