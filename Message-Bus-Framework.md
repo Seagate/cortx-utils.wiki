@@ -80,7 +80,7 @@ config = {
 
 }
 
-### Example:
+**Example:**
 ```
 config = {
     'bus': "kafka",
@@ -107,7 +107,7 @@ Producer is where the user is going to produce/send their message to the end con
 
 prod_obj = Producer({Configured MessageBus object as argument})
 
-Example:
+**Example:**
 ```
 from cortx.utils.message_bus import Producer
 prod_obj = Producer(bus_instance)
@@ -116,13 +116,41 @@ Above code will initialize a producer object.
 
 ## Message
 Before sending a Message using the Producer. One must define a message in MessageBus using message class. Message class can be imported from cortx.utils.message_bus.message package.
-
-`from cortx.utils.message_bus.message import Message`
+```
+from cortx.utils.message_bus.message import Message
+```
 
 After importing a message class, can define a message with its message string topic/ message type and format of message. Below given example serves the same as described.
 
 msg_obj = Message("Message need to send" : string , "MessageType / Topic in which message need to be send" : string, "MessageFormat in which message need to be delivered" : string)
 
-Example:
-`msg_obj = Message("This is an emergency message from sector A", "Alert", "json")`
+**Example:**
+```
+msg_obj = Message("This is an emergency message from sector A", "Alert", "json")
+```
+## Sending Message
+Once the message object is created and ready to send. We can send the message using the producer object configured before.
+```
+prod_obj.send(msg_obj)
+```
+# Consumer
+## Configuring Consumer
+Consumer is the class where users are going to receive their subscribed topic messages. In MessageBus initialing the consumer can be done as given below.
 
+cons_obj = Consumer({Configured MessageBus object as argument})
+
+**Example:**
+```
+from cortx.utils.message_bus import Consumer
+cons_obj = Consumer(bus_start)
+```
+For subscribing and receiving messages from the Message server in MessageBus framework one has to subscribe to a topic first and then receive the message where they are required.
+
+```
+# Consumer subscribing to Alert messageType/Topic
+subscription = cons_obj.subscribe(['Alert'], check)
+
+#Consumer started receiving messages from the message server
+msg_list = cons_obj.receive(subscription)
+```
+_Note: Will see the explanation later, for what is that optional **check** argument passed_
