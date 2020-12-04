@@ -65,7 +65,7 @@ MessageBus is the ultimate **singleton(Will explain later here below)** class wh
 
 busHandle = MessageBus(config_obj)
 
-**config_obj:** Config should be type of class configuration which you can import from cortx.utils.message_bus.config , It should be a object type.
+**config_obj:** Config should be type of class configuration which you can import from cortx.utils.message_bus.config , It contains MQ configuration details. It should be a object type.
 
 ```
 from cortx.utils.message_bus.bus import MessageBus
@@ -135,11 +135,13 @@ from cortx.utils.message_bus.message import Message
 
 After importing a message class, can define a message with its message string topic/ message type and format of message. Below given example serves the same as described.
 
-msg_obj = Message(msg , messageType, [messageFormat])
+msg_obj = Message(msg , messageType, [msgFormatString])
 
 **msg:** Message need to be sent. It should be of type string.
+
 **messageType/ Topic:** messateType/ Topic in which message need to be send. This messageType should be passed at the time of configuration. Eg. Alert, Critical. It should be of type string.
-**messageFormat:** MessageFormat in which message need to be delivered. **It's optional**. Eg. 'json', 'xml', 'yaml'. It should be of type string.
+
+**msgFormatString:** msgFormatString in which message need to be delivered. **It's optional**. Eg. 'json', 'xml', 'yaml'. It should be of type string.
 
 **Example:**
 ```
@@ -238,7 +240,17 @@ from cortx.utils.message_bus import Producer
 from cortx.utils.message_bus import Consumer
 from cortx.utils.message_bus.config import Config
 from cortx.utils.message_bus.message import Message
- 
+form cortx.utils.message_bus.config import Config
+
+config_dict = {
+'bus': "kafka-python",
+'topics': [{'name': "Alert", 'replication_factor': 3, 'policy': "Remove_on_ACK"}],
+'client': [{'bootstrap_servers': 'localhost:9092'}],
+'producer': [{'bootstrap_servers': 'localhost:9092'}],
+'consumer': [{'bootstrap_servers': 'localhost:9092', 'auto_offset_reset': 'earliest', 'consumer_timeout_ms': 1000}]
+}
+
+
 def check(messageType):
     if 'Critical' in messageType :
         return True
@@ -246,8 +258,8 @@ def check(messageType):
         return False
  
 def main():
- 
-    busHandle = MessageBus('confluent')
+    conf_obj = Config(config_dict)
+    busHandle = MessageBus(conf_obj)
     prod_obj = Producer(busHandle)
  
     #Creating Message
