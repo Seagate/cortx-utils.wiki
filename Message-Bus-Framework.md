@@ -70,7 +70,7 @@ consumer = MessageConsumer(message_bus)
 
 ```
 
-## Receiving Messages
+## Subscribing for Messages
 ```
 from cortx.utils.message_bus import MessageConsumer
 
