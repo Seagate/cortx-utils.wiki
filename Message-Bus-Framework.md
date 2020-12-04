@@ -17,7 +17,6 @@ Message Bus exposes following Interfaces for messages
 * <sk: Please update the list>
 
 # Quick Start Guide
-## Define Configuration 
 ## Instantiating Message Bus 
 ```
 from cortx.utils.message_bus import MessageBus
@@ -36,6 +35,19 @@ message_bus_config = {
 message_bus = MessageBus(message_bus_config)
 ```
 
+## Sending Message
+###Configuring Producer
+```
+producer = MessageProducer(message_bus)
+
+###Initializing a Message
+message = Message("This is message", "Alert", "json")
+
+###Send Messages
+producer.send(msg_obj)
+```
+
+## Receiving Messages
 
 * Clients need to create just three objects to be able to send and receive messages to the bus. The objects must be of type MessageBus, Producer and Message to be able to produce a message.
 * The objects must be of type MessageBus and Consumer to be able to consume a message.
