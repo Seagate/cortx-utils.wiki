@@ -12,6 +12,10 @@ Initially Message Bus will be based on Kafka hence following packages will be re
 * Confluent-kafka-python <SK: Please include rpm package name>
 * cortx-utils <SK: Please include rpm package name>
 
+# Message Bus Interfaces
+Message Bus exposes following Interfaces for messages
+* <sk: Please update the list>
+
 # Quick start guide
 * Clients need to create just three objects to be able to send and receive messages to the bus. The objects must be of type MessageBus, Producer and Message to be able to produce a message.
 * The objects must be of type MessageBus and Consumer to be able to consume a message.
