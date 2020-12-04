@@ -8,9 +8,9 @@ Typical list of features provided by
 
 # Prerequisite
 Initially Message Bus will be based on Kafka hence following packages will be required to be installed.
-* Kafka 
-* Confluent-kafka-python 
-* cortx-utils
+* Kafka <SK: Please include rpm package name>
+* Confluent-kafka-python <SK: Please include rpm package name>
+* cortx-utils <SK: Please include rpm package name>
 
 # Quick start guide
 * Clients need to create just three objects to be able to send and receive messages to the bus. The objects must be of type MessageBus, Producer and Message to be able to produce a message.
