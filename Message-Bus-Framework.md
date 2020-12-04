@@ -1,5 +1,4 @@
 # Overview
-# Overview
 Message Bus Framework implements a easy-to-use platform which can be used to send or receive messages across any component one a node to any other component on the other nodes, reliably and efficiently, using message queues protocols e.g. AMQP. It is a common framework and agnostic to the messaging software e.g. Kafka, Rabbit MQ, etc. 
 
 Typical list of features provided by 
