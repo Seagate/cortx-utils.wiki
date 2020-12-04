@@ -16,7 +16,27 @@ Initially Message Bus will be based on Kafka hence following packages will be re
 Message Bus exposes following Interfaces for messages
 * <sk: Please update the list>
 
-# Quick start guide
+# Quick Start Guide
+## Define Configuration 
+## Instantiating Message Bus 
+```
+from cortx.utils.message_bus import MessageBus
+form cortx.utils.message_bus import MessageBusConfig
+
+config = MessageBusConfig(config)
+
+message_bus_config = {
+  'message_broker': 'kafka'
+  'message_type': [{'name': "Alert", 'replication_factor': 3, 'policy': "Remove_on_ACK"}],
+  'message_server': 'localhost:9092',
+  'message_timeout': 1000,
+  'message_offset': 'earliest'
+}
+
+message_bus = MessageBus(message_bus_config)
+```
+
+
 * Clients need to create just three objects to be able to send and receive messages to the bus. The objects must be of type MessageBus, Producer and Message to be able to produce a message.
 * The objects must be of type MessageBus and Consumer to be able to consume a message.
 * Topics are implicit in the library with the message type being configured/extracted in the MessageBus.
