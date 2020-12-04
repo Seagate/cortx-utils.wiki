@@ -22,14 +22,14 @@ Message Bus exposes following Interfaces for messages
 from cortx.utils.message_bus import MessageBus
 form cortx.utils.message_bus import MessageBusConfig
 
-message_bus_config = {
+config = {
   'message_broker': 'kafka'
   'message_type': [{'name': "Alert", 'replication_factor': 3, 'policy': "Remove_on_ACK"}],
   'message_server': 'localhost:9092',
   'message_timeout': 1000,
   'message_offset': 'earliest'
 }
-
+message_bus_config = MessageBusConfig(config)
 message_bus = MessageBus(message_bus_config)
 ```
 
