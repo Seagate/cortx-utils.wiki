@@ -58,7 +58,7 @@ cons_obj.unsubscribe(subscription)
 MessageBus is the ultimate **singleton(Will explain later here below)** class which is going to implement the solution provided by this framework. It can be imported from cortx.utils.message_bus.bus package as given below.
 
 ```
-from message_bus.bus import MessageBus
+from cortx.utils.message_bus.bus import MessageBus
 
 bus_instance1 = MessageBus({**config})
 ```
@@ -91,7 +91,7 @@ config = {
     }
 ```
 
-## Singleton
+### Singleton
 MessageBus class was implemented with a singleton pattern means users are able to create multiple objects with the MessageBus class in the same place but the MessageBus singleton pattern will return the same object if the object is created already.
 ```
 bus_instance1 = MessageBus({**config})
@@ -99,3 +99,30 @@ bus_instance2 = MessageBus({**config})
 #Will return same object    
 assert id(bus_instance1) == id(bus_instance2)
 ```
+The above example will return the same object for both bus_instance.
+
+# Creating Producer
+## Configuring Producer
+Producer is where the user is going to produce/send their message to the end consumer or consumer groups. In the MessageBus framework calling the producer with the above created MessageBus instance will initialize a configured MQ broker and connect with the environment configured.
+
+prod_obj = Producer({Configured MessageBus object as argument})
+
+Example:
+```
+from cortx.utils.message_bus import Producer
+prod_obj = Producer(bus_instance)
+````
+Above code will initialize a producer object.
+
+## Message
+Before sending a Message using the Producer. One must define a message in MessageBus using message class. Message class can be imported from cortx.utils.message_bus.message package.
+
+`from cortx.utils.message_bus.message import Message`
+
+After importing a message class, can define a message with its message string topic/ message type and format of message. Below given example serves the same as described.
+
+msg_obj = Message("Message need to send" : string , "MessageType / Topic in which message need to be send" : string, "MessageFormat in which message need to be delivered" : string)
+
+Example:
+`msg_obj = Message("This is an emergency message from sector A", "Alert", "json")`
+
