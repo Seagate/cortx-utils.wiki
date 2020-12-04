@@ -80,17 +80,26 @@ Using MessageBus class users are able to configure the MQ client of their own ch
 ### Defining Configuration of choice
 
 config = {
-'bus': "name of chosen mQ client as string",
+'bus': "",
 
-'topics': [{list of topic need to be created and utilized as key-value pair}] ,
+'topics': [{}{}{}] ,
 
-'client': [{Configuration of client for chosen mQ client as key-value pair eg. kafka-python client}],
+'client': [{}],
 
-'producer': [{Configuration of producer for chosen mQ client as key-value pair eg. kafka-python producer}],
+'producer': [{}],
 
-'consumer': [{Configuration of consumer for chosen mQ client as key-value pair eg. kafka-python consumer]]
-
+'consumer': [{}]
 }
+
+**bus:** It should be the name of chosen mQ client. It should only be a string type.
+
+**topics:** This will be list of messageTypes/ topics which need to be defined at the time of MessageBus class configuration itself. It should be a key-value pair.
+
+**client:** This will be the configuration of client for chosen mQ client as key-value pair eg. kafka-python client.
+
+**producer:** This will be the configuration of producer for chosen mQ client as key-value pair eg. kafka-python producer.
+
+**consumer:** This will be the configuration of consumer for chosen mQ client as key-value pair eg. kafka-python consumer.
 
 **Example:**
 ```
