@@ -56,10 +56,11 @@ from cortx.utils.message_bus import MessageProducer
 
 producer = MessageProducer(message_bus)
 
-# Initialize a Message
+# Initialize two Messages
 message_1 = Message("This is first message", "Alert")
 message_2 = Message("This is second message", "Alert")
-# Send Messages
+
+# Sending Messages at a time [message_1,message_2, .., message_n]
 producer.bulk_send('Alert', [message_1,message_2])
 ```
 ## Receiving Messages
