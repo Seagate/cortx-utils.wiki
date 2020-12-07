@@ -8,7 +8,7 @@ Typical list of features provided by
 
 # Prerequisite
 Initially Message Bus will be based on Kafka hence following packages will be required to be installed.
-* Kafka <SK: Please include rpm package name>
+* Kafka [Quick start kafka_2.13-2.6.0](https://kafka.apache.org/quickstart)
 * Confluent-kafka-python <SK: Please include rpm package name>
 * cortx-utils <SK: Please include rpm package name>
 
