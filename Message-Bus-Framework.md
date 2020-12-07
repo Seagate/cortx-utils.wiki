@@ -57,18 +57,22 @@ from cortx.utils.message_bus import MessageProducer
 producer = MessageProducer(message_bus)
 
 # Initialize a Message
-message = Message("This is message", "Alert", "json")
-
+message_1 = Message("This is first message", "Alert")
+message_2 = Message("This is second message", "Alert")
 # Send Messages
-<sk: add code to send multiple messages>
+producer.bulk_send('Alert', [message_1,message_2])
 ```
 ## Receiving Messages
 ```
 from cortx.utils.message_bus import MessageConsumer
 
-consumer = MessageConsumer(message_bus)
-<sk: add code to receive a simple message>
-<sk: How to process message>
+consumer = MessageConsumer(message_bus, message_type=['Alert'])
+messages = consumer.receive()
+
+#processing received messages
+for each_message in messages:
+        print(message) # Printing received messages
+        do_some_action(each_message) # doing some required operations based on received messages
 
 ```
 
@@ -77,10 +81,13 @@ consumer = MessageConsumer(message_bus)
 from cortx.utils.message_bus import MessageConsumer
 
 consumer = MessageConsumer(message_bus)
-subscription = consumer.subscribe([''])
+subscription = consumer.subscribe(['Alert'])
 messages = consumer.receive(subscription)
 
-<sk: How to process message>
+#processing received messages
+for each_message in messages:
+        print(message) # Printing received messages
+        do_some_action(each_message) # doing some required operations based on received messages
 
 consumer.unsubscribe(subscription)
 ```
