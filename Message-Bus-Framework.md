@@ -14,7 +14,11 @@ Initially Message Bus will be based on Kafka hence following packages will be re
 
 # Message Bus Interfaces
 Message Bus exposes following Interfaces for messages
-* <sk: Please update the list>
+* MessageBus
+* Message 
+* Producer
+* Consumer
+
 
 # Quick Start Guide
 ## Instantiating Message Bus 
