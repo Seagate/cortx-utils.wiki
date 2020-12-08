@@ -19,9 +19,9 @@ Initially Message Bus will be based on Kafka hence following packages will be re
 # Instantiating Message Bus 
 A Message Bus instance is required to communicate and work with messages as shown in the example below.  
 
-##MessageBus(message_servers, server_type) 
+## MessageBus(message_servers, server_type) 
 
-Where: 
+Where:
     **message_servers**[Optional] List of **"<host>:<port>"** where Message Servers is active 
     **server_type**[Optional] Message Server Type e.g. **"Kafka"** (default) or **"RabbitMQ"** 
 
