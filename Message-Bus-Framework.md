@@ -26,7 +26,8 @@ Message Server should be installed, configured and running on the system or in t
 | Kafka         | [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)|
 | RabbitMQ      |                               -                                   |
 
-* cortx-utils <SK: Please include rpm package name>
+* Message Bus Configuration 
+Configuration is stored in /etc/cortx/message_bus.conf 
 
 # Instantiating Message Bus 
 A Message Bus instance is required to communicate and work with messages as shown in the example below.  
