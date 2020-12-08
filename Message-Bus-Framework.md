@@ -12,7 +12,14 @@ Message Bus Framework implements a python framework and can consumed directly by
 Following setup has to be done before using message bus framework.
 
 Initially Message Bus will be based on Kafka hence following packages will be required to be installed.
-* Kafka [Quick start kafka_2.13-2.6.0](https://kafka.apache.org/quickstart)
+* Message Server Setup
+Message Server should be installed, configured and running on the system or in the cluster.
+| Package type  | Message Server Package / Configuration                     |
+| ------------- |:----------------------------------------------------------:| 
+| Kafka         | [Setup Kafka Server](https://kafka.apache.org/quickstart)  |
+| RabbitMQ      |  -                                                         |
+
+
 * Confluent-kafka-python [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)
 * cortx-utils <SK: Please include rpm package name>
 
