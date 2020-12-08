@@ -22,7 +22,7 @@ A Message Bus instance is required to communicate and work with messages as show
 ## MessageBus(message_servers, server_type) 
 
 Where:\
-    **message_servers**[Optional] List of **"&lt;host:&lt;port"** where Message Servers is active\
+&emsp;**message_servers**[Optional] List of **"&lt;host&gt;:&lt;port&gt;"** where Message Servers is active\
     **server_type**[Optional] Message Server Type e.g. **"Kafka"** (default) or **"RabbitMQ"** 
 
 
