@@ -15,14 +15,14 @@ Following setup has to be done before using message bus framework.
 Message Server should be installed, configured and running on the system or in the cluster.
 
 | Package type  | Message Server Package or Configuration                    |
-| ------------- |:----------------------------------------------------------:|
+| ------------- |:-----------------------------------------------------------|
 | Kafka         | [Setup Kafka Server](https://kafka.apache.org/quickstart)  |
 | RabbitMQ      |                         -                                  |
 
 * Message Client SW
 
 | Package type  | Message Server Package or Configuration                           |
-| ------------- |:-----------------------------------------------------------------:| 
+| ------------- |------------------------------------------------------------------:| 
 | Kafka         | [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)|
 | RabbitMQ      |                               -                                   |
 
