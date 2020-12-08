@@ -31,7 +31,7 @@ Configuration is stored in /etc/cortx/message_bus.conf
 
 | Parameter     |                         Description                               |
 | ------------- |:------------------------------------------------------------------| 
-| Messagetypes  |                                                                   |
+| Message Types |                                                                   |
 |               |                               -                                   |
 
 # Instantiating Message Bus 
