@@ -18,7 +18,7 @@ Message Server should be installed, configured and running on the system or in t
 | Package type  | Message Server Package or Configuration                    |
 | ------------- |:----------------------------------------------------------:| 
 | Kafka         | [Setup Kafka Server](https://kafka.apache.org/quickstart)  |
-| RabbitMQ      |                                                            |
+| RabbitMQ      |                         -                                   |
 
 
 * Confluent-kafka-python [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)
