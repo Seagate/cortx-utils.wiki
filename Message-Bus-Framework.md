@@ -31,8 +31,8 @@ Configuration is stored in /etc/cortx/message_bus.conf
 
 | Parameter     |                         Description                               |
 | ------------- |:------------------------------------------------------------------| 
-| Kafka         | [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)|
-| RabbitMQ      |                               -                                   |
+| Messagetypes  |                                                                   |
+|               |                               -                                   |
 
 # Instantiating Message Bus 
 A Message Bus instance is required to communicate and work with messages as shown in the example below.  
