@@ -1,23 +1,29 @@
 # Overview
-Message Bus Framework implements a easy-to-use platform which can be used to send or receive messages across any component one a node to any other component on the other nodes, reliably and efficiently, using message queues protocols e.g. AMQP. It is a common framework and agnostic to the messaging software e.g. Kafka, Rabbit MQ, etc. 
+Message Bus Framework provides an **easy-to-use platform** which can be used to **send or receive messages across any component on a node to any other component on the other nodes**, reliably and efficiently, using message queues protocols e.g. AMQP. It is a common framework and agnostic to the messaging software e.g. Kafka, Rabbit MQ, etc.   
 
-Typical list of features provided by 
-* Message Send and Receive
-* REST Interfaces
-* Obtain Analytics about Messages
+Typical list of features provided by Message Bus Framework
+* **Send or Receive Messages**
+* **Python or REST Interfaces**
+* **Obtain Analytics about Message Queues**
 
-# Prerequisite
+Message Bus Framework implements a python framework and can consumed directly by python programs. Components which are written in other programming languages, can use REST interface to send and receive messages.
+
+# Pre-requisite
+Following setup has to be done before using message bus framework.
+
 Initially Message Bus will be based on Kafka hence following packages will be required to be installed.
 * Kafka [Quick start kafka_2.13-2.6.0](https://kafka.apache.org/quickstart)
 * Confluent-kafka-python [confluent-kafka 1.5.x](https://pypi.org/project/confluent-kafka/)
 * cortx-utils <SK: Please include rpm package name>
 
-# Message Bus Interfaces
-Message Bus exposes following Interfaces for messages
-* MessageBus
-* Message 
-* Producer
-* Consumer
+# Instantiating Message Bus 
+A Message Bus instance is required to communicate and work with messages as shown in the example below.  
+
+##MessageBus(message_servers, server_type) 
+
+Where: 
+    **message_servers**[Optional] List of **"<host>:<port>"** where Message Servers is active 
+    **server_type**[Optional] Message Server Type e.g. **"Kafka"** (default) or **"RabbitMQ"** 
 
 
 # Quick Start Guide
