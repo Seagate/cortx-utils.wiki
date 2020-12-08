@@ -40,10 +40,10 @@ To send a message you will need an instance of MessageProducer, as shown in the 
 
 ## MessageProducer(message_bus, producer_id, message_type, method) 
 
-Where:\ 
+Where:\
 &emsp;**message_bus** : Instance of MessageBus class\
-&emsp;**producer_id** : String representing ID that uniquely identifies a producer\ 
-&emsp;**messge_type** : This is essentially equivalent to the queue/topic name, e.g. "delete"\ 
+&emsp;**producer_id** : String representing ID that uniquely identifies a producer\
+&emsp;**messge_type** : This is essentially equivalent to the queue/topic name, e.g. "delete"\
 &emsp;**method[Optional]** : Signifies if message needs to be sent in "sync" (default) or in "async" manner.\  
 
 ## MessageProducer.send(message_list) 
