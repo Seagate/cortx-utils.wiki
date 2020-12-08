@@ -66,11 +66,11 @@ To receive a message you will need an instance of MessageConsumer, as shown in t
 
 ## MessageConsumer(message_bus, consumer_id, consumer_group, message_type, auto_ack,  start_offset) 
 
-Where:\ 
-&emsp;**consumer_id** : String representing ID that uniquely identifies a consumer\ 
-&emsp;**consumer_group** : String representing Consumer Group ID. Group of consumers can process messages\ 
+Where:\
+&emsp;**consumer_id** : String representing ID that uniquely identifies a consumer\
+&emsp;**consumer_group** : String representing Consumer Group ID. Group of consumers can process messages\
 &emsp;**message_type** : This is essentially equivalent to the queue/topic name, e.g. "delete"\
-&emsp;**auto_ack[Optional]** : True or False. Message should be automatically acknowledged (default is False)\ 
+&emsp;**auto_ack[Optional]** : True or False. Message should be automatically acknowledged (default is False)\
 &emsp;**offset[Optional]** : Can be set to "earliest" (default) or "latest". ("earliest" will cause messages to be read from the beginning\
 
 ## MessageConsumer.Receive() 
