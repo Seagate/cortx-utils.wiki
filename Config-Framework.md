@@ -1,16 +1,12 @@
 # ConfStore
 ## Overview
 ConfStore Framework provides an easy-to-use platform which can be used to load or store configurations on a node from any backing storag (be local or distributed), reliably and efficiently. It is a common framework and agnostic to the backing storage software e.g. FileStorage, PillarStorage etc 
-
-* PillarStorage(KvStorage)
-
-* ConsulStorage(KvStorage)
-
-* FileKvStorage(KvStorage)
-
-* JsonKvStorage(FileKvStorage)
-
-* YamlKvStorage(FileKvStorage)
+**Example:**
+* FileStorage
+* PillarStorage
+* ConsulStorage
+* JsonStorage
+* YamlStorage
 
 ## Typical list of features provided by ConfStore Framework
 * Load or Store Configurations
