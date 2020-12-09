@@ -29,9 +29,13 @@ Message Server should be installed, configured and running on the system or in t
 * Message Bus Configuration\
 Configuration is stored in /etc/cortx/message_bus.conf
 
-| Parameter     |                         Description                               |
-| ------------- |:------------------------------------------------------------------| 
-| Message Types |                                -                                  |
+| Parameter           |                         Description                               |
+| ------------------- |:------------------------------------------------------------------|
+| Message Brokers     | Represents the type of message queue                              |
+| Message Servers     | Represents the addresses of message brokers                       |
+| Message Type        | This is essentially equivalent to the queue/topic name            |
+| Group ID            | Represents the group of producer/consumer                         |
+| Auto Offset Reset   | Resets the position of comsumers                                  |
 
 
 # Instantiating Message Bus 
