@@ -35,6 +35,7 @@ Configuration is stored in /etc/cortx/message_bus.json
 | message_server      | Contains the address of message brokers                           |
 | group.id            | Represents the group of producer/consumer                         |
 | auto.offset.reset   | Resets the position of consumers('earliest' or 'latest')          |
+| enable.auto.commit  | It periodically commits the current offset if set to True         |
 
 ##### Example
 ```
@@ -48,7 +49,8 @@ Configuration is stored in /etc/cortx/message_bus.json
   "consumer":
     {
       "group.id": "sspl",
-      "auto.offset.reset": "earliest"
+      "auto.offset.reset": "earliest",
+      "enable.auto.commit": false
     }
 }
 ```
