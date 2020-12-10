@@ -82,12 +82,12 @@ Where:\
 &emsp;**message_bus** : Instance of MessageBus class\
 &emsp;**producer_id** : String representing ID that uniquely identifies a producer\
 &emsp;**messge_type** : This is essentially equivalent to the queue/topic name, e.g. "delete"\
-&emsp;**method[Optional]** : Signifies if message needs to be sent in "sync" (default) or in "async" manner.\  
+&emsp;**method[Optional]** : Signifies if message needs to be sent in "sync" (default) or in "async" manner.
 
 ## MessageProducer.send(message_list) 
 
 Where: \
-&emsp;**message_list** : List of messages. Message object must be convertible to string.\  
+&emsp;**message_list** : List of messages. Message object must be convertible to string.\
 
 ## Example:  
 ```
