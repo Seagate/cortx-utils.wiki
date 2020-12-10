@@ -27,16 +27,31 @@ Message Server should be installed, configured and running on the system or in t
 | RabbitMQ      |                               -                                   |
 
 * #### Message Bus Configuration
-Configuration is stored in /etc/cortx/message_bus.conf
+Configuration is stored in /etc/cortx/message_bus.json
 
 | Parameter           |                         Description                               |
 | ------------------- |:------------------------------------------------------------------|
-| Message Brokers     | Represents the type of message queue                              |
-| Message Servers     | Represents the addresses of message brokers                       |
-| Message Type        | This is essentially equivalent to the queue/topic name            |
-| Group ID            | Represents the group of producer/consumer                         |
-| Auto Offset Reset   | Resets the position of comsumers                                  |
+| message_broker      | Represents the type of message queue                              |
+| message_server      | Contains the address of message brokers                           |
+| group.id            | Represents the group of producer/consumer                         |
+| auto.offset.reset   | Resets the position of consumers('earliest' or 'latest')          |
 
+##### Example
+```
+{
+  "message_broker": "kafka",
+  "message_server":
+    {
+      "bootstrap.servers": "localhost:9092"
+    },
+  "producer": {},
+  "consumer":
+    {
+      "group.id": "sspl",
+      "auto.offset.reset": "earliest"
+    }
+}
+```
 
 # Instantiating Message Bus 
 A Message Bus instance is required to communicate and work with messages as shown in the example below.  
@@ -46,7 +61,6 @@ A Message Bus instance is required to communicate and work with messages as show
 Where:\
 &emsp;**message_servers** : [Optional] List of **"&lt;host&gt;:&lt;port&gt;"** where Message Servers is active\
 &emsp;**server_type** : [Optional] Message Server Type e.g. **"Kafka"** (default) or **"RabbitMQ"** 
-
 
 ## Example 
 ```
@@ -93,7 +107,7 @@ Where:\
 &emsp;**consumer_group** : String representing Consumer Group ID. Group of consumers can process messages\
 &emsp;**message_type** : This is essentially equivalent to the queue/topic name, e.g. "delete"\
 &emsp;**auto_ack[Optional]** : True or False. Message should be automatically acknowledged (default is False)\
-&emsp;**offset[Optional]** : Can be set to "earliest" (default) or "latest". ("earliest" will cause messages to be read from the beginning\
+&emsp;**offset[Optional]** : Can be set to "earliest" (default) or "latest". ("earliest" will cause messages to be read from the beginning)
 
 ## MessageConsumer.Receive() 
 
