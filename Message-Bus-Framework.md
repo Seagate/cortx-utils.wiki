@@ -40,11 +40,10 @@ Configuration is stored in /etc/cortx/message_bus.json
 ##### Example
 ```
 {
-  "message.broker": "kafka",
-  "bootstrap.servers": "localhost:9092",
-  "group.id": "sspl",
-  "auto.offset.reset": "earliest",
-  "enable.auto.commit": false
+  "message_broker": { 
+      "type": "kafka",
+      "servers": ["localhost:9092"],
+  }
 }
 ```
 
