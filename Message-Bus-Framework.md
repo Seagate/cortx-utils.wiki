@@ -16,7 +16,7 @@ Message Server should be installed, configured and running on the system or in t
 
 | Package type  | Message Server Package or Configuration                    |
 | ------------- |:-----------------------------------------------------------|
-| Kafka         | [Setup Kafka Server](https://kafka.apache.org/quickstart)  |
+| Kafka         | [Setup Kafka Server](https://github.com/Seagate/cortx-utils/wiki/Kafka-Server-Setup)  |
 | RabbitMQ      |                         -                                  |
 
 * #### Message Client SW
