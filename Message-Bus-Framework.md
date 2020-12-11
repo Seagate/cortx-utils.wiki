@@ -60,10 +60,8 @@ Where:\
 ## Example 
 ```
 from cortx.utils.message_bus import MessageBus
-form cortx.utils.message_bus import MessageBusConfig
 
-config = MessageBusConfig()
-message_bus = MessageBus(config)
+message_bus = MessageBus()
 ```
 
 # Sending Messages
