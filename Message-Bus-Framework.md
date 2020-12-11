@@ -31,8 +31,8 @@ Configuration is stored in /etc/cortx/message_bus.json
 
 | Parameter           |                         Description                               |
 | ------------------- |:------------------------------------------------------------------|
-| message_broker      | Represents the type of message queue                              |
-| message_server      | Contains the address of message brokers                           |
+| message.broker      | Represents the type of message queue                              |
+| bootstrap.servers   | Contains the address of message brokers                           |
 | group.id            | Represents the group of producer/consumer                         |
 | auto.offset.reset   | Resets the position of consumers('earliest' or 'latest')          |
 | enable.auto.commit  | It periodically commits the current offset if set to True         |
@@ -40,18 +40,11 @@ Configuration is stored in /etc/cortx/message_bus.json
 ##### Example
 ```
 {
-  "message_broker": "kafka",
-  "message_server":
-    {
-      "bootstrap.servers": "localhost:9092"
-    },
-  "producer": {},
-  "consumer":
-    {
-      "group.id": "sspl",
-      "auto.offset.reset": "earliest",
-      "enable.auto.commit": false
-    }
+  "message.broker": "kafka",
+  "bootstrap.servers": "localhost:9092",
+  "group.id": "sspl",
+  "auto.offset.reset": "earliest",
+  "enable.auto.commit": false
 }
 ```
 
