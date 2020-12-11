@@ -31,11 +31,9 @@ Configuration is stored in /etc/cortx/message_bus.json
 
 | Parameter           |                         Description                               |
 | ------------------- |:------------------------------------------------------------------|
-| message.broker      | Represents the type of message queue                              |
-| bootstrap.servers   | Contains the address of message brokers                           |
-| group.id            | Represents the group of producer/consumer                         |
-| auto.offset.reset   | Resets the position of consumers('earliest' or 'latest')          |
-| enable.auto.commit  | It periodically commits the current offset if set to True         |
+| message_broker      | Contains message broker specifications                            |
+| type                | String that Represents the type of message broker                 |
+| servers             | list that has the address(s) of message broker                    |
 
 ##### Example
 ```
