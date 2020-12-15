@@ -75,7 +75,7 @@ Where:\
 ## MessageProducer.send(message_list) 
 
 Where: \
-&emsp;**message_list** : List of messages. Message object must be convertible to string.\
+&emsp;**message_list** : List of messages. Message object must be convertible to string.
 
 ## Example:  
 ```
