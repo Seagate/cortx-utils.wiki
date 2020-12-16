@@ -33,15 +33,22 @@ Configuration is stored in /etc/cortx/message_bus.json
 | ------------------- |:------------------------------------------------------------------|
 | message_broker      | Contains message broker specifications                            |
 | type                | String that Represents the type of message broker                 |
-| servers             | list that has the address(s) of message broker                    |
+| cluster             | contains list of address(s) of message broker                     |
+| server              | string that specifies ip address of the cluster                   |
+| port                | string that specifies port address of the cluster                 |
 
 ##### Example
 ```
 {
-  "message_broker": { 
-      "type": "kafka",
-      "servers": ["localhost:9092"],
-  }
+   "message_broker":{
+      "type":"kafka",
+      "cluster":[
+         {
+            "server":"localhost",
+            "port":"9092"
+         }
+      ]
+   }
 }
 ```
 
