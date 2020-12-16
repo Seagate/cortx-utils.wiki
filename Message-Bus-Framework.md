@@ -33,9 +33,9 @@ Configuration is stored in /etc/cortx/message_bus.json
 | ------------------- |:------------------------------------------------------------------|
 | message_broker      | Contains message broker specifications                            |
 | type                | String that Represents the type of message broker                 |
-| cluster             | contains list of address(s) of message broker                     |
-| server              | string that specifies ip address of the cluster                   |
-| port                | string that specifies port number of the cluster                  |
+| cluster             | Contains list of address(s) of message broker                     |
+| server              | String that specifies ip address of the cluster                   |
+| port                | String that specifies port number of the cluster                  |
 
 ##### Example
 ```
