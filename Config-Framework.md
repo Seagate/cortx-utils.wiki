@@ -31,13 +31,13 @@ A ConfStore instance is required to maintain conf entries as shown in the exampl
 
 **Example:**
  
-from cortx.utils.conf_store import ConfStore 
-conf = ConfStore()
+`from cortx.utils.conf_store import ConfStore `
+`conf = ConfStore()`
 
 ## Define ConfStore Backend
-In order to work with ConfStore, you first need to decide and instantiate ConfStore backend. It internally calls KvStore which offers a range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
+In order to work with ConfStore, you first need to decide and instantiate ConfStore backend which internally calls KvStore that offers a range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
 
-conf_store.load(index, backend_url)
+`conf_store.load(index, backend_url)`
 
 where the backend_url representing the backend where configuration is stored and the index show key name of the value loaded to be stored in confstore.
 **Examples:** 
