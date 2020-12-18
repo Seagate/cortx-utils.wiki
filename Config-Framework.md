@@ -35,49 +35,33 @@ from cortx.utils.conf_store import ConfStore
 conf = ConfStore()
 
 ## Define ConfStore Backend
-In order to work with ConfStore, you first need to decide and instantiate ConfStore backend using KvStore. KvStore offers a range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
+In order to work with ConfStore, you first need to decide and instantiate ConfStore backend. It internally calls KvStore which offers a range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
 
-KvStore(backend_url)
+conf_store.load(index, backend_url)
 
-where the backend_url representing the backend where configuration is stored.
+where the backend_url representing the backend where configuration is stored and the index show key name of the value loaded to be stored in confstore.
 **Examples:** 
-**File:** “file:///etc/myconf.json” 
+**JSON:** “json:///etc/myconf.json” 
+**YAML:** “yaml:///etc/myconf.yaml” 
+**Ini:** “ini:///etc/myconf.ini” 
 **Consul:** “consul://server:port/<prefix>”
 
-Example below shows method to prepare KvStore for ConfStore:
-from cortx.utils.kvstore import KvStore
-from cortx.utils.conf_store import ConfStore
-
-conf = ConfStore()
-conf_backend = KvStoreFactory(‘file:///etc/cortx/sspl.json’)
-
-KvStore represents hierarchical entries in format Key Value by appending entries with “.”. For example, in the config file below, programmers can obtain the config by using keys “management.user” and “management.password” 
-
-Sample Config:
-# Sample Config entries
-“management”: {
-    “user”: “john” 
-    “password”: “x@Dsff54”
-}  
-
 ## Load Configurations
-To load a configuration you will need an instance of ConfStore and execute load() interface, as shown in the example below.
+To load a configuration you will need an instance of ConfStore and execute load() interface with backend_url as above mentioned, as shown in the example below.
 
-ConfStore.load(index, kvStore) 
+ConfStore.load(index, backend_url) 
 where
 > index			Identifier for configuration. This could be Module ID or even any common ID. 
-> KvStore			Backend for conf store.
+> backend_url		Backend for conf store. from where the confStore loads configuration into its in-memory.
 
 **Example:** 
 from cortx.utils.ConfStore import ConfStore
-from cortx.utils.ConfStore import KVStore
  
 conf = ConfStore()
 
-# conf_backend = KvStoreFactory('file:///etc/cortx/sspl.json')
-conf_backend = KvStoreFactory('consul://consule.xyz.com:5050/sspl')
 
-conf.load(‘sspl’, conf_backend)
+#conf.load(‘sspl’, 'json:///etc/cortx/sspl.json')
+conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')
 
 ## Obtaining Configuration Values
 ConfStore.get() interface can be used to obtain configuration values as explained below.
@@ -93,11 +77,9 @@ Returns:
 
 **Example:**
 `from cortx.utils.ConfStore import ConfStore`
-`from cortx.utils.ConfStore import KVStore`
  
 `conf = ConfStore()`
-`conf_backend = KvStoreFactory('file:///etc/cortx/sspl.json')`
-`conf.load(‘sspl’, conf_backend)`
+`conf.load(‘sspl’, 'file:///etc/cortx/sspl.json')`
 `# Obtain values`
 `user = conf.get(‘sspl’, ‘management.user’, default_value=None)`
 
@@ -105,9 +87,9 @@ Please note that you can have multiple ConfStore instances. However if you need 
 
 Example:
 
-`from cortx.utils.conf_store import ConfStore`
+`from cortx.utils.conf_store import Conf`
  
-`class Conf:`
+`Conf.load(index, backend_url)`
     `_conf = None`
     `def init(conf_file):`
         `Conf._conf = ConfStore()`
