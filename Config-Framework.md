@@ -55,11 +55,15 @@ index: show key name for the config values loaded in to the confstore in-memory.
 **Consul:** “consul://server:port/<prefix>”
 
 ## Load Configurations
+
 To load a configuration you will need an instance of ConfStore and execute load() interface with backend_url as above mentioned, as shown in the example below.
 
 ConfStore.load(index, backend_url) 
+
 where
+
 > index			Identifier for configuration. This could be Module ID or even any common ID. 
+
 > backend_url		Backend for conf store. from where the confStore loads configuration into its in-memory.
 
 **Example:**
@@ -78,9 +82,12 @@ where
 `**ConfStore.get(index, key, default_value)**`
 
 Input Parameters:
-	index		Identifier for configuration. This could be Module ID or even any common ID.
-	Key		Config Key whose value needs to be obtained. 
-	default_value	If key is not present, default value is returned
+>index		Identifier for configuration. This could be Module ID or even any common ID.
+
+>Key		Config Key whose value needs to be obtained. 
+
+>default_value	If key is not present, default value is returned
+
 Returns:
 	Value of the Config Key or Default Value 
 
