@@ -31,7 +31,7 @@ A ConfStore instance is required to maintain conf entries as shown in the exampl
 
 **Example:**
  
-`from cortx.utils.conf_store import ConfStore `
+`from cortx.utils.conf_store import ConfStore`
 `conf = ConfStore()`
 
 ## Define ConfStore Backend
