@@ -44,10 +44,14 @@ where the
 backend_url:- representing the file/ distributed Key-value storage (consul) where configuration exist. 
 index: show key name for the config values loaded in to the confstore in-memory.
 
-**Examples:** 
+**Examples:**
+ 
 **JSON:** “json:///etc/myconf.json” 
+
 **YAML:** “yaml:///etc/myconf.yaml” 
+
 **Ini:** “ini:///etc/myconf.ini” 
+
 **Consul:** “consul://server:port/<prefix>”
 
 ## Load Configurations
@@ -58,16 +62,19 @@ where
 > index			Identifier for configuration. This could be Module ID or even any common ID. 
 > backend_url		Backend for conf store. from where the confStore loads configuration into its in-memory.
 
-**Example:** 
+**Example:**
+ 
 `from cortx.utils.ConfStore import ConfStore`
  
 `conf = ConfStore()`
 
 
 `#conf.load(‘sspl’, 'json:///etc/cortx/sspl.json')`
+
 `conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')`
 
 `## Obtaining Configuration Values`
+
 `ConfStore.get() interface can be used to obtain configuration values as explained below.`
 
 `**ConfStore.get(index, key, default_value)**`
