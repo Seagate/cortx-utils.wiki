@@ -85,6 +85,7 @@ Returns:
 	Value of the Config Key or Default Value 
 
 **Example:**
+
 `from cortx.utils.ConfStore import ConfStore`
  
 `conf = ConfStore()`
@@ -110,12 +111,17 @@ Example:
 `print(value)`
 
 ## Set Configuration Values
+
 ConfStore.set() interface can be used to store / update config values. However you would need to use ConfStore.save() to be able to save the config back into the config backend. 
 
 ConfStore.set(index, key, val)
+
 Where:
+
 > index		Identifier for configuration. This could be Module ID or even any common ID.
+
 > key		List of keys to be set
+
 > val		List of values 
 
 **Example:**
