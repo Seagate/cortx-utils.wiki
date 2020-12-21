@@ -73,9 +73,7 @@ where
 
 `conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')`
 
-`## Obtaining Configuration Values`
-
-`ConfStore.get() interface can be used to obtain configuration values as explained below.`
+`## Obtaining Configuration Values ConfStore.get() interface can be used to obtain configuration values as explained below.`
 
 `**ConfStore.get(index, key, default_value)**`
 
@@ -90,8 +88,11 @@ Returns:
 `from cortx.utils.ConfStore import ConfStore`
  
 `conf = ConfStore()`
+
 `conf.load(‘sspl’, 'file:///etc/cortx/sspl.json')`
+
 `# Obtain values`
+
 `user = conf.get(‘sspl’, ‘management.user’, default_value=None)`
 
 Please note that you can have multiple ConfStore instances. However if you need a singleton instance then you can follow the example below:
