@@ -32,6 +32,7 @@ A ConfStore instance is required to maintain conf entries as shown in the exampl
 **Example:**
  
 `from cortx.utils.conf_store import ConfStore`
+
 `conf = ConfStore()`
 
 ## Define ConfStore Backend
@@ -39,7 +40,10 @@ In order to work with ConfStore, you first need to decide and instantiate ConfSt
 
 `conf_store.load(index, backend_url)`
 
-where the backend_url representing the backend where configuration is stored and the index show key name of the value loaded to be stored in confstore.
+where the 
+backend_url:- representing the file/ distributed Key-value storage (consul) where configuration exist. 
+index: show key name for the config values loaded in to the confstore in-memory.
+
 **Examples:** 
 **JSON:** “json:///etc/myconf.json” 
 **YAML:** “yaml:///etc/myconf.yaml” 
@@ -55,18 +59,18 @@ where
 > backend_url		Backend for conf store. from where the confStore loads configuration into its in-memory.
 
 **Example:** 
-from cortx.utils.ConfStore import ConfStore
+`from cortx.utils.ConfStore import ConfStore`
  
-conf = ConfStore()
+`conf = ConfStore()`
 
 
-#conf.load(‘sspl’, 'json:///etc/cortx/sspl.json')
-conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')
+`#conf.load(‘sspl’, 'json:///etc/cortx/sspl.json')`
+`conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')`
 
-## Obtaining Configuration Values
-ConfStore.get() interface can be used to obtain configuration values as explained below.
+`## Obtaining Configuration Values`
+`ConfStore.get() interface can be used to obtain configuration values as explained below.`
 
-**ConfStore.get(index, key, default_value)**
+`**ConfStore.get(index, key, default_value)**`
 
 Input Parameters:
 	index		Identifier for configuration. This could be Module ID or even any common ID.
