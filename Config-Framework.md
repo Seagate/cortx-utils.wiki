@@ -103,7 +103,7 @@ Returns:
 
 `user = conf.get(‘sspl’, ‘management.user’, default_value=None)`
 
-Please note that you can have multiple ConfStore instances. However if you need a singleton instance then you can follow the example below:
+Please note that you can have multiple ConfStore instances. However if you need a singleton instance then you can follow the Conf class example below:
 
 Example:
 
