@@ -100,17 +100,14 @@ Please note that you can have multiple ConfStore instances. However if you need 
 Example:
 
 `from cortx.utils.conf_store import Conf`
- 
-`Conf.load(index, backend_url)`
-    `_conf = None`
-    `def init(conf_file):`
-        `Conf._conf = ConfStore()`
-        `Conf._conf.load((‘global’, ‘file://%s’ %conf_file)`
-    `def get(key):`
-        `return Conf._conf.get(key)`
- 
-`Conf.init(‘/etc/my_module.yaml’)`
-`User = Conf.get(‘management.user’, default_value=’sspl’)`
+
+`#Conf.load('sspl', 'file:///etc/cortx/sspl.json')` 
+
+`Conf.load('sspl', 'file://%s' %conf_file)`
+
+`User = Conf.get('sspl', 'management.user', default_value=’sspl’)`
+
+`print(value)`
 
 ## Set Configuration Values
 ConfStore.set() interface can be used to store / update config values. However you would need to use ConfStore.save() to be able to save the config back into the config backend. 
