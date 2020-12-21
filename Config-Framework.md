@@ -113,9 +113,8 @@ Example:
 
 `Conf.load('sspl', 'file://%s' %conf_file)`
 
-`User = Conf.get('sspl', 'management.user', default_value=’sspl’)`
+`user = Conf.get('sspl', 'management.user', default_value=’sspl’)`
 
-`print(value)`
 
 ## Set Configuration Values
 
