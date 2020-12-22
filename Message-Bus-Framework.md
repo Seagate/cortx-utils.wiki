@@ -114,10 +114,11 @@ from cortx.utils.message_bus import MessageConsumer
 
 id, group, type = "sspl_actuator", "cortx_monitor", "actuator_requests" 
 consumer = MessageConsumer(message_bus, consumer_id=id, consumer_group=group, message_type=type)  
-messages = consumer.receive() 
-# Process messages 
-for message in messages:  
-    print(message) 
-
-consumer.Ack() 
+while True:
+    try:
+        message = consumer.receive()
+        print(message)
+        consumer.ack()
+    except Exception as e:
+        break 
 ```
