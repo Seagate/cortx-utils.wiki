@@ -27,7 +27,7 @@ Message Server should be installed, configured and running on the system or in t
 | RabbitMQ      |                               -                                   |
 
 * #### Message Bus Configuration
-Configuration is stored in /etc/cortx/message_bus.json
+Configuration is stored in /etc/cortx/message_bus.conf
 
 | Parameter           |                         Description                               |
 | ------------------- |:------------------------------------------------------------------|
