@@ -1,6 +1,6 @@
 # Preparations
-Install Java
-$ yum install java 
+Install Java\
+$ yum install java\ 
 $ yum install java-devel
 
 # Kafka 1 node Setup
