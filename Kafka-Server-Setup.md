@@ -5,17 +5,21 @@ $ yum install java-devel
 
 # Kafka 1 node Setup
 Download kafka binary using the command\
+```
 $ curl “https://downloads.apache.org/kafka/2.7.0/kafka_2.13-2.7.0.tgz"
 
 $ tar -xzf kafka_2.13-2.7.0.tgz
+```
 
 From the kafka directory, start the zookeeper server\
-
+```
 $ cd kafka_2.13-2.7.0\
 $ bin/zookeeper-server-start.sh config/zookeeper.properties
-
+```
 Start the kafka broker service\
+```
 $ bin/kafka-server-start.sh config/server.properties
+```
 
 # Kafka 3 node Cluster Setup
 Download kafka (latest version 2.6.0) binary using the command
