@@ -4,19 +4,19 @@ $ yum install java\
 $ yum install java-devel
 
 # Kafka 1 node Setup
-Download kafka binary using the command\
+Download kafka binary using the command
 ```
 $ curl “https://downloads.apache.org/kafka/2.7.0/kafka_2.13-2.7.0.tgz"
 
 $ tar -xzf kafka_2.13-2.7.0.tgz
 ```
 
-From the kafka directory, start the zookeeper server\
+From the kafka directory, start the zookeeper server
 ```
-$ cd kafka_2.13-2.7.0\
+$ cd kafka_2.13-2.7.0
 $ bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
-Start the kafka broker service\
+Start the kafka broker service
 ```
 $ bin/kafka-server-start.sh config/server.properties
 ```
