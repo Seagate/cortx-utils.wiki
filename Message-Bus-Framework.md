@@ -92,6 +92,7 @@ id, type = "sspl_sensor", "Alert"
 producer = MessageProducer(message_bus, producer_id=id, message_type=type)
 messages = ["This is message1", "This is message2"]
 producer.send(messages)
+producer.purge()
 ```
 
 # Receiving Messages 
