@@ -1,186 +1,118 @@
 # ConfStore
 ## Overview
-ConfStore Framework provides an easy-to-use platform which can be used to load or store configurations on a node from any backing storag (be local or distributed), reliably and efficiently. It is a common framework and agnostic to the backing storage software e.g. FileStorage, PillarStorage etc 
-**Example:**
-* FileStorage
-* PillarStorage
-* ConsulStorage
-* JsonStorage
-* YamlStorage
-
-## Typical list of features provided by ConfStore Framework
-* Load or Store Configurations
-* Python Interfaces
-* KV Store Abstraction over various File or DB Storage
+ConfStore Framework provides an easy-to-use platform which can be used to load or store configurations on a node from any backing storage (be local or distributed), reliably and efficiently. It is a common framework and agnostic to the backing storage software e.g. FileStorage, PillarStorage etc. 
+ 
+Typical list of features provided by ConfStore Framework
+> * Basic Configuration Handling like loading / saving configuration from/to files. 
+> * KV Store Abstraction over various File or DB Storage
+> * Copy / Backup configuration from one store to the other
+> * Python Interfaces
 
 ConfStore Framework implements a python framework and can be consumed directly by python programs. 
 
-## Pre-requisite
-Following preparation must be done before using ConfStore framework. 
+Terms
 
-## Config Backend Storage Setup
-Depending on the configuration backend you will need to setup backend storage which could be one of the following. 
-File Storage (Any config file, e.g. /etc/cortx/sspl.conf)
-Consul Storage 
-Salt Pillar Storage 
+***
+Term > Description
+***
+ConfStore >  Abstracted Storage for storing config entries and working with it. 
+KVStore >  Abstraction over various KV based Storages, works as Config backend.
+Index >  Config Domain containing a set of config keys and values loaded from a config backend.
+Key >  Config Key representing a given config entry. It can also be hierarchical e.g. “k1.k2.k3” or “x.y[2].z”.
+JSON >  File in json format working as the storing configuration.
 
+Pre-requisite
+Depending on the configuration backend you will need to setup backend storage which could be any of the following. 
+> 1. File Storage (Any config file, e.g. /etc/cortx/sspl.conf) of any format, e.g. json, yaml, xml, etc.
+> 2. Consul Storage 
+> 3. Salt Pillar Storage 
 
-## Working with ConfStore
-### Instantiating ConfStore  
-A ConfStore instance is required to maintain conf entries as shown in the example below. 
+Working with ConfStore
+Basic ConfStore Functions
 
-**Example:**
- 
-`from cortx.utils.conf_store import ConfStore`
+ConfStore uses KVStore module which offers an abstraction over various backends, represented as URLs. A ConfStore is exposed as singleton instance to enable use of configuration infrastructure. Conf entries are associated with domains called index. There can be multiple indexes and corresponding conf entries each index loaded from a defined backend.  Config key represents a config entry with corresponding value. Config key can also be hierarchical format, i.e. “k1.k2.k3” which is stored in hierarchy when stored in the json format. Key can also have list in the middle, e.g. “x.y[2].z”. 
 
-`conf = ConfStore()`
-
-## Define ConfStore Backend
-In order to work with ConfStore, you first need to decide and instantiate ConfStore backend which internally calls KvStore that offers a range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
-
-`conf_store.load(index, backend_url)`
-
-where the 
-backend_url:- representing the file/ distributed Key-value storage (consul) where configuration exist. 
-index: show key name for the config values loaded in to the confstore in-memory.
-
-**Examples:**
- 
-**JSON:** “json:///etc/myconf.json” 
-
-**YAML:** “yaml:///etc/myconf.yaml” 
-
-**Ini:** “ini:///etc/myconf.ini” 
-
-**Consul:** “consul://server:port/<prefix>”
-
-## Load Configurations
-
-To load a configuration you will need an instance of ConfStore and execute load() interface with backend_url as above mentioned, as shown in the example below.
-
-ConfStore.load(index, backend_url) 
-
-where
-
-> index			Identifier for configuration. This could be Module ID or even any common ID. 
-
-> backend_url		Backend for conf store. from where the confStore loads configuration into its in-memory.
-
-**Example:**
- 
-`from cortx.utils.ConfStore import ConfStore`
- 
-`conf = ConfStore()`
-
-
-`#conf.load(‘sspl’, 'json:///etc/cortx/sspl.json')`
-
-`conf.load(‘sspl’, 'consul://consule.xyz.com:5050/sspl')`
-
-`## Obtaining Configuration Values ConfStore.get() interface can be used to obtain configuration values as explained below.`
-
-`**ConfStore.get(index, key, default_value)**`
-
-Input Parameters:
->index		Identifier for configuration. This could be Module ID or even any common ID.
-
->Key		Config Key whose value needs to be obtained. 
-
->default_value	If key is not present, default value is returned
-
-Returns:
-	Value of the Config Key or Default Value 
-
-**Example:**
-
-`from cortx.utils.ConfStore import ConfStore`
- 
-`conf = ConfStore()`
-
-`conf.load(‘sspl’, 'file:///etc/cortx/sspl.json')`
-
-`# Obtain values`
-
-`user = conf.get(‘sspl’, ‘management.user’, default_value=None)`
-
-Please note that you can have multiple ConfStore instances. However if you need a singleton instance then you can follow the Conf class example below:
+Example below shows a sample program working with config entries stored in a json file. 
 
 Example:
-
 `from cortx.utils.conf_store import Conf`
-
-`#Conf.load('sspl', 'file:///etc/cortx/sspl.json')` 
-
-`Conf.load('sspl', 'file://%s' %conf_file)`
-
-`user = Conf.get('sspl', 'management.user', default_value=’sspl’)`
-
-
-## Set Configuration Values
-
-ConfStore.set() interface can be used to store / update config values. However you would need to use ConfStore.save() to be able to save the config back into the config backend. 
-
-ConfStore.set(index, key, val)
-
-Where:
-
-> index		Identifier for configuration. This could be Module ID or even any common ID.
-
-> key		List of keys to be set
-
-> val		List of values 
-
-**Example:**
  
-`from cortx.utils.ConfStore import ConfStore`
-`from cortx.utils.ConfStore import KVStore`
+`# Load Configuration`
+`Conf.load(‘index1’, ‘json:///etc/cortx/cortx.conf’)`
+`Conf.load(‘index2’, ‘consul://consul.cortx.colo.com/cortx/prefix’)`
  
-`conf = ConfStore()`
-`conf_backend = KvStoreFactory('file:///etc/cortx/sspl.json')`
-`conf.load(‘sspl’, conf_backend)`
-
-`# Set config values`
-`conf.set(‘sspl’, ‘management.user’, ‘sspl’)`
-`user = conf.get(‘sspl’, ‘management.user’, ‘sspl’)`
+`# Get Config entries`
+`val1 =  Conf.get(‘index1’, ‘key1’)`
+`val2 =  Conf.get(‘index1’, ‘keygroup2.key.subkey’)`
  
-## Saving Configurations
-You would need to use ConfStore.save() to be able to save the config back into the config backend. 
+`# Modify Config entries`
+`Conf.set(‘index1’, ‘keygroup3.key.subkey’, ‘value’)`
+`Conf.save(‘index1’)`
 
-ConfStore.save(index)
-Where:
-> Index	Index which needs to be saved.
-**Example:**
-`from cortx.utils.ConfStore import ConfStore`
-`from cortx.utils.ConfStore import KVStore`
+KVStore allows range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
+
+**Examples: **
+> File: “json:///etc/myconf.json” 
+> Consul: “consul://server:port/<prefix>”
+
+Here is the sample 
+# Sample Config 
+“management”: [
+  {
+    “user”: “john” 
+    “password”: “x@Dsff54”
+  }
+  {
+     …
+  }
+}  
+
+**Copy of Configuration **
+# Provisioner
+Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
+Conf.set()
  
-`conf = ConfStore()`
-`conf_backend = KvStoreFactory('file:///etc/cortx/sspl.json')`
-`conf.load(‘sspl’, conf_backend)`
+# CSM Setup
+Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
+Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty 
+ 
+Conf.copy(‘index1’, ‘index2’, key_list) # “mykey*”
+ 
+# CSM
+Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty 
+Conf.get(‘index2’, ‘cluster.id’)
 
-`# Set config values`
-`conf.set(‘sspl’, ‘management.user’, ‘sspl’)`
-`conf.save(‘sspl’)`
+**Subscribing for Configuration Changes**
 
-Subscribing for Configuration Changes
 Users of confStore can even subscribe for the changes in the configuration backend so that if someone changes configuration files, callers are notified about it. This is done with the help of callback which is called in case of changes in the configuration values. 
 
-ConfStore.subscribe(index, action, parameters=None)
+**Example:**
+
+`from cortx.utils.ConfStore import Conf`
+`Conf.load(‘sspl’, ‘json:///etc/sspl.conf’)`
+ 
+`# Set config values`
+`Conf.subscribe(‘sspl’, Conf.ACT_CALLBACK, my_callback)`
+`# Conf.subscribe(‘sspl’, Conf.ACT_RELOAD)`
+ 
+`def my_callback(index): `
+    `# Take Lock`
+    `Conf.load(index, ‘json:///etc/sspl.conf’)`
+
+
+Appendix-A: ConfStore Interfaces
+
+**Conf.load(index, url)**
 
 Where:
-> Index 		Identifier for configuration. This could be Module ID or even any common ID.
-> Action		Action to be taken when there is a change in the configuration backend. Possible values:
-> 			ConfStore.ACT_RELOAD – Reload Configuration Values
-> 			ConfStore.ACT_CALLBACK – Callback given function
-> Parameters	In case of ACT_CALLBACK, parameters is the function reference which needs to be called back.
+index > Identifier for configuration. This could be Module ID or even any common ID. 
+url > URL representing the Backend for conf store.
 
-Example:
-`from cortx.utils.ConfStore import ConfStore`
-`from cortx.utils.ConfStore import KVStore`
- 
-`conf = ConfStore()`
-`conf_backend = KvStoreFactory('file:///etc/cortx/sspl.json')`
-`conf.load(‘sspl’, conf_backend)`
+Conf.get(index, key, default_value)
+Input Parameters:
+index > Identifier for configuration. This could be Module ID or even any common ID.
+key >  Config Key whose value needs to be obtained. 
+default_value > If key is not present, default value is returned.
 
-`# Set config values`
-`conf.subscribe(‘sspl’, ConfStore.ACT_RELOAD)`
-
+**Returns:**
+> Value of the Config Key or Default Value 
