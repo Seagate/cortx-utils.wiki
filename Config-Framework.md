@@ -116,3 +116,9 @@ default_value > If key is not present, default value is returned.
 
 **Returns:**
 > Value of the Config Key or Default Value 
+
+Conf.set(index, key, val)
+Where:
+	index		Identifier for configuration. This could be Module ID or even any common ID.
+	key		List of keys to be set
+	val		List of values 
