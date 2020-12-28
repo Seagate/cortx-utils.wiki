@@ -8,7 +8,7 @@ Download kafka binary using the command and extract it
 ```
 $ curl "https://mirrors.estointernet.in/apache/kafka/2.7.0/kafka_2.13-2.7.0.tgz" -o kafka.tgz
 $ tar -xzf kafka.tgz
-$ cd kafka
+$ cd kafka_2.13-2.7.0
 ```
 
 From the kafka directory, start the zookeeper server
