@@ -1,4 +1,4 @@
-             **This wiki is out-of-date at the moment. Please refer to this document(https://seagatetechnology.sharepoint.com/:w:/r/sites/gteamdrv1/tdrive1224/_layouts/15/guestaccess.aspx?e=oGvE26&share=EYpm6PYwZ7lBrxy95GasQVcBiVYuH-u61b3FAS-RW8K4cw) for Message Bus Specification**
+             **This wiki is out-of-date at the moment. Please refer to this [document](https://seagatetechnology.sharepoint.com/:w:/r/sites/gteamdrv1/tdrive1224/_layouts/15/guestaccess.aspx?e=oGvE26&share=EYpm6PYwZ7lBrxy95GasQVcBiVYuH-u61b3FAS-RW8K4cw) for Message Bus Specification**
 
 # Overview
 Message Bus Framework provides an **easy-to-use platform** which can be used to **send or receive messages across any component on a node to any other component on the other nodes**, reliably and efficiently, using message queues protocols e.g. AMQP. It is a common framework and agnostic to the messaging software e.g. Kafka, Rabbit MQ, etc.   
