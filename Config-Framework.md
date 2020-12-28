@@ -16,18 +16,31 @@ Terms
 Term > Description
 ***
 ConfStore >  Abstracted Storage for storing config entries and working with it. 
+
+***
+
 KVStore >  Abstraction over various KV based Storages, works as Config backend.
+
+***
+
 Index >  Config Domain containing a set of config keys and values loaded from a config backend.
+
 Key >  Config Key representing a given config entry. It can also be hierarchical e.g. “k1.k2.k3” or “x.y[2].z”.
+
 JSON >  File in json format working as the storing configuration.
 
 Pre-requisite
+
 Depending on the configuration backend you will need to setup backend storage which could be any of the following. 
+
 > 1. File Storage (Any config file, e.g. /etc/cortx/sspl.conf) of any format, e.g. json, yaml, xml, etc.
+
 > 2. Consul Storage 
+
 > 3. Salt Pillar Storage 
 
 Working with ConfStore
+
 Basic ConfStore Functions
 
 ConfStore uses KVStore module which offers an abstraction over various backends, represented as URLs. A ConfStore is exposed as singleton instance to enable use of configuration infrastructure. Conf entries are associated with domains called index. There can be multiple indexes and corresponding conf entries each index loaded from a defined backend.  Config key represents a config entry with corresponding value. Config key can also be hierarchical format, i.e. “k1.k2.k3” which is stored in hierarchy when stored in the json format. Key can also have list in the middle, e.g. “x.y[2].z”. 
@@ -35,28 +48,39 @@ ConfStore uses KVStore module which offers an abstraction over various backends,
 Example below shows a sample program working with config entries stored in a json file. 
 
 Example:
+
 `from cortx.utils.conf_store import Conf`
  
 `# Load Configuration`
+
 `Conf.load(‘index1’, ‘json:///etc/cortx/cortx.conf’)`
+
 `Conf.load(‘index2’, ‘consul://consul.cortx.colo.com/cortx/prefix’)`
  
 `# Get Config entries`
+
 `val1 =  Conf.get(‘index1’, ‘key1’)`
+
 `val2 =  Conf.get(‘index1’, ‘keygroup2.key.subkey’)`
  
 `# Modify Config entries`
+
 `Conf.set(‘index1’, ‘keygroup3.key.subkey’, ‘value’)`
+
 `Conf.save(‘index1’)`
 
 KVStore allows range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
 
 **Examples: **
+
 > File: “json:///etc/myconf.json” 
+
 > Consul: “consul://server:port/<prefix>”
 
 Here is the sample 
+
 # Sample Config 
+
 “management”: [
   {
     “user”: “john” 
@@ -68,19 +92,26 @@ Here is the sample
 }  
 
 **Copy of Configuration **
+
 # Provisioner
-Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
-Conf.set()
+
+`Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)`
+
+`Conf.set()`
  
 # CSM Setup
-Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
-Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty 
+
+`Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)`
+
+`Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty `
  
-Conf.copy(‘index1’, ‘index2’, key_list) # “mykey*”
+`Conf.copy(‘index1’, ‘index2’, key_list) # “mykey*”`
  
 # CSM
-Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty 
-Conf.get(‘index2’, ‘cluster.id’)
+
+`Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty `
+
+`Conf.get(‘index2’, ‘cluster.id’)`
 
 **Subscribing for Configuration Changes**
 
@@ -89,14 +120,19 @@ Users of confStore can even subscribe for the changes in the configuration backe
 **Example:**
 
 `from cortx.utils.ConfStore import Conf`
+
 `Conf.load(‘sspl’, ‘json:///etc/sspl.conf’)`
  
 `# Set config values`
+
 `Conf.subscribe(‘sspl’, Conf.ACT_CALLBACK, my_callback)`
+
 `# Conf.subscribe(‘sspl’, Conf.ACT_RELOAD)`
  
 `def my_callback(index): `
+
     `# Take Lock`
+
     `Conf.load(index, ‘json:///etc/sspl.conf’)`
 
 
@@ -105,20 +141,52 @@ Appendix-A: ConfStore Interfaces
 **Conf.load(index, url)**
 
 Where:
-index > Identifier for configuration. This could be Module ID or even any common ID. 
-url > URL representing the Backend for conf store.
 
-Conf.get(index, key, default_value)
-Input Parameters:
-index > Identifier for configuration. This could be Module ID or even any common ID.
-key >  Config Key whose value needs to be obtained. 
-default_value > If key is not present, default value is returned.
+       index            Identifier for configuration. This could be Module ID or even any common ID. 
+
+       url              URL representing the Backend for conf store.
+
+**Conf.get(index, key, default_value)**
+
+**Input Parameters:**
+
+	index		Identifier for configuration. This could be Module ID or even any common ID.
+
+	Key		Config Key whose value needs to be obtained. 
+
+	default_value	If key is not present, default value is returned
 
 **Returns:**
+
 > Value of the Config Key or Default Value 
 
-Conf.set(index, key, val)
+**Conf.set(index, key, val)**
+
 Where:
 	index		Identifier for configuration. This could be Module ID or even any common ID.
 	key		List of keys to be set
 	val		List of values 
+
+**Conf.copy(source_index, destination_index)**
+
+Where:
+	source_Index		Index which needs to be saved. 
+	destination_index	
+
+**Conf.save(index)**
+
+Where:
+
+	Index	Index which needs to be saved. 
+
+**ConfStore.subscribe(index, action, parameters=None)**
+
+Where:
+
+	Index 		Identifier for configuration. This could be Module ID or even any common ID.
+
+	Action		Action to be taken when there is a change in the configuration backend. Possible values:
+			ConfStore.ACT_RELOAD – Reload Configuration Values
+			ConfStore.ACT_CALLBACK – Callback given function
+
+	Parameters	In case of ACT_CALLBACK, parameters is the function reference which needs to be called back.
