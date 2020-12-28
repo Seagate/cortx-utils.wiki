@@ -6,9 +6,9 @@ $ yum install java-devel
 # Kafka 1 node Setup
 Download kafka binary using the command and extract it
 ```
-$ curl “https://downloads.apache.org/kafka/2.7.0/kafka_2.13-2.7.0.tgz"
-$ tar -xzf kafka_2.13-2.7.0.tgz
-$ cd kafka_2.13-2.7.0
+$ curl “https://downloads.apache.org/kafka/2.7.0/kafka_2.13-2.7.0.tgz" -o kafka.tgz
+$ tar -xzf kafka.tgz
+$ cd kafka
 ```
 
 From the kafka directory, start the zookeeper server
