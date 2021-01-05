@@ -49,26 +49,22 @@ ConfStore uses KVStore module which offers an abstraction over various backends,
 Example below shows a sample program working with config entries stored in a json file. 
 
 Example:
+```
+from cortx.utils.conf_store import Conf
 
-`from cortx.utils.conf_store import Conf`
- 
-`# Load Configuration`
+# Load Configuration
 
-`Conf.load(‘index1’, ‘json:///etc/cortx/cortx.conf’)`
+Conf.load(‘index1’, ‘json:///etc/cortx/cortx.conf’)
+Conf.load(‘index2’, ‘consul://consul.cortx.colo.com/cortx/prefix’)
 
-`Conf.load(‘index2’, ‘consul://consul.cortx.colo.com/cortx/prefix’)`
- 
-`# Get Config entries`
+# Get Config entries
+val1 =  Conf.get(‘index1’, ‘key1’)
+val2 =  Conf.get(‘index1’, ‘keygroup2.key.subkey’)
 
-`val1 =  Conf.get(‘index1’, ‘key1’)`
-
-`val2 =  Conf.get(‘index1’, ‘keygroup2.key.subkey’)`
- 
-`# Modify Config entries`
-
-`Conf.set(‘index1’, ‘keygroup3.key.subkey’, ‘value’)`
-
-`Conf.save(‘index1’)`
+# Modify Config entries
+Conf.set(‘index1’, ‘keygroup3.key.subkey’, ‘value’)
+Conf.save(‘index1’)
+```
 
 KVStore allows range of Configuration Backends which could be either file based or any other Key Value database based such as Consul. This is achieved merely by pointing to your configuration file or database in the form of a URL. 
 
