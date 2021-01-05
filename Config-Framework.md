@@ -4,10 +4,10 @@
 ConfStore Framework provides an easy-to-use platform which can be used to load or store configurations on a node from any backing storage (be local or distributed), reliably and efficiently. It is a common framework and agnostic to the backing storage software e.g. FileStorage, PillarStorage etc. 
  
 Typical list of features provided by ConfStore Framework
-> * Basic Configuration Handling like loading / saving configuration from/to files. 
-> * KV Store Abstraction over various File or DB Storage
-> * Copy / Backup configuration from one store to the other
-> * Python Interfaces
+* Basic Configuration Handling like loading / saving configuration from/to files. 
+* KV Store Abstraction over various File or DB Storage
+* Copy / Backup configuration from one store to the other
+* Python Interfaces
 
 ConfStore Framework implements a python framework and can be consumed directly by python programs. 
 
