@@ -1,4 +1,3 @@
-# ConfStore
 # This wiki is out-of-date at the moment. Please refer to this [document](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7BA68B2DB0-B041-4136-8F51-94F0A4685D1E%7D&file=ConfStore_Specification.docx&action=default&mobileredirect=true) for ConfStore Specification
 
 ## Overview
