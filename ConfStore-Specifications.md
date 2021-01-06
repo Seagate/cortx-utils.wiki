@@ -67,7 +67,7 @@ KVStore allows range of Configuration Backends which could be either file based 
 
 > Consul: “consul://server:port/<prefix>”
 
-## Configurable Delimiter
+### Configurable Delimiter
 ConfStore key delimiter can be configured with the user desired custom one. ConfStore allows the user to configure delimiter from one of the following below
 
 ```
@@ -157,7 +157,70 @@ def my_callback(index):
     Conf.load(index, ‘json:///etc/sspl.conf’)
 ```
 
-## Appendix-A: ConfStore Interfaces
+### Using ConfStore CLI
+For programs other than python, ConfStore can be used in the CLI form. Below are the example commands
+
+```
+# url= json:///mypath/file.json 
+# conf $url set “k1=v1” 
+# conf $url get “k1”
+v1
+# conf $url set “k2>k3=v3;k4=v4”
+# conf $url get “k1;k2>k3”
+v1;v3
+# conf $url delete “k2>k3”
+
+# conf $url set “k4[2]>k5=v6”  <= Note : Indexing works only for json file format
+# conf $url get “k4”
+[[{}, {}, {'k5': 'v6'}]]
+# conf $url get “k4[2]”
+[{'k5': 'v6'}]
+# conf $url get “k4[2]>k5”
+[‘v6’]
+# conf $url set  "k6>k4[2]>k5=v3”
+# conf $url get “k6”
+[{'k4': [{}, {}, {'k5': 'v3'}]}]
+```
+## Appendix-A: ConfStore CLI Commands
+
+Generic format for CLI is as below
+### conf url <command> <arguments>
+Where: 
+
+        url             representing the Backend for conf store
+
+        command         represents the action from: set, get, delete
+
+        arguments       based on the command, next argument
+
+Specific command format as follows
+
+### conf url set kv_spec
+Where: 
+        kv_spec         One or more Key Value pair in “key=val” format. Multiple key value pairs are separated using “;”
+
+Example(s): “k1=v1”, “k1=v1;k2=v2”
+
+This command adds the keys and specified values to the conf store. If the key exists, then old value is overwritten.
+
+### conf get key_list
+Where: 
+       key_list         One or more Key(s). Multiple keys are separated using “;”
+
+Example(s): “k1”, “k1>k2;k3”
+
+This command retrieves the values for the keys in the argument.
+
+conf delete key_list
+
+Where: 
+        key_list        One or more Key(s). Multiple keys are separated using “;”
+
+Example(s): “k1”, “k1>k2;k3”
+
+This command deletes the keys mentioned in the arguments (and the associated values) from the conf store.
+
+## Appendix-B: ConfStore Interfaces
 
 ### Conf.load(index, url)
 
