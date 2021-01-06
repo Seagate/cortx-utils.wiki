@@ -1,7 +1,7 @@
 Welcome to the cortx-utils wiki!
 # Python Utilities
 * [Validation Framework](https://github.com/Seagate/cortx-utils/wiki/Validation-Framework)
-* [Config Framework](https://github.com/Seagate/cortx-utils/wiki/ConfStore-Specifications)
+* [ConfStore](https://github.com/Seagate/cortx-utils/wiki/ConfStore-Specifications)
 * [Message Bus Framework](https://github.com/Seagate/cortx-utils/wiki/Message-Bus-Framework)
 * [KV Store](https://github.com/Seagate/cortx-utils/wiki/KV-Store)
 * [DB Store](https://github.com/Seagate/cortx-utils/wiki/DB-Store)
