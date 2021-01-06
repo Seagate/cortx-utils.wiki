@@ -35,7 +35,7 @@ Depending on the configuration backend you will need to setup backend storage wh
 
 ## Working with ConfStore
 
-**Basic ConfStore Functions**
+### Basic ConfStore Functions
 
 ConfStore uses KVStore module which offers an abstraction over various backends, represented as URLs. A ConfStore is exposed as singleton instance to enable use of configuration infrastructure. Conf entries are associated with domains called index. There can be multiple indexes and corresponding conf entries each index loaded from a defined backend.  Config key represents a config entry with corresponding value. Config key can also be hierarchical format, i.e. “k1.k2.k3” which is stored in hierarchy when stored in the json format. Key can also have list in the middle, e.g. “x.y[2].z”. 
 
@@ -98,7 +98,7 @@ Conf.set(‘index1’, ‘colors[3]’, ‘CMYK’)
 Conf.delete(‘index1’, ‘stats[1]>health’)
 ```
 
-**Copy of Configuration **
+### Copy of Configuration
 ```
 # Provisioner
 Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
@@ -114,7 +114,7 @@ Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty
 Conf.get(‘index2’, ‘cluster.id’)
 ```
 
-**Subscribing for Configuration Changes**
+### Subscribing for Configuration Changes
 
 Users of confStore can even subscribe for the changes in the configuration backend so that if someone changes configuration files, callers are notified about it. This is done with the help of callback which is called in case of changes in the configuration values. 
 
@@ -132,9 +132,9 @@ def my_callback(index):
     Conf.load(index, ‘json:///etc/sspl.conf’)
 ```
 
-Appendix-A: ConfStore Interfaces
+## Appendix-A: ConfStore Interfaces
 
-**Conf.load(index, url)**
+### Conf.load(index, url)
 
 Where:
 
@@ -142,7 +142,7 @@ Where:
 
        url              URL representing the Backend for conf store.
 
-**Conf.get(index, key, default_value)**
+### Conf.get(index, key, default_value)
 
 **Input Parameters:**
 
@@ -156,26 +156,26 @@ Where:
 
 > Value of the Config Key or Default Value 
 
-**Conf.set(index, key, val)**
+### Conf.set(index, key, val)
 
 Where:
 	index		Identifier for configuration. This could be Module ID or even any common ID.
 	key		List of keys to be set
 	val		List of values 
 
-**Conf.copy(source_index, destination_index)**
+### Conf.copy(source_index, destination_index)
 
 Where:
 	source_Index		Index which needs to be saved. 
 	destination_index	
 
-**Conf.save(index)**
+### Conf.save(index)
 
 Where:
 
 	Index	Index which needs to be saved. 
 
-**ConfStore.subscribe(index, action, parameters=None)**
+### ConfStore.subscribe(index, action, parameters=None)
 
 Where:
 
