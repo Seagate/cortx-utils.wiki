@@ -59,10 +59,10 @@ Conf.load(‘index2’, ‘consul://consul.cortx.colo.com/cortx/prefix’)
 
 # Get Config entries
 val1 =  Conf.get(‘index1’, ‘key1’)
-val2 =  Conf.get(‘index1’, ‘keygroup2.key.subkey’)
+val2 =  Conf.get(‘index1’, ‘keygroup2>key>subkey’)
 
 # Modify Config entries
-Conf.set(‘index1’, ‘keygroup3.key.subkey’, ‘value’)
+Conf.set(‘index1’, ‘keygroup3>key>subkey’, ‘value’)
 Conf.save(‘index1’)
 ```
 
