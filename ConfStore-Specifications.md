@@ -67,6 +67,31 @@ KVStore allows range of Configuration Backends which could be either file based 
 
 > Consul: “consul://server:port/<prefix>”
 
+## Configurable Delimiter
+ConfStore key delimiter can be configured with the user desired custom one. ConfStore allows the user to configure delimiter from one of the following below
+
+```
+':' (Colon)
+'>'(Greater than)
+'.'(Dot)
+'|'(Pipe)
+';' (semi-colon)  
+'/' (Forward slash)
+```
+Below example shows how to configure a custom delimiter
+
+**Example: Using ConfStore init configure custom delimiter**
+
+```
+from cortx.utils.ConfStore import Conf 
+Conf.load(‘index1’, ‘json://etc/sspl.conf’)
+ 
+# Configuring ‘.’ as delimiter
+Conf.init(delim=’.’)
+  
+Conf.get(‘index1’, ‘cluster.id’)
+```
+
 ConfStore Keys may also include array indexes in the keys. e.g. “x.y[1].z”. Key component with index will be considered to be an array and corresponding value will be returned / acted upon. Refer to the example below for JSON config file containing arrays / lists. 
 
 **Example: JSON Config File**
