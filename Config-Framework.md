@@ -11,7 +11,7 @@ Typical list of features provided by ConfStore Framework
 
 ConfStore Framework implements a python framework and can be consumed directly by python programs. 
 
-Terms
+# Terms
 
 ***
 Term > Description
@@ -26,7 +26,7 @@ Key - Config Key representing a given config entry. It can also be hierarchical 
 
 JSON - File in json format working as the storing configuration.
 
-Pre-requisite
+# Pre-requisite
 
 Depending on the configuration backend you will need to setup backend storage which could be any of the following. 
 
