@@ -186,27 +186,29 @@ v1;v3
 Generic format for CLI is as below
 ### conf url <command> <arguments>
 Where: 
-
+```
         url             representing the Backend for conf store
 
         command         represents the action from: set, get, delete
 
         arguments       based on the command, next argument
-
+```
 Specific command format as follows
 
 ### conf url set kv_spec
+```
 Where: 
-        kv_spec         One or more Key Value pair in “key=val” format. Multiple key value pairs are separated using “;”
-
+        kv_spec        One or more Key Value pair in “key=val” format. Multiple key value pairs are separated using “;”
+```
 Example(s): “k1=v1”, “k1=v1;k2=v2”
 
 This command adds the keys and specified values to the conf store. If the key exists, then old value is overwritten.
 
 ### conf get key_list
+```
 Where: 
-       key_list         One or more Key(s). Multiple keys are separated using “;”
-
+        key_list         One or more Key(s). Multiple keys are separated using “;”
+```
 Example(s): “k1”, “k1>k2;k3”
 
 This command retrieves the values for the keys in the argument.
@@ -214,8 +216,9 @@ This command retrieves the values for the keys in the argument.
 conf delete key_list
 
 Where: 
+```
         key_list        One or more Key(s). Multiple keys are separated using “;”
-
+```
 Example(s): “k1”, “k1>k2;k3”
 
 This command deletes the keys mentioned in the arguments (and the associated values) from the conf store.
