@@ -13,16 +13,13 @@ ConfStore Framework implements a python framework and can be consumed directly b
 
 ## Terms
 
-***
-Term > Description
-***
 ConfStore - Abstracted Storage for storing config entries and working with it. 
 
 KVStore - Abstraction over various KV based Storages, works as Config backend.
 
 Index - Config Domain containing a set of config keys and values loaded from a config backend.
 
-Key - Config Key representing a given config entry. It can also be hierarchical e.g. “k1.k2.k3” or “x.y[2].z”.
+Key - Config Key representing a given config entry. It can also be hierarchical e.g. “k1>k2>k3” or “x>y[2]>z”.
 
 JSON - File in json format working as the storing configuration.
 
@@ -73,75 +70,67 @@ KVStore allows range of Configuration Backends which could be either file based 
 ConfStore Keys may also include array indexes in the keys. e.g. “x.y[1].z”. Key component with index will be considered to be an array and corresponding value will be returned / acted upon. Refer to the example below for JSON config file containing arrays / lists. 
 
 **Example: JSON Config File**
-`{`
-   `"dsn" : "DBI:mysql:test",`
-   `"user" : "tester", `
-   `"colors" : [ "red", "green", "blue" ],`
-   `"stats" : [`
-        `{ "health" : 32, "vitality" : 11 },`
-        `{ "health" : 50, "vitality" : 12 }`
-   `]`
-`}`
+```
+{
+   "dsn" : "DBI:mysql:test",
+   "user" : "tester", 
+   "colors" : [ "red", "green", "blue" ],
+   "stats" : [
+        { "health" : 32, "vitality" : 11 },
+        { "health" : 50, "vitality" : 12 }
+   ]
+}
+```
 
 Below is the corresponding example to show how keys with arrays/lists can be accessed. 
 
 **Example: Using ConfStore to fetch and store keys with array indexes**
-
-`from cortx.utils.ConfStore import Conf`
-`Conf.load(‘index1’, ‘json://etc/sspl.conf’)`
+```
+from cortx.utils.ConfStore import Conf
+Conf.load(‘index1’, ‘json://etc/sspl.conf’)
  
-`Conf.get(‘index1’, ‘stats[0]>health’’) # Get config values by indexed -> return value: 32`
-`Conf.get(‘index1’, ‘colors[1]’’) # Get Config values by Indexed -> return value: green`
+Conf.get(‘index1’, ‘stats[0]>health’’) # Get config values by indexed -> return value: 32
+Conf.get(‘index1’, ‘colors[1]’’) # Get Config values by Indexed -> return value: green
  
-`Conf.set(‘index1’, ‘stats[2]>health’, ‘100’)`
-`Conf.set(‘index1’, ‘colors[3]’, ‘CMYK’)`
+Conf.set(‘index1’, ‘stats[2]>health’, ‘100’)
+Conf.set(‘index1’, ‘colors[3]’, ‘CMYK’)
  
-`Conf.delete(‘index1’, ‘stats[1]>health’)`
+Conf.delete(‘index1’, ‘stats[1]>health’)
+```
 
 **Copy of Configuration **
-
+```
 # Provisioner
+Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
+Conf.set()
 
-`Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)`
-
-`Conf.set()`
- 
 # CSM Setup
-
-`Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)`
-
-`Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty `
- 
-`Conf.copy(‘index1’, ‘index2’, key_list) # “mykey*”`
+Conf.load(‘index1’, ‘pillar://pillar-server/cortx’)
+Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty 
+Conf.copy(‘index1’, ‘index2’, key_list) # “mykey*”
  
 # CSM
-
-`Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty `
-
-`Conf.get(‘index2’, ‘cluster.id’)`
+Conf.load(‘index2’, ‘json:///etc/cortx/csm.conf’) # Empty
+Conf.get(‘index2’, ‘cluster.id’)
+```
 
 **Subscribing for Configuration Changes**
 
 Users of confStore can even subscribe for the changes in the configuration backend so that if someone changes configuration files, callers are notified about it. This is done with the help of callback which is called in case of changes in the configuration values. 
 
 **Example:**
-
-`from cortx.utils.ConfStore import Conf`
-
-`Conf.load(‘sspl’, ‘json:///etc/sspl.conf’)`
+```
+from cortx.utils.ConfStore import Conf
+Conf.load(‘sspl’, ‘json:///etc/sspl.conf’)
  
-`# Set config values`
-
-`Conf.subscribe(‘sspl’, Conf.ACT_CALLBACK, my_callback)`
-
-`# Conf.subscribe(‘sspl’, Conf.ACT_RELOAD)`
+# Set config values
+Conf.subscribe(‘sspl’, Conf.ACT_CALLBACK, my_callback)
+# Conf.subscribe(‘sspl’, Conf.ACT_RELOAD)
  
-`def my_callback(index): `
-
-    `# Take Lock`
-
-    `Conf.load(index, ‘json:///etc/sspl.conf’)`
-
+def my_callback(index): 
+    # Take Lock
+    Conf.load(index, ‘json:///etc/sspl.conf’)
+```
 
 Appendix-A: ConfStore Interfaces
 
