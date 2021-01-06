@@ -236,7 +236,7 @@ Where:
 ### Conf.init(delim)
 Where:
 
-       delim            delim for custom delimiter configuration. This could be either one of the following.
+       delim            delimiter for configure custom delimiter of user choice. By default This could be either one of the following.
 			':' (Colon) or '>'(Greater than) or '.'(Dot) or '|'(Pipe) or ';' (semi-colon) or '/' (Forward slash)
 
 ### Conf.get(index, key, default_value)
