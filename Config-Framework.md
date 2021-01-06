@@ -11,7 +11,7 @@ Typical list of features provided by ConfStore Framework
 
 ConfStore Framework implements a python framework and can be consumed directly by python programs. 
 
-# Terms
+## Terms
 
 ***
 Term > Description
@@ -26,7 +26,7 @@ Key - Config Key representing a given config entry. It can also be hierarchical 
 
 JSON - File in json format working as the storing configuration.
 
-# Pre-requisite
+## Pre-requisite
 
 Depending on the configuration backend you will need to setup backend storage which could be any of the following. 
 
@@ -36,15 +36,15 @@ Depending on the configuration backend you will need to setup backend storage wh
 
 > 3. Salt Pillar Storage 
 
-Working with ConfStore
+## Working with ConfStore
 
-Basic ConfStore Functions
+**Basic ConfStore Functions**
 
 ConfStore uses KVStore module which offers an abstraction over various backends, represented as URLs. A ConfStore is exposed as singleton instance to enable use of configuration infrastructure. Conf entries are associated with domains called index. There can be multiple indexes and corresponding conf entries each index loaded from a defined backend.  Config key represents a config entry with corresponding value. Config key can also be hierarchical format, i.e. “k1.k2.k3” which is stored in hierarchy when stored in the json format. Key can also have list in the middle, e.g. “x.y[2].z”. 
 
 Example below shows a sample program working with config entries stored in a json file. 
 
-Example:
+**Example:**
 ```
 from cortx.utils.conf_store import Conf
 
