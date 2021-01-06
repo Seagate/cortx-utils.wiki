@@ -16,19 +16,15 @@ Terms
 ***
 Term > Description
 ***
-ConfStore >  Abstracted Storage for storing config entries and working with it. 
+ConfStore - Abstracted Storage for storing config entries and working with it. 
 
-***
+KVStore - Abstraction over various KV based Storages, works as Config backend.
 
-KVStore >  Abstraction over various KV based Storages, works as Config backend.
+Index - Config Domain containing a set of config keys and values loaded from a config backend.
 
-***
+Key - Config Key representing a given config entry. It can also be hierarchical e.g. “k1.k2.k3” or “x.y[2].z”.
 
-Index >  Config Domain containing a set of config keys and values loaded from a config backend.
-
-Key >  Config Key representing a given config entry. It can also be hierarchical e.g. “k1.k2.k3” or “x.y[2].z”.
-
-JSON >  File in json format working as the storing configuration.
+JSON - File in json format working as the storing configuration.
 
 Pre-requisite
 
