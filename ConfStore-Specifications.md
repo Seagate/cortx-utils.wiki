@@ -213,7 +213,7 @@ Example(s): “k1”, “k1>k2;k3”
 
 This command retrieves the values for the keys in the argument.
 
-conf delete key_list
+### conf delete key_list
 
 Where: 
 ```
@@ -232,6 +232,12 @@ Where:
        index            Identifier for configuration. This could be Module ID or even any common ID. 
 
        url              URL representing the Backend for conf store.
+
+### Conf.init(delim)
+Where:
+	delim		delim for custom delimiter configuration. This could be either one of the following.
+			':' (Colon) or '>'(Greater than) or '.'(Dot) or '|'(Pipe) or ';' (semi-colon) or '/' (Forward slash)
+
 
 ### Conf.get(index, key, default_value)
 
