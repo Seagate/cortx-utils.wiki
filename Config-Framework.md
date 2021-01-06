@@ -74,19 +74,33 @@ KVStore allows range of Configuration Backends which could be either file based 
 
 > Consul: “consul://server:port/<prefix>”
 
-Here is the sample 
+ConfStore Keys may also include array indexes in the keys. e.g. “x.y[1].z”. Key component with index will be considered to be an array and corresponding value will be returned / acted upon. Refer to the example below for JSON config file containing arrays / lists. 
 
-# Sample Config 
+**Example: JSON Config File**
+`{`
+   `"dsn" : "DBI:mysql:test",`
+   `"user" : "tester", `
+   `"colors" : [ "red", "green", "blue" ],`
+   `"stats" : [`
+        `{ "health" : 32, "vitality" : 11 },`
+        `{ "health" : 50, "vitality" : 12 }`
+   `]`
+`}`
 
-“management”: [
-  {
-    “user”: “john” 
-    “password”: “x@Dsff54”
-  }
-  {
-     …
-  }
-}  
+Below is the corresponding example to show how keys with arrays/lists can be accessed. 
+
+**Example: Using ConfStore to fetch and store keys with array indexes**
+
+`from cortx.utils.ConfStore import Conf`
+`Conf.load(‘index1’, ‘json://etc/sspl.conf’)`
+ 
+`Conf.get(‘index1’, ‘stats[0]>health’’) # Get config values by indexed -> return value: 32`
+`Conf.get(‘index1’, ‘colors[1]’’) # Get Config values by Indexed -> return value: green`
+ 
+`Conf.set(‘index1’, ‘stats[2]>health’, ‘100’)`
+`Conf.set(‘index1’, ‘colors[3]’, ‘CMYK’)`
+ 
+`Conf.delete(‘index1’, ‘stats[1]>health’)`
 
 **Copy of Configuration **
 
