@@ -50,9 +50,9 @@ In the dataDir folder, add a file myid and add the node id 1 to the file in the 
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 
 From the kafka directory, start the zookeeper server from all the nodes using the config defined above
-
-$ ./bin/zookeeper-server-start.sh config/zookeeper.properties 
-For independent zookeeper installation and setup follow the steps listed in Zookeeper installation and setup  
+```
+$ ./bin/zookeeper-server-start.sh config/zookeeper.properties
+```
 
 Update the kafka server configuration in the config/server.properties file in the kafka directory as follows  
 
@@ -73,5 +73,6 @@ zookeeper.connect= <node 1 address>:2181,
 Repeat the above steps for each node in the cluster.  
 
 From the kafka directory run the kafka server on each node
-
+```
 $ ./bin/kafka-server-start.sh config/server.properties
+```
