@@ -1,4 +1,4 @@
-# This wiki is out-of-date at the moment. Please refer to this [document](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7BA68B2DB0-B041-4136-8F51-94F0A4685D1E%7D&file=ConfStore_Specification.docx&action=default&mobileredirect=true) for ConfStore Specification
+# _Note:This wiki is out-of-date at the moment_. Please refer to this [document](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7BA68B2DB0-B041-4136-8F51-94F0A4685D1E%7D&file=ConfStore_Specification.docx&action=default&mobileredirect=true) for ConfStore Specification
 
 ## Overview
 ConfStore Framework provides an easy-to-use platform which can be used to load or store configurations on a node from any backing storage (be local or distributed), reliably and efficiently. It is a common framework and agnostic to the backing storage software e.g. FileStorage, PillarStorage etc. 
