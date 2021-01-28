@@ -39,7 +39,7 @@ Get the rpm.
 `python3 /usr/lib/python3.6/site-packages/cortx/utils/setup/setup_cli.py test json:///tmp/cortx-config-new`
 
 ### Sample JSON file representing ConfStore Keys
-# cat /tmp/cortx-config-new
+cat /tmp/cortx-config-new
 {
   "mine_functions": {
     "primary_host_keys": {
