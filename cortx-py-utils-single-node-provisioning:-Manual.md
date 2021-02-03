@@ -14,13 +14,9 @@ Get the rpm.
 
 `#yum install -y cortx-py-utils-1.0.0-90_8b3c613.noarch.rpm `  <== RPM name would be different
 
-## Create a JSON configuration file 
-(this file will be provided by provisioner)
-
 ## Flow of operations
-* In the provided confstore file, the setup script will look for server_nodes with role "kafka_server". 
-* It fetches mgmt public IP addresses for such server nodes.
-* In config phase of setup activity, it creates /etc/cortx/message_bus.conf file based on above data.
+* In the "post_install" phase, required python packages are installed.
+* In config phase of setup activity, it fetches mgmt public IP addresses for such server nodes. It creates /etc/cortx/message_bus.conf file based on this data.
 * In test phase, it validates that message bus is working fine by below actions:
 > *  create a message_type
 > *  Send a test message using producer class
@@ -30,13 +26,13 @@ Get the rpm.
 ## Provisioning steps:
 
 ### Post Install 
-`python3 /usr/lib/python3.6/site-packages/cortx/utils/setup/setup_cli.py post_install json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup post_install json:///tmp/cortx-config-new`
 
 ### Config 
-`python3 /usr/lib/python3.6/site-packages/cortx/utils/setup/setup_cli.py config json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup config json:///tmp/cortx-config-new`
 
 ### Test
-`python3 /usr/lib/python3.6/site-packages/cortx/utils/setup/setup_cli.py test json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup test json:///tmp/cortx-config-new`
 
 ### Sample JSON file representing ConfStore Keys
 cat /tmp/cortx-config-new
