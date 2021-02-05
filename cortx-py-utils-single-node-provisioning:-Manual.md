@@ -1,6 +1,8 @@
 ## Pre-Requisites:
-Kafka has been installed at path /opt/kafka. Kafka configuration is complete and it is running.
+* Kafka has been installed at path /opt/kafka. Kafka configuration is complete and it is running.
 For more details refer [Kafka setup](https://github.com/Seagate/cortx-utils/wiki/Kafka-Server-Setup)
+* Required rpm packages are installed: gcc, python3-devel
+* /etc/cortx directory exists
 
 ## Confstore keys accessed by cortx-py-utils provisioning
 `cluster>server_nodes`
