@@ -14,10 +14,4 @@ Welcome to the cortx-utils wiki!
 * [Telemetry Framework](https://github.com/Seagate/cortx-utils/wiki/Telemetry-Framework)
 
 # Provisioning cortx-py-utils
-* [Single Node](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-single-node-provisioning:-Manual)
-
-
-
-
-
-
+* [Single Node](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning)
