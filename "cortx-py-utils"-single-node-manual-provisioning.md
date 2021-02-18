@@ -28,13 +28,13 @@ Get the rpm.
 ## Provisioning steps:
 
 ### Post Install 
-`/opt/seagate/cortx/utils/bin/utils_setup post_install json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/cortx-config-new`
 
 ### Config 
-`/opt/seagate/cortx/utils/bin/utils_setup config json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config-new`
 
 ### Test
-`/opt/seagate/cortx/utils/bin/utils_setup test json:///tmp/cortx-config-new`
+`/opt/seagate/cortx/utils/bin/utils_setup test --config json:///tmp/cortx-config-new`
 
 ### Sample JSON file representing ConfStore Keys
 `
