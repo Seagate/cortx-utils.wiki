@@ -15,3 +15,4 @@ Welcome to the cortx-utils wiki!
 
 # Provisioning cortx-py-utils
 * [Single Node](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning)
+* [Multi Node](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual)
