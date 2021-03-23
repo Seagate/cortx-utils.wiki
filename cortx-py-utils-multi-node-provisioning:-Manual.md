@@ -7,7 +7,7 @@ Note that kafka may not be installed on all the nodes in CORTX cluster.
 ## Confstore keys accessed by cortx-py-utils provisioning
 `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
 
-`cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type <server-FQDN>:<port>. Port is optional.
+`cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 
 ## Install cortx-py-utils rpm
 Get the rpm.
