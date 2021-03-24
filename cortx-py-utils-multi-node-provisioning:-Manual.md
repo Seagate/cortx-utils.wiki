@@ -9,7 +9,7 @@ Note that kafka may not be installed on all the nodes in CORTX cluster.
 
 `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 
-## Install cortx-py-utils rpm
+## Install cortx-py-utils rpm (on all nodes in the CORTX cluster)
 Get the rpm.
 
 `#yum install -y cortx-py-utils-2.0.0-90_8b3c613.noarch.rpm `  <== RPM name would be different
@@ -25,14 +25,15 @@ Get the rpm.
 
 ## Provisioning steps:
 
-### Post Install 
+### Post Install (on all nodes)
 `/opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/cortx-config-new`
 
-### Config 
+### Config (on all nodes)
 `/opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/cortx-config-new`
 
-### Test
+### Test (on node where kafka is installed)
 `/opt/seagate/cortx/utils/bin/utils_setup test --config json:///tmp/cortx-config-new`
+Note: work on running the "test" phase from any node is in progress.
 
 ### Sample JSON file representing ConfStore Keys
 {
