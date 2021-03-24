@@ -43,7 +43,7 @@ Get the rpm.
       },
       "kafka": {
         "servers": [
-          "ssc-vm-1595.colo.seagate.com:9092",
+          "ssc-vm-1595.colo.seagate.com:9092"
         ]
       }
     }
