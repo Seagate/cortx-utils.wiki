@@ -11,6 +11,17 @@ $ tar -xzf kafka.tgz
 $ cd kafka_2.13-2.7.0
 ```
 
+#### Kafka Configuration
+The following has to be configured in /opt/kafka/config/server.properties 
+Configure the below to make **delete(purge)** interface work, 
+'''
+# The interval at which log segments are checked to see if they can be deleted according 
+# to the retention policies 
+log.retention.check.interval.ms=1 
+log.delete.delay.ms=1 
+log.flush.offset.checkpoint.interval.ms=1 
+'''
+
 From the kafka directory, start the zookeeper server
 ```
 $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
