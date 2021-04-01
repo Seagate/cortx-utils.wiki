@@ -24,7 +24,7 @@ Get the rpm.<BR>
 > * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 
 * Run config command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/utils.config.tmpl.3-node`
+`/opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/utils.config.tmpl.3-node`<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf 
 
 # Validation and Test
