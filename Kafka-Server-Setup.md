@@ -38,6 +38,18 @@ $ curl "https://mirrors.estointernet.in/apache/kafka/2.7.0/kafka_2.13-2.7.0.tgz"
 $ tar -xzf kafka.tgz
 $ cd kafka_2.13-2.7.0
 ```
+
+#### Kafka Configuration
+The following has to be configured in /opt/kafka/config/server.properties 
+Configure the below to make **delete(purge)** interface work, 
+```
+# The interval at which log segments are checked to see if they can be deleted according 
+# to the retention policies 
+log.retention.check.interval.ms=1 
+log.delete.delay.ms=1 
+log.flush.offset.checkpoint.interval.ms=1 
+```
+
 For zookeeper setup, you can use the zookeeper which comes along with the kafka package or you can separately download the zookeeper package. For using the zookeeper which is in the kafka package follow the below steps and repeat on every node in the cluster.  
 
 Define the configuration for the zookeeper in the kafka/config/zookeeper.properties file by defining the following configuration parameters -
