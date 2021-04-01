@@ -16,7 +16,7 @@ Get the rpm.<BR>
 #### Post Install (on all nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.post_install.tmpl.3-node) and store the filled in value /tmp/utils.post_install.tmpl.3-node
 * Run config command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup post_install --config json:///tmp/utils.post_install.tmpl.3-node`
+`/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.post_install.tmpl.3-node`
 
 #### Config (on all nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.config.tmpl.3-node) and store the filled in value /tmp/utils.config.tmpl.3-node
@@ -24,7 +24,7 @@ Get the rpm.<BR>
 > * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 
 * Run config command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup config --config json:///tmp/utils.config.tmpl.3-node`<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.3-node`<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf 
 
 # Validation and Test
@@ -32,7 +32,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.3-node) and store the filled in value /tmp/utils.test.tmpl.3-node
 
 * Run the following command 
-`/opt/seagate/cortx/utils/bin/utils_setup test --config json:///tmp/utils.test.tmpl.3-node`
+`/opt/seagate/cortx/utils/bin/utils_setup test --config yaml:///tmp/utils.test.tmpl.3-node`
 
 * In test phase, it validates that message bus is working fine by below actions:
 > *  create a message_type
