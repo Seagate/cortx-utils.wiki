@@ -12,7 +12,7 @@ $ cd kafka_2.13-2.7.0
 ```
 
 #### Kafka Configuration
-The following has to be configured in /opt/kafka/config/server.properties 
+The following has to be configured in /opt/kafka/config/server.properties\ 
 Configure the below to make **delete(purge)** interface work, 
 ```
 # The interval at which log segments are checked to see if they can be deleted according 
@@ -40,7 +40,7 @@ $ cd kafka_2.13-2.7.0
 ```
 
 #### Kafka Configuration
-The following has to be configured in /opt/kafka/config/server.properties across nodes
+The following has to be configured in /opt/kafka/config/server.properties across nodes\
 Configure the below to make **delete(purge)** interface work, 
 ```
 # The interval at which log segments are checked to see if they can be deleted according 
