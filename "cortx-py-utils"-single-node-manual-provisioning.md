@@ -31,7 +31,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 #### Test
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.1-node) and store the filled in value /tmp/utils.test.tmpl.1-node
 
-* Run the following command 
+* Run the test command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup test --config yaml:///tmp/utils.test.tmpl.1-node`
 
 * In test phase, it validates that message bus is working fine by below actions:
