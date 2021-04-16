@@ -8,7 +8,8 @@ Download kafka binary using the command and extract it
 ```
 $ curl "https://mirrors.estointernet.in/apache/kafka/2.7.0/kafka_2.13-2.7.0.tgz" -o kafka.tgz
 $ tar -xzf kafka.tgz
-$ cd kafka_2.13-2.7.0
+$ mv kafka_2.13-2.7.0 ./kafka
+$ cd kafka/
 ```
 
 #### Kafka Configuration
@@ -29,6 +30,15 @@ $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 Start the kafka broker service
 ```
 $ nohup bin/kafka-server-start.sh config/server.properties &
+```
+
+To stop the kafka broker service
+```
+$ nohup bin/kafka-server-stop.sh config/server.properties &
+```
+To stop the zookeeper server
+```
+$ nohup bin/zookeeper-server-stop.sh config/zookeeper.properties &
 ```
 
 # Kafka 3 node Cluster Setup
