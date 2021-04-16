@@ -74,7 +74,7 @@ Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on t
 
 From the kafka directory, start the zookeeper server from all the nodes using the config defined above
 ```
-$ ./bin/zookeeper-server-start.sh config/zookeeper.properties
+$ nohup /bin/zookeeper-server-start.sh config/zookeeper.properties &
 ```
 
 Update the kafka server configuration in the config/server.properties file in the kafka directory as follows  
@@ -97,5 +97,5 @@ Repeat the above steps for each node in the cluster.
 
 From the kafka directory run the kafka server on each node
 ```
-$ ./bin/kafka-server-start.sh config/server.properties
+$ nohup /bin/kafka-server-start.sh config/server.properties &
 ```
