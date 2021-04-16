@@ -6,6 +6,7 @@ $ yum install java-devel
 # Kafka 1 node Setup
 Download kafka binary using the command and extract it
 ```
+$ cd /opt/
 $ curl "https://mirrors.estointernet.in/apache/kafka/2.7.0/kafka_2.13-2.7.0.tgz" -o kafka.tgz
 $ tar -xzf kafka.tgz
 $ mv kafka_2.13-2.7.0 ./kafka
