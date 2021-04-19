@@ -28,7 +28,7 @@ Get the rpm.<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf 
 
 # Validation and Test
-#### Test (on node where kafka is installed)
+#### Test (on a single node only - on a node where kafka is installed)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.3-node) and store the filled in value /tmp/utils.test.tmpl.3-node
 
 * Run the test command<BR>
