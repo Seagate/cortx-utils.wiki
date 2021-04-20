@@ -16,7 +16,8 @@ $ cd kafka/
 #### Kafka Configuration
 The following has to be configured in /opt/kafka/config/server.properties.\
 
-Configure the below if hostname or FQDN is used in zookeeper.connect
+Configure the below if hostname or FQDN is used in zookeeper.connect,
+```
 # The address the socket server listens on. It will get the value returned from
 # java.net.InetAddress.getCanonicalHostName() if not configured.
 #   FORMAT:
@@ -24,7 +25,7 @@ Configure the below if hostname or FQDN is used in zookeeper.connect
 #   EXAMPLE:
 #     listeners = PLAINTEXT://your.host.name:9092
 listeners=PLAINTEXT://{hostname/FQDN}:9092
-
+```
 
 Configure the below to make **delete(purge)** interface work, 
 ```
