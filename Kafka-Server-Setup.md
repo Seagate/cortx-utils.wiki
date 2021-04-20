@@ -15,6 +15,17 @@ $ cd kafka/
 
 #### Kafka Configuration
 The following has to be configured in /opt/kafka/config/server.properties.\
+
+Configure the below if hostname or FQDN is used in zookeeper.connect
+# The address the socket server listens on. It will get the value returned from
+# java.net.InetAddress.getCanonicalHostName() if not configured.
+#   FORMAT:
+#     listeners = listener_name://host_name:port
+#   EXAMPLE:
+#     listeners = PLAINTEXT://your.host.name:9092
+listeners=PLAINTEXT://{hostname/FQDN}:9092
+
+
 Configure the below to make **delete(purge)** interface work, 
 ```
 # The interval at which log segments are checked to see if they can be deleted according 
@@ -91,7 +102,9 @@ $ nohup /bin/zookeeper-server-start.sh config/zookeeper.properties &
 Update the kafka server configuration in the config/server.properties file in the kafka directory as follows  
 
 Define a unique broker id for each kafka server.
+```
 broker.id=0 
+```
 Note : It is possible to have multiple kafka server instances on a single node. In that case we need to define separate server.properties file for each instance.  
 
 Define a directory for storing of log files
@@ -100,11 +113,24 @@ log.dirs=<path for storing logs>
 Note : It is possible to define a comma separated list of directories  
 
 To form a cluster of 3 nodes, add a comma separated list of node and port addresses in the zookeeper.connect parameter so that if a zookeeper instance fails, the node will automatically try to connect to the next available address
+```
+zookeeper.connect= <node 1 address>:2181,<node 2 address>:2181,<node 3 address>:2181
+```
 
-zookeeper.connect= <node 1 address>:2181,
-                   <node 2 address>:2181,
-                   <node 3 address>:2181
+Configure the below if hostname or FQDN is used in zookeeper.connect,
+```
+# The address the socket server listens on. It will get the value returned from
+# java.net.InetAddress.getCanonicalHostName() if not configured.
+#   FORMAT:
+#     listeners = listener_name://host_name:port
+#   EXAMPLE:
+#     listeners = PLAINTEXT://your.host.name:9092
+listeners=PLAINTEXT://{hostname/FQDN}:9092
+```
+
 Repeat the above steps for each node in the cluster.  
+
+
 
 From the kafka directory run the kafka server on each node
 ```
