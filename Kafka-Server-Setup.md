@@ -8,7 +8,7 @@ $ yum install kafka.rpm
 #### Kafka Configuration
 The following has to be configured in /opt/kafka/config/server.properties.
 
-Configure the below if hostname or FQDN is used in zookeeper.connect,
+Configure the below if hostname or FQDN is used in zookeeper.connect
 ```
 # The address the socket server listens on. It will get the value returned from
 # java.net.InetAddress.getCanonicalHostName() if not configured.
@@ -19,7 +19,7 @@ Configure the below if hostname or FQDN is used in zookeeper.connect,
 listeners=PLAINTEXT://{hostname/FQDN}:9092
 ```
 
-Configure the below to make **delete(purge)** interface work, 
+Configure the below to make **delete(purge)** interface work 
 ```
 # The interval at which log segments are checked to see if they can be deleted according 
 # to the retention policies 
@@ -32,7 +32,7 @@ To start the zookeeper server,
 ```
 $ systemctl start kafka-zookeeper.service
 ```
-Start the kafka broker service,
+To start the kafka broker service,
 ```
 $ systemctl start kafka.service
 ```
@@ -47,26 +47,25 @@ $ systemctl stop kafka-zookeeper.service
 ```
 
 # Kafka 3 node Cluster Setup
-Download kafka rpm using the command and install it in all the nodes
+Download the kafka rpm using the command and install it in all the nodes
 ```
 $ curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
 $ yum install kafka.rpm
 ```
 
 #### Kafka Configuration
-The following has to be configured in /opt/kafka/config/server.properties across nodes.\
-Configure the below to make **delete(purge)** interface work,\ 
+The following has to be configured in /opt/kafka/config/server.properties across nodes.
+
+Configure the below to make **delete(purge)** interface work,
 ```
 # The interval at which log segments are checked to see if they can be deleted according 
 # to the retention policies 
 log.retention.check.interval.ms=1 
 log.delete.delay.ms=1 
 log.flush.offset.checkpoint.interval.ms=1 
-```
+```  
 
-For zookeeper setup, you can use the zookeeper which comes along with the kafka package or you can separately download the zookeeper package. For using the zookeeper which is in the kafka package follow the below steps and repeat on every node in the cluster.  
-
-Define the configuration for the zookeeper in the /opt/kafka/config/zookeeper.properties file by the following configuration parameters -
+Define the configuration for the zookeeper in the /opt/kafka/config/zookeeper.properties file by the following configuration parameters
 ```
 tickTime=2000
 initLimit=10
@@ -83,7 +82,7 @@ autopurge.purgeInterval=24
 
 The details for the configuration parameters can be found at https://zookeeper.apache.org/doc/current/zookeeperStarted.html.  
 
-In the dataDir folder, add a file myid and add the node id 1 to the file in the first node. (This must be a single integer value).\
+In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).\
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 
 Start the zookeeper server from all the nodes using the config defined above
@@ -109,7 +108,7 @@ To form a cluster of 3 nodes, add a comma separated list of node and port addres
 zookeeper.connect= <node 1 address>:2181,<node 2 address>:2181,<node 3 address>:2181
 ```
 
-Configure the below if hostname or FQDN is used in zookeeper.connect,
+Configure the below if hostname or FQDN is used in zookeeper.connect
 ```
 # The address the socket server listens on. It will get the value returned from
 # java.net.InetAddress.getCanonicalHostName() if not configured.
@@ -122,8 +121,7 @@ listeners=PLAINTEXT://{hostname/FQDN}:9092
 
 Repeat the above steps for each node in the cluster.  
 
-
-Run the kafka server on each node,
+To start the kafka server on each node,
 ```
 $ systemctl start kafka.service
 ```
