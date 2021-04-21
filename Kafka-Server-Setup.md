@@ -5,6 +5,7 @@ $ curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/ce
 $ yum install kafka.rpm
 ```
 
+
 #### Kafka Configuration
 The following has to be configured in **/opt/kafka/config/server.properties**
 
@@ -28,6 +29,7 @@ log.delete.delay.ms=1
 log.flush.offset.checkpoint.interval.ms=1 
 ```
 
+
 #### Start/Stop Services
 To start the zookeeper server,
 ```
@@ -47,12 +49,14 @@ To stop the zookeeper server,
 $ systemctl stop kafka-zookeeper
 ```
 
+
 # Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
 ```
 $ curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
 $ yum install kafka.rpm
 ```
+
 
 #### Kafka Configuration
 The following has to be configured in **/opt/kafka/config/server.properties** across nodes
@@ -112,11 +116,13 @@ The details for the configuration parameters can be found at https://zookeeper.a
 
 Repeat the above steps for each node in the cluster.  
 
+
 #### Create myid file
 ```
 In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
+
 
 #### Start/Stop Services
 Start the zookeeper server from all the nodes using the config defined above
