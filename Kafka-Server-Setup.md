@@ -28,7 +28,7 @@ log.delete.delay.ms=1
 log.flush.offset.checkpoint.interval.ms=1 
 ```
 
-### Start/Stop Services
+#### Start/Stop Services
 To start the zookeeper server,
 ```
 $ systemctl start kafka-zookeeper
@@ -112,13 +112,13 @@ The details for the configuration parameters can be found at https://zookeeper.a
 
 Repeat the above steps for each node in the cluster.  
 
-### Create myid file
+#### Create myid file
 ```
 In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
 
-### Start/Stop Services
+#### Start/Stop Services
 Start the zookeeper server from all the nodes using the config defined above
 ```
 $ systemctl start kafka-zookeeper
