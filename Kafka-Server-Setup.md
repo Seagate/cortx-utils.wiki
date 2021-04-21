@@ -6,7 +6,7 @@ $ yum install kafka.rpm
 ```
 
 #### Kafka Configuration
-The following has to be configured in /opt/kafka/config/server.properties.\
+The following has to be configured in /opt/kafka/config/server.properties.
 
 Configure the below if hostname or FQDN is used in zookeeper.connect,
 ```
