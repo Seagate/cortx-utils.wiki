@@ -30,21 +30,20 @@ log.flush.offset.checkpoint.interval.ms=1
 
 To start the zookeeper server,
 ```
-$ systemctl start kafka-zookeeper.service
+$ systemctl start kafka-zookeeper
 ```
 To start the kafka broker service,
 ```
-$ systemctl start kafka.service
+$ systemctl start kafka
 ```
 
 To stop the kafka broker service,
 ```
-$ systemctl stop kafka.service
+$ systemctl stop kafka
 ```
 To stop the zookeeper server,
 ```
-$ systemctl stop kafka-zookeeper.service
-```
+$ systemctl stop kafka-zookeeper
 
 # Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
@@ -87,7 +86,7 @@ Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on t
 
 Start the zookeeper server from all the nodes using the config defined above
 ```
-$ systemctl start kafka-zookeeper.service
+$ systemctl start kafka-zookeeper
 ```
 
 Update the kafka server configuration in the /opt/kafka/config/server.properties file as follows  
@@ -123,14 +122,14 @@ Repeat the above steps for each node in the cluster.
 
 To start the kafka server on each node,
 ```
-$ systemctl start kafka.service
+$ systemctl start kafka
 ```
 
 To stop the kafka broker service on each node,
 ```
-$ systemctl stop kafka.service
+$ systemctl stop kafka
 ```
 To stop the zookeeper server on each node,
 ```
-$ systemctl stop kafka-zookeeper.service
+$ systemctl stop kafka-zookeeper
 ```
