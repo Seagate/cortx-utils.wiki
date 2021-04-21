@@ -44,6 +44,7 @@ $ systemctl stop kafka
 To stop the zookeeper server,
 ```
 $ systemctl stop kafka-zookeeper
+```
 
 # Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
