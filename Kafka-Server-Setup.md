@@ -28,6 +28,7 @@ log.delete.delay.ms=1
 log.flush.offset.checkpoint.interval.ms=1 
 ```
 
+### Start/Stop Services
 To start the zookeeper server,
 ```
 $ systemctl start kafka-zookeeper
@@ -91,6 +92,7 @@ log.retention.check.interval.ms=1
 log.delete.delay.ms=1 
 log.flush.offset.checkpoint.interval.ms=1 
 ```  
+Note : It is possible to have multiple kafka server instances on a single node. In that case we need to define separate server.properties file for each instance.  
 
 Define the configuration for the zookeeper in the **/opt/kafka/config/zookeeper.properties** file by the following configuration parameters
 ```
@@ -116,15 +118,11 @@ In the dataDir folder, add a file myid and add the node id as 1 to the file in t
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
 
+### Start/Stop Services
 Start the zookeeper server from all the nodes using the config defined above
 ```
 $ systemctl start kafka-zookeeper
 ```
-
-
-
-Note : It is possible to have multiple kafka server instances on a single node. In that case we need to define separate server.properties file for each instance.  
-
 
 To start the kafka server on each node,
 ```
