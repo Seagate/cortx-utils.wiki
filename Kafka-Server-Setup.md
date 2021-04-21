@@ -112,7 +112,7 @@ Repeat the above steps for each node in the cluster.
 
 ### Create myid file
 ```
-In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).\
+In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
 
