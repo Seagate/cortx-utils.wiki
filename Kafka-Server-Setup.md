@@ -7,6 +7,7 @@ $ yum install kafka.rpm
 
 
 #### Kafka Configuration
+
 The following has to be configured in **/opt/kafka/config/server.properties**
 
 Configure the below if hostname or FQDN is used in zookeeper.connect
@@ -30,25 +31,25 @@ log.flush.offset.checkpoint.interval.ms=1
 ```
 
 
-#### Start/Stop Services
-To start the zookeeper server,
+## Using systemctl command for controlling kafka and zookeeper services.
+
+### Enable services
+```
+$ systemctl enable kafka-zookeeper
+$ systemctl enable kafka
+```
+### Start Services
 ```
 $ systemctl start kafka-zookeeper
-```
-To start the kafka broker service,
-```
+$ sleep 5 (kafka service needs zookeeper service to be up and running.)
 $ systemctl start kafka
 ```
 
-To stop the kafka broker service,
+#### How to stop Services
 ```
 $ systemctl stop kafka
-```
-To stop the zookeeper server,
-```
 $ systemctl stop kafka-zookeeper
 ```
-
 
 # Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
@@ -58,7 +59,9 @@ $ yum install kafka.rpm
 ```
 
 
-#### Kafka Configuration
+## Kafka Configuration
+Kafka configuration involves setting up server.properties, zookeeper.properties, creating myid file and setting correct ownership to datadir.
+### server.properties configuration
 The following has to be configured in **/opt/kafka/config/server.properties** across nodes
 
 Define a unique broker id for each kafka server.
@@ -98,6 +101,8 @@ log.flush.offset.checkpoint.interval.ms=1
 ```  
 Note : It is possible to have multiple kafka server instances on a single node. In that case we need to define separate server.properties file for each instance.  
 
+### zookeeper.properties configuration
+
 Define the configuration for the zookeeper in the **/opt/kafka/config/zookeeper.properties** file by the following configuration parameters
 ```
 tickTime=2000
@@ -117,34 +122,37 @@ The details for the configuration parameters can be found at https://zookeeper.a
 Repeat the above steps for each node in the cluster.  
 
 
-#### Create myid file
+### Create myid file
 ```
 In the dataDir folder, add a file myid and add the node id as 1 to the file in the first node. (This must be a single integer value).
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
 
 
-#### Set correct ownership of datadir and myid file to kafka:kafka
+### Set correct ownership of datadir and myid file to kafka:kafka
 ```
 chown -R kafka:kafka <path/to/datadir>
 ```
 
-#### Start/Stop Services
-Start the zookeeper server from all the nodes using the config defined above
+## Using systemctl command for controlling kafka and zookeeper services.
+
+### Enable services
+Enable the services on each node.
+```
+$ systemctl enable kafka-zookeeper
+$ systemctl enable kafka
+```
+### Start Services
+Start the services on each node.
 ```
 $ systemctl start kafka-zookeeper
-```
-
-To start the kafka server on each node,
-```
+$ sleep 5 (kafka service needs zookeeper service to be up and running.)
 $ systemctl start kafka
 ```
 
-To stop the kafka broker service on each node,
+#### How to stop Services
+To Stop service on each node.
 ```
 $ systemctl stop kafka
-```
-To stop the zookeeper server on each node,
-```
 $ systemctl stop kafka-zookeeper
 ```
