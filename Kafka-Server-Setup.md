@@ -41,7 +41,7 @@ systemctl enable kafka
 ### Start Services
 ```
 systemctl start kafka-zookeeper
-sleep 5 (kafka service needs zookeeper service to be up and running.)
+sleep 5 # (kafka service needs zookeeper service to be up and running.)
 systemctl start kafka
 ```
 
@@ -146,7 +146,7 @@ systemctl enable kafka
 Start the services on each node.
 ```
 systemctl start kafka-zookeeper
-sleep 5 (kafka service needs zookeeper service to be up and running.)
+sleep 5 # (kafka service needs zookeeper service to be up and running.)
 systemctl start kafka
 ```
 
