@@ -1,12 +1,12 @@
 # Kafka 1 node Setup
 Download the kafka rpm using the command and install it
 ```
-$ curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
-$ yum install kafka.rpm
+curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
+yum install kafka.rpm
 ```
 
 
-#### Kafka Configuration
+## Kafka Configuration
 
 The following has to be configured in **/opt/kafka/config/server.properties**
 
@@ -35,27 +35,27 @@ log.flush.offset.checkpoint.interval.ms=1
 
 ### Enable services
 ```
-$ systemctl enable kafka-zookeeper
-$ systemctl enable kafka
+systemctl enable kafka-zookeeper
+systemctl enable kafka
 ```
 ### Start Services
 ```
-$ systemctl start kafka-zookeeper
-$ sleep 5 (kafka service needs zookeeper service to be up and running.)
-$ systemctl start kafka
+systemctl start kafka-zookeeper
+sleep 5 (kafka service needs zookeeper service to be up and running.)
+systemctl start kafka
 ```
 
 #### How to stop Services
 ```
-$ systemctl stop kafka
-$ systemctl stop kafka-zookeeper
+systemctl stop kafka
+systemctl stop kafka-zookeeper
 ```
 
 # Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
 ```
-$ curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
-$ yum install kafka.rpm
+curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
+yum install kafka.rpm
 ```
 
 
@@ -139,20 +139,20 @@ chown -R kafka:kafka <path/to/datadir>
 ### Enable services
 Enable the services on each node.
 ```
-$ systemctl enable kafka-zookeeper
-$ systemctl enable kafka
+systemctl enable kafka-zookeeper
+systemctl enable kafka
 ```
 ### Start Services
 Start the services on each node.
 ```
-$ systemctl start kafka-zookeeper
-$ sleep 5 (kafka service needs zookeeper service to be up and running.)
-$ systemctl start kafka
+systemctl start kafka-zookeeper
+sleep 5 (kafka service needs zookeeper service to be up and running.)
+systemctl start kafka
 ```
 
 #### How to stop Services
 To Stop service on each node.
 ```
-$ systemctl stop kafka
-$ systemctl stop kafka-zookeeper
+systemctl stop kafka
+systemctl stop kafka-zookeeper
 ```
