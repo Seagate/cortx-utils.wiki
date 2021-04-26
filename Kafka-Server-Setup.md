@@ -103,7 +103,7 @@ Define the configuration for the zookeeper in the **/opt/kafka/config/zookeeper.
 tickTime=2000
 initLimit=10
 syncLimit=5
-dataDir=<path for data directory>
+dataDir=<path for data directory (myid file will be created inside this directory)>
 dataLogDir=<path for log data directory (if not defined, then datadir will be used)>
 clientPort=2181
 server.1=<node 1 address>:2888:3888
@@ -123,6 +123,11 @@ In the dataDir folder, add a file myid and add the node id as 1 to the file in t
 Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on the respective nodes.  
 ```
 
+
+#### Set correct ownership of datadir and myid file to kafka:kafka
+```
+chown -R kafka:kafka <path/to/datadir>
+```
 
 #### Start/Stop Services
 Start the zookeeper server from all the nodes using the config defined above
