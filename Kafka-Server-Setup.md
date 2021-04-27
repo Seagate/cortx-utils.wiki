@@ -29,7 +29,12 @@ log.retention.check.interval.ms=1
 log.delete.delay.ms=1 
 log.flush.offset.checkpoint.interval.ms=1 
 ```
-
+##### Note:
+If in case any directory like datadir/logdir are changed from default and created manually their ownership needs to be changed to kafka user and group.
+Use the following command to change the ownership
+```
+chown -R kafka:kafka <path/to/datadir>
+```
 
 ## Using systemctl command for controlling kafka and zookeeper services.
 
