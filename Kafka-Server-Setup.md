@@ -30,6 +30,13 @@ log.retention.check.interval.ms=1
 log.delete.delay.ms=1 
 log.flush.offset.checkpoint.interval.ms=1 
 ```
+
+Configure below to indicate log directory for kafka broker
+```
+log.dirs=/var/log/kafka
+```
+
+
 Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**
 ```
 dataLogDir=/var/log/zookeeper
@@ -37,7 +44,8 @@ dataDir=/var/lib/zookeeper
 ```
 
 ##### Note:
-If in case any directory like datadir/logdir are changed from default and created manually their ownership needs to be changed to kafka user and group.
+If in case any directory like datadir/logdir is already present, then clean the content of that directory before starting zookeeper and kafka broker.
+Ensure that these directories have proper ownership (kafka:kafka).
 Use the following command to change the ownership
 ```
 chown -R kafka:kafka <path/to/datadir>
@@ -84,9 +92,8 @@ broker.id=0
 
 Define a directory for storing of log files
 ```
-log.dirs=<path for storing logs>
+log.dirs=/var/log/kafka
 ```
-Note : It is possible to define a comma separated list of directories  
 
 To form a cluster of 3 nodes, add a comma separated list of node and port addresses in the zookeeper.connect parameter so that if a zookeeper instance fails, the node will automatically try to connect to the next available address
 ```
@@ -121,8 +128,8 @@ Define the configuration for the zookeeper in the **/opt/kafka/config/zookeeper.
 tickTime=2000
 initLimit=10
 syncLimit=5
-dataDir=<path for data directory (myid file will be created inside this directory)>
-dataLogDir=<path for log data directory (if not defined, then datadir will be used)>
+dataDir=/var/lib/zookeeper     (myid file will be created inside this directory)>
+dataLogDir=/var/log/zookeeper  (if not defined, then datadir will be used)>
 clientPort=2181
 server.1=<node 1 address>:2888:3888
 server.2=<node 2 address>:2888:3888
@@ -143,6 +150,9 @@ Similarly, for nodes 2 and 3, add their respective ids in dataDir/myid file on t
 
 
 ### Set correct ownership of datadir and myid file to kafka:kafka
+If in case any directory like datadir/logdir is already present, then clean the content of that directory before starting zookeeper and kafka broker.
+Ensure that these directories have proper ownership (kafka:kafka).
+
 ```
 chown -R kafka:kafka <path/to/datadir>
 ```
