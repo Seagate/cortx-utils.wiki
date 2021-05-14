@@ -30,6 +30,12 @@ log.retention.check.interval.ms=1
 log.delete.delay.ms=1 
 log.flush.offset.checkpoint.interval.ms=1 
 ```
+Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**
+```
+dataLogDir=/var/log/zookeeper
+dataDir=/var/lib/zookeeper
+```
+
 ##### Note:
 If in case any directory like datadir/logdir are changed from default and created manually their ownership needs to be changed to kafka user and group.
 Use the following command to change the ownership
