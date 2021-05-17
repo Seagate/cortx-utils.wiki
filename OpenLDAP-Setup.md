@@ -1,25 +1,25 @@
 # Below phases are involved in OpenLDAP Provisioning :
 
-## *Post Install
+## Post Install
 
 To run, execute `openldap_setup post_install --config $URL`
 
-## *Prepare
+## Prepare
 
 To run, execute `openldap_setup prepare --config $URL`
 
-## *Config
+## Config
 
 To run, execute `openldap_setup config --config $URL`
 
-## *Init
+## Init
 
 To run, execute `openldap_setup init --config $URL`
 
 # Apart from these, we can have other phases like below :
 
-## *Test
+## Test
 
-## *Reset
+## Reset
 
-## *Cleanup
+## Cleanup
