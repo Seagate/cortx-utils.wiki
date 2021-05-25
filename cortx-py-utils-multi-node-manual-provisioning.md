@@ -46,7 +46,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 `/opt/seagate/cortx/utils/bin/utils_setup reset`
 
 * In reset phase:
-> *  It deletes all created message_types
+> *  It deletes all created message_types from all clustered nodes
 
 #### Cleanup
 * Run the cleanup command<BR>
