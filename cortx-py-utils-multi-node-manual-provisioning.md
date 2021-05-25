@@ -30,7 +30,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 #### Init (on all nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.init.tmpl.3-node) and store the filled in value /tmp/utils.init.tmpl.3-node
 
-* Run config command<BR>
+* Run init command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.3-node`<BR>
 
 #### Test (on a single node only - on a node where kafka is installed)
@@ -48,7 +48,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 #### Reset (on all the nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.reset.tmpl.3-node) and store the filled in value /tmp/utils.reset.tmpl.3-node
 * Run the reset command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup reset`
+`/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.reset.tmpl.3-node`
 
 * In reset phase:
 > *  It deletes all created message_types from all clustered nodes
@@ -56,7 +56,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 #### Cleanup (on all the nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.cleanup.tmpl.3-node) and store the filled in value /tmp/utils.cleanup.tmpl.3-node
 * Run the cleanup command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup cleanup`
+`/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.cleanup.tmpl.3-node`
 
 * In cleanup phase:
 > *  It deletes the config files created by config phase
