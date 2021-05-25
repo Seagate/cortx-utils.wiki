@@ -41,3 +41,8 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 > *  If the received message matches with the sent one, return success.
 
 # Reset and Cleanup
+* Run the reset command<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup reset`
+
+* In reset phase:
+> *  it deletes all created message_types
