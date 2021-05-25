@@ -27,7 +27,12 @@ Get the rpm.<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.1-node`<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf 
 
-# Validation and Test
+#### Init 
+* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.init.tmpl.1-node) and store the filled in value /tmp/utils.init.tmpl.1-node
+
+* Run init command<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.1-node`<BR>
+
 #### Test
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.1-node) and store the filled in value /tmp/utils.test.tmpl.1-node
 
@@ -41,15 +46,17 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 > *  If the received message matches with the sent one, return success.
 
 #### Reset
+* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.reset.tmpl.1-node) and store the filled in value /tmp/utils.reset.tmpl.1-node
 * Run the reset command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup reset`
+`/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.reset.tmpl.1-node`
 
 * In reset phase:
 > *  It deletes all created message_types from node
 
 #### Cleanup
+* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.cleanup.tmpl.1-node) and store the filled in value /tmp/utils.cleanup.tmpl.1-node
 * Run the cleanup command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup cleanup`
+`/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.cleanup.tmpl.1-node`
 
 * In cleanup phase:
 > *  It deletes the config files created by config phase
