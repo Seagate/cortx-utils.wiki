@@ -40,7 +40,6 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 > *  Get that message using consumer class.
 > *  If the received message matches with the sent one, return success.
 
-# Reset and Cleanup
 #### Reset
 * Run the reset command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup reset`
