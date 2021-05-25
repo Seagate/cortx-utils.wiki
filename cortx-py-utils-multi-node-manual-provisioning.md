@@ -39,3 +39,5 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 > *  Send a test message using producer class
 > *  Get that message using consumer class.
 > *  If the received message matches with the sent one, return success.
+
+# Reset and Cleanup
