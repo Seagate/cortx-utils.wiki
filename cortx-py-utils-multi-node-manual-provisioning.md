@@ -53,4 +53,4 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 `/opt/seagate/cortx/utils/bin/utils_setup cleanup`
 
 * In cleanup phase:
-> *  It deletes config file created by config phase
+> *  It deletes config file /etc/cortx/message_bus.conf created by config phase
