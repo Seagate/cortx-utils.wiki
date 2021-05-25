@@ -39,3 +39,17 @@ NOTE: Config creates /etc/cortx/message_bus.conf
 > *  Send a test message using producer class
 > *  Get that message using consumer class.
 > *  If the received message matches with the sent one, return success.
+
+#### Reset
+* Run the reset command<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup reset`
+
+* In reset phase:
+> *  It deletes all created message_types from node
+
+#### Cleanup
+* Run the cleanup command<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup cleanup`
+
+* In cleanup phase:
+> *  It deletes config file /etc/cortx/message_bus.conf created by config phase
