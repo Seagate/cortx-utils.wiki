@@ -25,7 +25,7 @@ Get the rpm.<BR>
 
 * Run config command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.3-node`<BR>
-NOTE: Config creates /etc/cortx/message_bus.conf 
+NOTE: Config creates /etc/cortx/message_bus.conf & /etc/cortx/cluster.conf
 
 #### Init (on all nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.init.tmpl.3-node) and store the filled in value /tmp/utils.init.tmpl.3-node
