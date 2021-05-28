@@ -27,13 +27,13 @@ Get the rpm.<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.3-node`<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 
-#### Init (on all nodes)
+#### Init (on a single node only)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.init.tmpl.3-node) and store the filled in value /tmp/utils.init.tmpl.3-node
 
 * Run init command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.3-node`<BR>
 
-#### Test (on a single node only - on a node where kafka is installed)
+#### Test (on a single node only)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.3-node) and store the filled in value /tmp/utils.test.tmpl.3-node
 
 * Run the test command<BR>
@@ -45,7 +45,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 > *  Get that message using consumer class.
 > *  If the received message matches with the sent one, return success.
 
-#### Reset (on all the nodes)
+#### Reset (on a single node only)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.reset.tmpl.3-node) and store the filled in value /tmp/utils.reset.tmpl.3-node
 * Run the reset command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.reset.tmpl.3-node`
