@@ -53,7 +53,12 @@ dataDir=/var/lib/zookeeper
 If in case any directory like datadir/logdir is already present, then clean the content of that directory before starting zookeeper and kafka broker.
 Ensure that these directories have proper ownership (kafka:kafka).
 Use the following command to change the ownership
+
+If in case datadir and datalogdir are not present, please create them.
 ```
+mkdir -p /var/log/zookeeper
+mkdir -p /var/lib/zookeeper
+mkdir -p /var/log/kafka
 chown -R kafka:kafka <path/to/datadir>
 ```
 
