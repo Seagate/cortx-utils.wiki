@@ -72,7 +72,9 @@ systemctl enable kafka
 ### Start Services
 ```
 systemctl start kafka-zookeeper
+```
 sleep 5 # (kafka service needs zookeeper service to be up and running.)
+```
 systemctl start kafka
 ```
 
