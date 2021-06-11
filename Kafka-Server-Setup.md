@@ -136,6 +136,13 @@ log.flush.offset.checkpoint.interval.ms=1
 ```  
 Note : It is possible to have multiple kafka server instances on a single node. In that case we need to define separate server.properties file for each instance.  
 
+Set proper replication factor for metadata and transaction states. This is required in multi-node setup.
+```
+offsets.topic.replication.factor=3
+transaction.state.log.replication.factor=3
+transaction.state.log.min.isr=2
+```
+
 ### zookeeper.properties configuration
 
 Define the configuration for the zookeeper in the **/opt/kafka/config/zookeeper.properties** file by the following configuration parameters
