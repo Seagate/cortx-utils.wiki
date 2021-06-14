@@ -140,7 +140,7 @@ Set proper replication factor for metadata and transaction states. This is requi
 ```
 offsets.topic.replication.factor=3
 transaction.state.log.replication.factor=3
-transaction.state.log.min.isr=2
+transaction.state.log.min.isr=1
 ```
 
 ### zookeeper.properties configuration
