@@ -138,6 +138,7 @@ Note : It is possible to have multiple kafka server instances on a single node. 
 
 Set proper replication factor for metadata and transaction states. This is required in multi-node setup.
 ```
+default.replication.factor=3
 offsets.topic.replication.factor=3
 transaction.state.log.replication.factor=3
 transaction.state.log.min.isr=1
