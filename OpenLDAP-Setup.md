@@ -14,6 +14,7 @@
 ## Post Install
 
 To run, execute `openldap_setup post_install --config $URL`
+
 $URL can be /opt/seagate/cortx/utils/conf/utils.post_install.tmpl.1-node
 
 ## Prepare
