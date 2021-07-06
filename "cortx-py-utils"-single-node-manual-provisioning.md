@@ -4,8 +4,11 @@
 For more details refer [Kafka setup](https://github.com/Seagate/cortx-utils/wiki/Kafka-Server-Setup).
 
 ### Required python packages
-Refer required python packages from [Here](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.txt) and [Here](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.ext.txt) to get the list of required python packages.
-(Use the above mentioned requirements files in the same order.)
+Refer required python packages from [list 1](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.txt) and [list 2](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.ext.txt) to get the list of required python packages.
+(Use the above mentioned requirements files in the same order). \
+Download these files and use below commands to install these python packages\
+`# sudo pip3 install -r  <local-path>/python_requirements.txt`\
+`# sudo pip3 install -r  <local-path>/python_requirements.ext.txt`
 
 ### Install cortx-py-utils rpm 
 Get the rpm.<BR>
