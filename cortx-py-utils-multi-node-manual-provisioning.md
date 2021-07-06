@@ -4,7 +4,7 @@
 For more details refer [Kafka setup](https://github.com/Seagate/cortx-utils/wiki/Kafka-Server-Setup).
 Note that kafka may not be installed on all the nodes in CORTX cluster.
 
-### Required python packages
+### Required python packages (on all the nodes)
 Refer required python packages from [list 1](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.txt) and [list 2](https://github.com/Seagate/cortx-utils/blob/main/py-utils/python_requirements.ext.txt) to get the list of required python packages.
 (Use the above mentioned requirements files in the same order). \
 Download these files and use below commands to install these python packages\
