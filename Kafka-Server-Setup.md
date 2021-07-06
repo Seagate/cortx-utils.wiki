@@ -17,7 +17,7 @@ sudo yum install -y kafka-2.13_2.7.0-el7.x86_64.rpm
 
 The following has to be configured in **/opt/kafka/config/server.properties**
 
-Configure the below if hostname or FQDN is used in zookeeper.connect
+Configure the below if hostname or FQDN (fully qualified domain name) is used in zookeeper.connect
 ```
 # The address the socket server listens on. It will get the value returned from
 # java.net.InetAddress.getCanonicalHostName() if not configured.
