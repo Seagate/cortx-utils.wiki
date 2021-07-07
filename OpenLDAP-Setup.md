@@ -3,9 +3,6 @@
 # Install below rpm's :
 "openldap-servers", "openldap-clients"
 
-# Install pip3 package :
-"cryptography"
-
 # Start slapd services :
 `systemctl start slapd`
 
