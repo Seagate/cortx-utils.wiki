@@ -84,11 +84,14 @@ chown -R kafka:kafka /var/lib/zookeeper
 systemctl enable kafka-zookeeper
 systemctl enable kafka
 ```
-### Start Services
+### Start services and check the status
 ```sh
 systemctl start kafka-zookeeper
 sleep 5 # (kafka service needs zookeeper service to be up and running.)
-systemctl start kafka
+systemctl status kafka-zookeeper
+systemctl start kafka 
+systemctl status kafka
+# Make sure that you see `Active: active (running)` when checking the status of both systems.
 ```
 
 #### How to stop Services
