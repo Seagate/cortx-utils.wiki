@@ -1,5 +1,6 @@
 Welcome to the cortx-utils wiki!
 # Python Utilities
+* [Build and Install cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/Build-and-Install-cortx-py-utils)
 * [Validation Framework](https://github.com/Seagate/cortx-utils/wiki/Validation-Framework)
 * [ConfStore](https://github.com/Seagate/cortx-utils/wiki/ConfStore-Specifications)
 * [Message Bus Framework](https://github.com/Seagate/cortx-utils/wiki/Message-Bus-Framework)
