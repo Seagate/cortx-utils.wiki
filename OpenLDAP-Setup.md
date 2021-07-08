@@ -2,7 +2,7 @@
 Follow installation steps from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
 
 # Install below rpm's :
-`"openldap-servers", "openldap-clients"`
+` yum install -y openldap-servers openldap-clients`
 # Start slapd services :
 `systemctl start slapd`
 
