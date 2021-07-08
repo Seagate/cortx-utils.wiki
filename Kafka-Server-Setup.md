@@ -1,15 +1,26 @@
-# Kafka 1 node Setup
+# Requirement: 
+### 1. Create user `kafka`
+
+We will use `Kafka` downloaded from Seagate's repository; and by default, that Kafka is configured to be run by `kafka` user in `kafka` group, thus we have to create such user and group.
+
+```sh
+sudo su 
+adduser kafka
+usermod -aG wheel kafka
+echo "kafka ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/90-cloud-init-users
+
+groupadd --force kafka
+usermod --append --groups kafka kafka
+sudo sed -i 's|home/daniar:/bin/bash|home/daniar:/bin/zsh|g' /etc/passwd
+exit
+```
+# Installation Mode:
+## A. Kafka 1 node Setup
 Download the kafka rpm using the command and install it using these commands:
-```
+```sh
 wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.8.2003-1.0.0-0.tar.gz
-```
-```
 tar -xvf third-party-centos-7.8.2003-1.0.0-0.tar.gz
-```
-```
 cd centos-7.8.2003-2.0.0-*/commons/kafka
-```
-```
 sudo yum install -y kafka-2.13_2.7.0-el7.x86_64.rpm
 ```
 
@@ -55,7 +66,7 @@ Ensure that these directories have proper ownership (kafka:kafka).
 Use the following command to change the ownership
 
 If in case datadir and datalogdir are not present, please create them.
-```
+```sh
 mkdir -p /var/log/zookeeper
 mkdir -p /var/lib/zookeeper
 mkdir -p /var/log/kafka
@@ -65,28 +76,24 @@ chown -R kafka:kafka <path/to/datadir>
 ## Using systemctl command for controlling kafka and zookeeper services.
 
 ### Enable services
-```
+```sh
 systemctl enable kafka-zookeeper
 systemctl enable kafka
 ```
 ### Start Services
-```
+```sh
 systemctl start kafka-zookeeper
-```
-```
 sleep 5 # (kafka service needs zookeeper service to be up and running.)
-```
-```
 systemctl start kafka
 ```
 
 #### How to stop Services
-```
+```sh
 systemctl stop kafka
 systemctl stop kafka-zookeeper
 ```
 
-# Kafka 3 node Cluster Setup
+## B. Kafka 3 node Cluster Setup
 Download the kafka rpm using the command and install it in all the nodes
 ```
 curl "http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/centos/centos-7.8.2003-2.0.0-latest/commons/kafka/kafka-2.13_2.7.0-el7.x86_64.rpm" -o kafka.rpm
