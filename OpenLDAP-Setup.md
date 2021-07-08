@@ -1,4 +1,5 @@
-# Install cortx-utils rpm by following installation steps from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
+# Install cortx-utils rpm 
+Follow installation steps from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
 
 # Install below rpm's :
 `"openldap-servers", "openldap-clients"`
