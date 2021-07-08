@@ -70,7 +70,11 @@ If in case datadir and datalogdir are not present, please create them.
 mkdir -p /var/log/zookeeper
 mkdir -p /var/lib/zookeeper
 mkdir -p /var/log/kafka
-chown -R kafka:kafka <path/to/datadir>
+
+# please make sure that kafka:kafka has access to the dataDir, including the parent directories
+chown -R kafka:kafka /var/
+chown -R kafka:kafka /var/lib/
+chown -R kafka:kafka /var/lib/zookeeper
 ```
 
 ## Using systemctl command for controlling kafka and zookeeper services.
