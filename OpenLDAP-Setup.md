@@ -52,25 +52,25 @@ UPGRADE:
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config $URL`
 
-$URL can be /opt/seagate/cortx/utils/conf/utils.post_install.tmpl.1-node
+$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.post_install.tmpl.1-node"
 
 ## Prepare
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config $URL`
 
-$URL can be /opt/seagate/cortx/utils/conf/utils.prepare.tmpl.1-node
+$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.prepare.tmpl.1-node"
 
 ## Config
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config $URL`
 
-$URL can be /opt/seagate/cortx/utils/conf/utils.config.tmpl.1-node
+$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.config.tmpl.1-node"
 
 ## Init
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup init --config $URL`
 
-$URL can be /opt/seagate/cortx/utils/conf/utils.init.tmpl.1-node
+$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.init.tmpl.1-node"
 
 # Apart from these, we can have other phases like below :
 
