@@ -48,6 +48,8 @@ UPGRADE:
 
 # Below phases are involved in OpenLDAP Provisioning :
 
+Note : logs are dumped at - `/var/log/seagate/s3/OpenldapConfigLog.log`
+
 ## Post Install
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config $URL`
