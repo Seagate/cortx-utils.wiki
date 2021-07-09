@@ -26,6 +26,10 @@ Get the rpm.<BR>
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.config.tmpl.3-node) and store the filled in value /tmp/utils.config.tmpl.3-node
 > * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
 > * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
+> * `server_node>TMPL_MACHINE_ID` ==> This indicates the unique machine ID of the local system.
+> * `server_node>TMPL_MACHINE_ID>site_id` ==> A numeric string value identifies a single data center site.
+> * `server_node>TMPL_MACHINE_ID>rack_id` ==> A numeric string  value that identifies a single Rack in a single site.
+> * `server_node>TMPL_MACHINE_ID>node_id` ==> A numeric string  value that indicates node ID (UUID)
 
 * Run config command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.3-node`<BR>
