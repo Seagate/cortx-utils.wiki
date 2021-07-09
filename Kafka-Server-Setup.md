@@ -50,14 +50,14 @@ log.flush.offset.checkpoint.interval.ms=1
 
 Configure below to indicate log directory for kafka broker
 ```
-log.dirs=/var/log/kafka
+log.dirs=/home/kafka/log/kafka
 ```
 
 
-Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**
+Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**. Since Kafka will be run by user `kafka`, we recommend the dataDir and logDir to be placed in the home directory of user `kafka`. 
 ```
-dataLogDir=/var/log/zookeeper
-dataDir=/var/lib/zookeeper
+dataLogDir=/home/kafka/log/zookeeper
+dataDir=/home/kafka/lib/zookeeper
 ```
 
 ##### Note:
@@ -67,14 +67,13 @@ Use the following command to change the ownership
 
 If in case datadir and datalogdir are not present, please create them.
 ```sh
-mkdir -p /var/log/zookeeper
-mkdir -p /var/lib/zookeeper
-mkdir -p /var/log/kafka
+mkdir -p /home/kafka/log/zookeeper
+mkdir -p /home/kafka/lib/zookeeper
+mkdir -p /home/kafka/log/kafka
 
-# please make sure that kafka:kafka has access to the dataDir, including the parent directories
-chown -R kafka:kafka /var/
-chown -R kafka:kafka /var/lib/
-chown -R kafka:kafka /var/lib/zookeeper
+# Make sure that kafka:kafka has access to the dataDir and logDir, including the parent directories
+chown -R kafka:kafka /home/kafka/lib/
+chown -R kafka:kafka /home/kafka/log/
 ```
 
 ## Using systemctl command for controlling kafka and zookeeper services.
