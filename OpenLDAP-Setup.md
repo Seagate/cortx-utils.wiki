@@ -23,6 +23,10 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config $U
 $URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.prepare.tmpl.1-node"
 
 ## Config
+Install below python-ldap dependency -
+yum install openldap-devel
+pip3 install python-ldap
+
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config $URL`
 
