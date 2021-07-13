@@ -57,7 +57,7 @@ cluster:
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config $URL`
 
-$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.config.tmpl.1-node"
+$URL can be ""yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node""
 
 ## Init
 
