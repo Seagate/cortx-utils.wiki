@@ -30,7 +30,7 @@ yum install openldap-devel
 pip3 install python-ldap
 
 Below is Sample template file format -
-
+`
 server_node:
   0449364d92b2ba3915fcd8416014cff7:
     cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
@@ -55,6 +55,7 @@ cluster:
       storage_set_count: "1"
     storage_set:
     - server_nodes: "['0449364d92b2ba3915fcd8416014cff7']"
+`
 
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config $URL`
