@@ -70,6 +70,37 @@ $URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.init.tmpl.1-node"
 
 ## Test
 
+```json
+server_node:
+  0449364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3780.colo.seagate.com"
+    network:
+      data:
+        public_fqdn: "srvnode-1.data.public"
+        private_fqdn: "srvnode-1.data.private"
+    s3_instances: "1"
+cortx:
+  software:
+    openldap:
+      base_dn: "dc=seagate,dc=com"
+      bind_base_dn: "cn=admin,dc=seagate,dc=com"
+      syncrepl_base_dn: "olcDatabase={2}mdb,cn=config"
+      syncrepl_bind_base_dn: "cn=admin,cn=config"
+      serverID_base_dn: "cn=config"
+      serverID_bind_base_dn: "cn=admin,cn=config"
+cluster:
+  3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6:
+    site:
+      storage_set_count: "1"
+    storage_set:
+    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7']"
+```
+
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config $URL`
+
+$URL can be ""yaml:///opt/seagate/cortx/utils/conf/openldap.test.tmpl.1-node""
+
 ## Reset
 
 ## Cleanup
