@@ -2,7 +2,7 @@
 Follow installation steps from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
 
 # Install below rpm's :
-` yum install -y openldap-servers openldap-clients`
+` yum install -y openldap-servers openldap-clients openldap-devel`
 # Start slapd services :
 `systemctl start slapd`
 
@@ -13,8 +13,6 @@ Note : logs are dumped at - `/var/log/seagate/s3/OpenldapConfigLog.log`
 ## Post Install
 
 Install below python-ldap dependency -
-
-yum install openldap-devel
 
 pip3 install python-ldap
 
@@ -56,9 +54,8 @@ cluster:
 ```
 
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config $URL`
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node"`
 
-$URL can be ""yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node""
 
 ## Init
 
