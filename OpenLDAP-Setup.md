@@ -70,6 +70,8 @@ $URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.init.tmpl.1-node"
 
 ## Test
 
+Below is Sample template file format -
+
 ```json
 server_node:
   0449364d92b2ba3915fcd8416014cff7:
