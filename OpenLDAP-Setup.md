@@ -12,6 +12,12 @@ Note : logs are dumped at - `/var/log/seagate/s3/OpenldapConfigLog.log`
 
 ## Post Install
 
+Install below python-ldap dependency -
+
+yum install openldap-devel
+
+pip3 install python-ldap
+
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config "yaml:///opt/seagate/cortx/utils/conf/openldap.post_install.tmpl.1-node"`
 
 ## Prepare
@@ -19,11 +25,6 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --conf
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config "yaml:///opt/seagate/cortx/utils/conf/openldap.prepare.tmpl.1-node"`
 
 ## Config
-Install below python-ldap dependency -
-
-yum install openldap-devel
-
-pip3 install python-ldap
 
 Below is Sample template file format -
 
