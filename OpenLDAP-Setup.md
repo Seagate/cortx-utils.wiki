@@ -6,13 +6,11 @@ Follow installation steps till installation of cortx-py-utils from [utils-build-
 # Start slapd services :
 `systemctl start slapd`
 
-Append public and private fqdn entries to existing entries in /etc/hosts
-e.g - srvnode-1.data.public,srvnode-1.data.private
-
 # Below phases are involved in OpenLDAP Provisioning :
 
 Note : logs are dumped at - `/var/log/seagate/utils/openldap/OpenldapProvisioning.log`
-     
+Append public and private fqdn entries to existing entries in /etc/hosts
+e.g - srvnode-1.data.public,srvnode-1.data.private
 
 ## Post Install
 
