@@ -48,6 +48,7 @@ cortx:
       syncrepl_bind_base_dn: "cn=admin,cn=config"
       serverID_base_dn: "cn=config"
       serverID_bind_base_dn: "cn=admin,cn=config"
+      syncrepl_config_dn: "olcDatabase={0}config,cn=config"
       root:
         user: "admin"
         secret: "gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg=="
