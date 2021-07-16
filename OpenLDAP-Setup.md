@@ -42,6 +42,12 @@ server_node:
 cortx:
   software:
     openldap:
+      base_dn: "dc=seagate,dc=com"
+      bind_base_dn: "cn=admin,dc=seagate,dc=com"
+      syncrepl_base_dn: "olcDatabase={2}mdb,cn=config"
+      syncrepl_bind_base_dn: "cn=admin,cn=config"
+      serverID_base_dn: "cn=config"
+      serverID_bind_base_dn: "cn=admin,cn=config"
       root:
         user: "admin"
         secret: "gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg=="
