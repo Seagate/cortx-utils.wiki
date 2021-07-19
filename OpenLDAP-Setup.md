@@ -77,33 +77,35 @@ Get the cluster-id from this file :
 
 Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with below substitutions :
 
-`TMPL_MACHINE_ID		-`
-	
-`TMPL_CLUSTER_ID		-`
+`TMPL_MACHINE_ID		- Machine ID from above`
 
-`TMPL_HOSTNAME			-`
+`TMPL_CLUSTER_ID		- Cluster ID from above`
 
-`TMPL_PUBLIC_FQDN		-`
+`TMPL_HOSTNAME			- Host name from above`
 
-`TMPL_PRIVATE_FQDN		-`
+`TMPL_PUBLIC_FQDN		- srvnode-1.data.public`
 
-`TMPL_BASE_DN			-`
+`TMPL_PRIVATE_FQDN		- srvnode-1.data.private`
 
-`TMPL_BIND_BASE_DN		-`
+`TMPL_BASE_DN			- dc=seagate,dc=com`
 
-`TMPL_ROOT_USER			-`
+`TMPL_BIND_BASE_DN		- cn=admin,dc=seagate,dc=com`
 
-`TMPL_ROOT_SECRET_KEY	 	-`
+`TMPL_ROOT_USER			- admin`
 
-`TMPL_SGIAM_USER		-`
+`TMPL_ROOT_SECRET_KEY	 	- gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg==`
 
-`TMPL_SGIAM_SECRET_KEY		-`
+`TMPL_SGIAM_USER		- sgiamadmin`
 
-`TMPL_STORAGE_SET_COUNT		-`
+`TMPL_SGIAM_SECRET_KEY		- gAAAAABgiBLAMBszjHPiWewav73IoXq9Yjk0KKknknOhBaExo8Wc-13oaHQWH4AvuU1kTwomAZibVVxNE_aVZHV4_TIuBL94zg==`
+
+`TMPL_STORAGE_SET_COUNT		- 1`
 
 Append public and private fqdn entries to existing entries in `/etc/hosts`
 
-e.g append this to the line containing localhost `srvnode-1.data.public srvnode-1.data.private` 
+e.g append below line to the line containing localhost in `/etc/hosts` file :
+
+`srvnode-1.data.public srvnode-1.data.private` 
 
 Below is a sample template file format for init -
 
@@ -134,7 +136,6 @@ cluster:
       storage_set_count: "1"
     storage_set:
     - server_nodes: "['0449364d92b2ba3915fcd8416014cff7']"
-                      
 ```
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup init --config "yaml:///opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node"`
