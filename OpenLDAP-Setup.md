@@ -62,11 +62,6 @@ cluster:
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node"`
 
-
-## Init
-
-
-
 # Apart from these, we can have other phases like below :
 
 ## Test
@@ -103,6 +98,8 @@ cluster:
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config $URL`
 
 $URL can be ""yaml:///opt/seagate/cortx/utils/conf/openldap.test.tmpl.1-node""
+
+## Init
 
 ## Reset
 
