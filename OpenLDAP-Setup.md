@@ -55,7 +55,8 @@ cluster:
                       
 ```
 
-Append public and private fqdn entries to existing entries in /etc/hosts
+Append public and private fqdn entries to existing entries in `/etc/hosts`
+
 e.g - srvnode-1.data.public,srvnode-1.data.private
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node"`
@@ -63,28 +64,45 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "ya
 ## Init
 
 Get the hostname by running :
+
 `$hostname`
+
 Get the machine-id from here :
+
 `$cat /etc/machine-id`
+
 Get the cluster-id from this file :
+
 `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`
 
 Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with below substitutions :
 
-`TMPL_MACHINE_ID		-`	
+`TMPL_MACHINE_ID		-`
+	
 `TMPL_CLUSTER_ID		-`
+
 `TMPL_HOSTNAME			-`
+
 `TMPL_PUBLIC_FQDN		-`
+
 `TMPL_PRIVATE_FQDN		-`
+
 `TMPL_BASE_DN			-`
+
 `TMPL_BIND_BASE_DN		-`
+
 `TMPL_ROOT_USER			-`
+
 `TMPL_ROOT_SECRET_KEY	 	-`
+
 `TMPL_SGIAM_USER		-`
+
 `TMPL_SGIAM_SECRET_KEY		-`
+
 `TMPL_STORAGE_SET_COUNT		-`
 
 Append public and private fqdn entries to existing entries in `/etc/hosts`
+
 e.g append this to the line containing localhost `srvnode-1.data.public srvnode-1.data.private` 
 
 Below is a sample template file format for init -
