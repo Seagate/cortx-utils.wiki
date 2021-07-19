@@ -65,9 +65,7 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "ya
 
 ## Init
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup init --config $URL`
 
-$URL can be "yaml:///opt/seagate/cortx/utils/conf/utils.init.tmpl.1-node"
 
 # Apart from these, we can have other phases like below :
 
