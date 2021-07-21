@@ -30,8 +30,6 @@ server_node:
   0449364d92b2ba3915fcd8416014cff7:
     cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
     hostname: "ssc-vm-3780.colo.seagate.com"
-    
-    
 cortx:
   software:
     openldap:
