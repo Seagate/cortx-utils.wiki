@@ -109,11 +109,6 @@ server_node:
   0449364d92b2ba3915fcd8416014cff7:
     cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
     hostname: "ssc-vm-3780.colo.seagate.com"
-    network:
-      data:
-        public_fqdn: "srvnode-1.data.public"
-        private_fqdn: "srvnode-1.data.private"
-    
 cortx:
   software:
     openldap:
@@ -147,11 +142,6 @@ server_node:
   0449364d92b2ba3915fcd8416014cff7:
     cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
     hostname: "ssc-vm-3780.colo.seagate.com"
-    network:
-      data:
-        public_fqdn: "srvnode-1.data.public"
-        private_fqdn: "srvnode-1.data.private"
-    s3_instances: "1"
 cortx:
   software:
     openldap:
