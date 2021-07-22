@@ -74,10 +74,6 @@ Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with bel
 
 `TMPL_HOSTNAME			- Host name from above`
 
-`TMPL_PUBLIC_FQDN		- srvnode-1.data.public`
-
-`TMPL_PRIVATE_FQDN		- srvnode-1.data.private`
-
 `TMPL_BASE_DN			- dc=seagate,dc=com`
 
 `TMPL_BIND_BASE_DN		- cn=admin,dc=seagate,dc=com`
@@ -90,13 +86,7 @@ Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with bel
 
 `TMPL_SGIAM_SECRET_KEY		- gAAAAABgiBLAMBszjHPiWewav73IoXq9Yjk0KKknknOhBaExo8Wc-13oaHQWH4AvuU1kTwomAZibVVxNE_aVZHV4_TIuBL94zg==`
 
-`TMPL_STORAGE_SET_COUNT		- 1`
-
-Append public and private fqdn entries to existing entries in `/etc/hosts`
-
-e.g append below line to the line containing localhost in `/etc/hosts` file :
-
-`srvnode-1.data.public srvnode-1.data.private` 
+`TMPL_STORAGE_SET_COUNT		- 1` 
 
 Below is a sample template file format for init -
 
