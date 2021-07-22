@@ -50,10 +50,6 @@ cluster:
                       
 ```
 
-Append public and private fqdn entries to existing entries in `/etc/hosts`
-
-e.g - srvnode-1.data.public,srvnode-1.data.private
-
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node"`
 
 ## Init
