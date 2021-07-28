@@ -138,7 +138,7 @@ cluster:
     site:
       storage_set_count: "1"
     storage_set:
-    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7','72a6276c800541189e8737969121333a','e3c64cd836b146dca64855c4f6c0282c']"
+    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7']"
 ```
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config "yaml:///opt/seagate/cortx/utils/conf/openldap.test.tmpl.1-node"`
