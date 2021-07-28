@@ -150,3 +150,17 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup reset --config "yam
 ## Cleanup
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup cleanup --config "yaml:///opt/seagate/cortx/utils/conf/openldap.cleanup.tmpl.1-node"`
+
+# Upgrade Steps:
+
+## Pre-Upgrade
+
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup preupgrade`
+
+## RPM Upgrade
+
+To run, execute ` yum upgrade cortx-py-utils-2.0.0-XXX.noarch.rpm -y`
+
+## Post-Upgrade
+
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup postupgrade`
