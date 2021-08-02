@@ -1,5 +1,18 @@
 # Requirement: 
-### 1. Create user `kafka`
+Follow below steps on all nodes where kafka is to be installed & configured (1 node / multi-node deployment of kafka)
+
+### 1. Install kafka 
+
+Preferred way is to get the kafka rpm from below location & install the same. This will install kafka binaries, and create required 'kafka' user and 'kafka' group. Note that this user is 'nohome' user.
+
+``` sh
+wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.8.2003-1.0.0-0.tar.gz
+tar -xvf third-party-centos-7.8.2003-1.0.0-0.tar.gz
+cd centos-7.8.2003-2.0.0-*/commons/kafka
+yum install kafka-2.13_2.7.0-el7.x86_64.rpm
+```
+Validate 'kafka' user and group has been created. If not found follow below steps to create them
+#### 1.a Create user `kafka`
 
 We will use `Kafka` downloaded from Seagate's repository; and by default, that Kafka is configured to be run by `kafka` user in `kafka` group, thus we have to create such user and group.
 
@@ -16,15 +29,8 @@ exit
 ```
 # Installation Mode:
 ## A. Kafka 1 node Setup
-Download the kafka rpm using the command and install it using these commands:
-```sh
-wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.8.2003-1.0.0-0.tar.gz
-tar -xvf third-party-centos-7.8.2003-1.0.0-0.tar.gz
-cd centos-7.8.2003-2.0.0-*/commons/kafka
-sudo yum install -y kafka-2.13_2.7.0-el7.x86_64.rpm
-```
 
-## Kafka Configuration
+### Kafka Configuration (server.properties)
 
 The following has to be configured in **/opt/kafka/config/server.properties**
 
@@ -50,14 +56,14 @@ log.flush.offset.checkpoint.interval.ms=1
 
 Configure below to indicate log directory for kafka broker
 ```
-log.dirs=/home/kafka/log/kafka
+log.dirs=/var/log/kafka
 ```
 
 
-Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**. Since Kafka will be run by user `kafka`, we recommend the dataDir and logDir to be placed in the home directory of user `kafka`. 
+Make below changes to indicate data and log directory for zookeeper in file **/opt/kafka/config/zookeeper.properties**. Since `kafka` is nohome user, make use of below directories. 
 ```
-dataLogDir=/home/kafka/log/zookeeper
-dataDir=/home/kafka/lib/zookeeper
+dataLogDir=/var/log/zookeeper
+dataDir=/var/lib/zookeeper
 ```
 
 ##### Note:
@@ -67,13 +73,14 @@ Use the following command to change the ownership
 
 If in case datadir and datalogdir are not present, please create them.
 ```sh
-mkdir -p /home/kafka/log/zookeeper
-mkdir -p /home/kafka/lib/zookeeper
-mkdir -p /home/kafka/log/kafka
+mkdir -p /var/log/zookeeper
+mkdir -p /var/lib/zookeeper
+mkdir -p /var/log/kafka
 
 # Make sure that kafka:kafka has access to the dataDir and logDir, including the parent directories
-chown -R kafka:kafka /home/kafka/lib/
-chown -R kafka:kafka /home/kafka/log/
+chown -R kafka:kafka /var/lib/zookeeper
+chown -R kafka:kafka /var/log/zookeeper
+chown -R kafka:kafka /var/log/kafka
 ```
 
 ## Using systemctl command for controlling kafka and zookeeper services.
