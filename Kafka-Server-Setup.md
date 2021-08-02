@@ -24,7 +24,6 @@ echo "kafka ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/90-cloud-init-users
 
 groupadd --force kafka
 usermod --append --groups kafka kafka
-sudo sed -i 's|home/daniar:/bin/bash|home/daniar:/bin/zsh|g' /etc/passwd
 exit
 ```
 # Installation Mode:
