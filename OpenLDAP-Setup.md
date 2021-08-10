@@ -2,7 +2,7 @@
 Follow installation steps till installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
 
 # Install below rpm's :
-`yum install -y openldap-servers openldap-clients openldap-devel`
+`yum install -y symas-openldap symas-openldap-servers symas-openldap-clients openldap-devel`
 # Install below python ldap package (pip dependency) :
 `pip3 install python-ldap`  
 # Start slapd services :
