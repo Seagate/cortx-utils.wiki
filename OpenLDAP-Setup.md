@@ -5,11 +5,13 @@ Follow installation steps till installation of cortx-py-utils from [utils-build-
 
 # Install below rpm's :
 Run this cmd individually on all 3 nodes
+
 `yum install -y symas-openldap symas-openldap-servers symas-openldap-clients openldap-devel`
 
 
 # Install below python ldap package (pip dependency) :
 Run this cmd individually on all 3 nodes
+
 `pip3 install python-ldap`  
 
 
