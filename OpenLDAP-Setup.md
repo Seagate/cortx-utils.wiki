@@ -15,11 +15,11 @@ Note : logs are dumped at - `/var/log/seagate/utils/openldap/OpenldapProvisionin
 
 ## Post Install
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config "yaml:///opt/seagate/cortx/utils/conf/openldap.post_install.tmpl.1-node"`
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config "yaml:///opt/seagate/cortx/utils/conf/openldap.post_install.tmpl-node"`
 
 ## Prepare
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config "yaml:///opt/seagate/cortx/utils/conf/openldap.prepare.tmpl.1-node"`
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config "yaml:///opt/seagate/cortx/utils/conf/openldap.prepare.tmpl-node"`
 
 ## Config
 
@@ -239,11 +239,11 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config "yaml
 
 ## Reset
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup reset --config "yaml:///opt/seagate/cortx/utils/conf/openldap.reset.tmpl.1-node"`
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup reset --config "yaml:///opt/seagate/cortx/utils/conf/openldap.reset.tmpl-node"`
 
 ## Cleanup
 
-To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup cleanup --config "yaml:///opt/seagate/cortx/utils/conf/openldap.cleanup.tmpl.1-node"`
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup cleanup --config "yaml:///opt/seagate/cortx/utils/conf/openldap.cleanup.tmpl-node"`
 
 # Upgrade Steps:
 
