@@ -23,7 +23,7 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config "y
 
 ## Config
 
-Below is Sample template file format -
+Below is Sample template file format for single node -
 
 ```json
 server_node:
@@ -49,8 +49,41 @@ cluster:
     - server_nodes: "['0449364d92b2ba3915fcd8416014cff7']"
                       
 ```
-
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.1-node"`
+
+Below is Sample template file format for 3 node -
+
+```json
+server_node:
+  0449364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3780.colo.seagate.com"
+  1119364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3781.colo.seagate.com"
+  2229364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3782.colo.seagate.com"
+cortx:
+  software:
+    openldap:
+      base_dn: "dc=seagate,dc=com"
+      bind_base_dn: "cn=admin,dc=seagate,dc=com"
+      root:
+        user: "admin"
+        secret: "gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg=="
+      sgiam:
+        user: "sgiamadmin"
+        secret: "gAAAAABgiBLAMBszjHPiWewav73IoXq9Yjk0KKknknOhBaExo8Wc-13oaHQWH4AvuU1kTwomAZibVVxNE_aVZHV4_TIuBL94zg=="
+cluster:
+  3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6:
+    site:
+      storage_set_count: "1"
+    storage_set:
+    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7','1119364d92b2ba3915fcd8416014cff7','2229364d92b2ba3915fcd8416014cff7']"
+                      
+```
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.3-node"`
 
 ## Init
 
@@ -88,7 +121,7 @@ Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with bel
 
 `TMPL_STORAGE_SET_COUNT		- 1` 
 
-Below is a sample template file format for init -
+Below is a sample template file format for init single node-
 
 ```json
 server_node:
@@ -116,12 +149,45 @@ cluster:
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup init --config "yaml:///opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node"`
 
+Below is Sample template file format for 3 node -
+
+```json
+server_node:
+  0449364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3780.colo.seagate.com"
+  1119364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3781.colo.seagate.com"
+  2229364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3782.colo.seagate.com"
+cortx:
+  software:
+    openldap:
+      base_dn: "dc=seagate,dc=com"
+      bind_base_dn: "cn=admin,dc=seagate,dc=com"
+      root:
+        user: "admin"
+        secret: "gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg=="
+      sgiam:
+        user: "sgiamadmin"
+        secret: "gAAAAABgiBLAMBszjHPiWewav73IoXq9Yjk0KKknknOhBaExo8Wc-13oaHQWH4AvuU1kTwomAZibVVxNE_aVZHV4_TIuBL94zg=="
+cluster:
+  3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6:
+    site:
+      storage_set_count: "1"
+    storage_set:
+    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7','1119364d92b2ba3915fcd8416014cff7','2229364d92b2ba3915fcd8416014cff7']"
+                      
+```
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup init --config "yaml:///opt/seagate/cortx/utils/conf/openldap.init.tmpl.3-node"`
 
 # Apart from these, we can have other phases like below :
 
 ## Test
 
-Below is Sample template file format -
+Below is Sample template file format for single node -
 
 ```json
 server_node:
@@ -142,6 +208,34 @@ cluster:
 ```
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config "yaml:///opt/seagate/cortx/utils/conf/openldap.test.tmpl.1-node"`
+
+Below is Sample template file format for 3 node -
+
+```json
+server_node:
+  0449364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3780.colo.seagate.com"
+  1119364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3781.colo.seagate.com"
+  2229364d92b2ba3915fcd8416014cff7:
+    cluster_id: "3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"
+    hostname: "ssc-vm-3782.colo.seagate.com"
+cortx:
+  software:
+    openldap:
+      base_dn: "dc=seagate,dc=com"
+      bind_base_dn: "cn=admin,dc=seagate,dc=com"
+cluster:
+  3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6:
+    site:
+      storage_set_count: "1"
+    storage_set:
+    - server_nodes: "['0449364d92b2ba3915fcd8416014cff7','1119364d92b2ba3915fcd8416014cff7','2229364d92b2ba3915fcd8416014cff7']"
+```
+
+To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config "yaml:///opt/seagate/cortx/utils/conf/openldap.test.tmpl.3-node"`
 
 ## Reset
 
