@@ -25,12 +25,12 @@ Note : logs are dumped at - `/var/log/seagate/utils/openldap/OpenldapProvisionin
 
 ## Post Install
 
-Run this cmd individually on all 3 nodes
+Run this cmd individually on all 3 nodes.
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup post_install --config "yaml:///opt/seagate/cortx/utils/conf/openldap.post_install.tmpl"`
 
 ## Prepare
 
-Run this cmd individually on all 3 nodes
+Run this cmd individually on all 3 nodes.
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup prepare --config "yaml:///opt/seagate/cortx/utils/conf/openldap.prepare.tmpl"`
 
 ## Config
@@ -251,12 +251,12 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup test --config "yaml
 
 ## Reset
 
-Run this cmd individually on all 3 nodes
+Run this cmd individually on all 3 nodes.
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup reset --config "yaml:///opt/seagate/cortx/utils/conf/openldap.reset.tmpl"`
 
 ## Cleanup
 
-Run this cmd individually on all 3 nodes
+Run this cmd individually on all 3 nodes.
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup cleanup --config "yaml:///opt/seagate/cortx/utils/conf/openldap.cleanup.tmpl"`
 
 # Upgrade Steps:
