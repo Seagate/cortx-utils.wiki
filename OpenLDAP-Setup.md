@@ -8,13 +8,7 @@ Run these cmds individually on all 3 nodes to set symas repo and then install it
 
 `wget -q https://repo.symas.com/configs/SOFL/rhel7/sofl.repo -O /etc/yum.repos.d/sofl.repo`
 
-`yum install -y symas-openldap symas-openldap-servers symas-openldap-clients openldap-devel`
-
-
-# Install below python ldap package (pip dependency) :
-Run this cmd individually on all 3 nodes
-
-`pip3 install python-ldap`  
+`yum install -y symas-openldap symas-openldap-servers symas-openldap-clients openldap-devel python36-ldap`
 
 
 # Start slapd services :
