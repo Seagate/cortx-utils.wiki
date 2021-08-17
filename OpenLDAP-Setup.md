@@ -265,6 +265,8 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup preupgrade`
 
 To run, execute ` yum upgrade cortx-py-utils-2.0.0-XXX.noarch.rpm -y`
 
+Note: All mini-provisioner template files will be overwritten.
+
 ## Post-Upgrade
 
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup postupgrade`
