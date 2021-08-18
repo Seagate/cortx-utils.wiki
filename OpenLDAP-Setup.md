@@ -14,7 +14,7 @@ Run these cmds individually on all 3 nodes to set symas repo and then install it
 # Start slapd services :
 `systemctl start slapd`
 
-Note : logs are dumped at - `/var/log/seagate/utils/openldap/OpenldapProvisioning.log`
+Note : logs are dumped at - `/var/log/cortx/utils/openldap/OpenldapProvisioning.log`
 
 # Below phases are involved in OpenLDAP Provisioning :
 
