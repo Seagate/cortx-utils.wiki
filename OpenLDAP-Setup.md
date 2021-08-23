@@ -108,7 +108,7 @@ Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with bel
 
 `TMPL_MACHINE_ID		- Machine ID from above`
 
-`TMPL_CLUSTER_ID		- Config input
+`TMPL_CLUSTER_ID		- Config input`
 
 `TMPL_HOSTNAME			- Host name from above`
 
