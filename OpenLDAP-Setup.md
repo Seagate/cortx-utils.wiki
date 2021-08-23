@@ -103,9 +103,6 @@ Get the machine-id from here :
 
 `$cat /etc/machine-id`
 
-Get the cluster-id from this file :
-
-`/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`
 
 Edit the `/opt/seagate/cortx/utils/conf/openldap.init.tmpl.1-node` file with below substitutions :
 
