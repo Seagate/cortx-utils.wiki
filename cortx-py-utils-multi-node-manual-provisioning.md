@@ -42,16 +42,11 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 `/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.3-node`<BR>
 
 #### Test (on a single node only)
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.test.tmpl.3-node) and store the filled in value /tmp/utils.test.tmpl.3-node
-
 * Run the test command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup test --config yaml:///tmp/utils.test.tmpl.3-node`
+`/opt/seagate/cortx/utils/bin/utils_setup test --plan sanity`
 
-* In test phase, it validates that message bus is working fine by below actions:
-> *  create a message_type
-> *  Send a test message using producer class
-> *  Get that message using consumer class.
-> *  If the received message matches with the sent one, return success.
+* In test phase, with sanity as a plan argument, it will run the sanity test cases present in py-utils-test. 
+> refer [Procedure to run tests](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/test_framework)
 
 #### Reset (on a single node only)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.reset.tmpl.3-node) and store the filled in value /tmp/utils.reset.tmpl.3-node
