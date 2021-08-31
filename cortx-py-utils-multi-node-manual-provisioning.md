@@ -54,7 +54,8 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 `/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.reset.tmpl.3-node`
 
 * In reset phase:
-> *  It deletes all created message_types from all clustered nodes
+> *  It deletes all messages from all message_types from all clustered nodes
+> *  Clears all log files from '/var/log/cortx/utils/' directory.
 
 #### Cleanup (on all the nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.cleanup.tmpl.3-node) and store the filled in value /tmp/utils.cleanup.tmpl.3-node
@@ -62,4 +63,5 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 `/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.cleanup.tmpl.3-node`
 
 * In cleanup phase:
+> *  It deletes all message_types from nodes
 > *  It deletes the config files created by config phase
