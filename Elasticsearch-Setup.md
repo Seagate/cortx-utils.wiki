@@ -93,7 +93,7 @@ Run this cmd individually on all 3 nodes.
   ```
 
 
-### Init
+### Init:
 
 Start Elasticsearch service.
 
@@ -102,20 +102,20 @@ systemctl enable elasticsearch.service
 systemctl start elasticsearch.service
 ```
 
-### Test
+### Test:
 ```
 /opt/seagate/cortx/utils/bin/elasticsearch_setup test --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.test.tmpl
 ```
 
 
-### Reset
+### Reset:
 
 Run this cmd individually on all 3 nodes. 
 ```
 /opt/seagate/cortx/utils/bin/elasticsearch_setup reset --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.reset.tmpl
 ```
 
-### Cleanup
+### Cleanup:
 
 Run this cmd individually on all 3 nodes. 
 ```
