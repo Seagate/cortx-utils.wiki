@@ -14,7 +14,7 @@ systemctl enable kafka
 ### 2. cortx-py-utils
 Refer to the link to [Build and Install cortx py utils](https://github.com/Seagate/cortx-utils/wiki/Build-and-Install-cortx-py-utils)
 
-## Mini-provisioning steps:
+## Kafka mini-provisioning steps:
 Edit this [**template**](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/kafka/kafka.post-install.conf.tmpl) file and save as `/tmp/kafka_miniprovisioning_tmpl`
 * As of now, the same template file is used in all phases.
 ```
