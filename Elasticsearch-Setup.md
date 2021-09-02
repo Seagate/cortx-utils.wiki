@@ -27,14 +27,14 @@ For 3 node setup
 
 # Provisioning
 
-### Post Install
+### Post Install:
 
 Run this cmd individually on all 3 nodes. 
 ```
 /opt/seagate/cortx/utils/bin/elasticsearch_setup post_install --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.post_install.tmpl
 ```
 
-### Prepare
+### Prepare:
 
 Run this cmd individually on all 3 nodes. 
 ```
@@ -42,55 +42,55 @@ Run this cmd individually on all 3 nodes.
 ```
 
 
-### Config
+### Config:
 
-### **For single node.**
+  ### **For single node.**
 
-```
-a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.1-node template file.
+  ```
+  a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.1-node template file.
 
-b. /opt/seagate/cortx/utils/bin/elasticsearch_setup config --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.1-node
-```
+  b. /opt/seagate/cortx/utils/bin/elasticsearch_setup config --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.1-node
+  ```
 
-Sample template file for single node.
+  Sample template file for single node.
 
-```
-server_node:
-  30512e5ae6df9f1ea02327bab45e499d:
-    cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
-    name: srvnode-1
-cluster:
-  7f5441ae-6e30-4883-9efd-90e8773f15d0:
-    storage_set:
-    - server_nodes: ["30512e5ae6df9f1ea02327bab45e499d"]
-```
+  ```
+  server_node:
+    30512e5ae6df9f1ea02327bab45e499d:
+      cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
+      name: srvnode-1
+  cluster:
+    7f5441ae-6e30-4883-9efd-90e8773f15d0:
+      storage_set:
+      - server_nodes: ["30512e5ae6df9f1ea02327bab45e499d"]
+  ```
 
-### **For 3 node setup.**
+  ### **For 3 node setup.**
 
-```
-a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.3-node template file.
+  ```
+  a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.3-node template file.
 
-b. /opt/seagate/cortx/utils/bin/elasticsearch_setup config --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.3-node
-```
+  b. /opt/seagate/cortx/utils/bin/elasticsearch_setup config --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.3-node
+  ```
 
-Sample file for 3 node:
+  Sample file for 3 node:
 
-```
-server_node:
-  30512e5ae6df9f1ea02327bab45e499d:
-    cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
-    name: srvnode-1
-  8d00f71d6e0eeef02e971e6356bb83aa:
-    cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
-    name: srvnode-2
-  0b6dc7068f454d84942b4be638e16179:
-    cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
-    name: srvnode-3
-cluster:
-  7f5441ae-6e30-4883-9efd-90e8773f15d0:
-    storage_set:
-    - server_nodes: ["30512e5ae6df9f1ea02327bab45e499d", "8d00f71d6e0eeef02e971e6356bb83aa", "0b6dc7068f454d84942b4be638e16179"]
-```
+  ```
+  server_node:
+    30512e5ae6df9f1ea02327bab45e499d:
+      cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
+      name: srvnode-1
+    8d00f71d6e0eeef02e971e6356bb83aa:
+      cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
+      name: srvnode-2
+    0b6dc7068f454d84942b4be638e16179:
+      cluster_id: 7f5441ae-6e30-4883-9efd-90e8773f15d0
+      name: srvnode-3
+  cluster:
+    7f5441ae-6e30-4883-9efd-90e8773f15d0:
+      storage_set:
+      - server_nodes: ["30512e5ae6df9f1ea02327bab45e499d", "8d00f71d6e0eeef02e971e6356bb83aa", "0b6dc7068f454d84942b4be638e16179"]
+  ```
 
 
 ### Init
