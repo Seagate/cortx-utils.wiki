@@ -44,7 +44,7 @@ Run this cmd individually on all 3 nodes.
 
 ### Config:
 
-  ### **For single node.**
+  #### **For single node.**
 
   ```
   a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.1-node template file.
@@ -65,7 +65,7 @@ Run this cmd individually on all 3 nodes.
       - server_nodes: ["30512e5ae6df9f1ea02327bab45e499d"]
   ```
 
-  ### **For 3 node setup.**
+  #### **For 3 node setup.**
 
   ```
   a. Edit /opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.config.tmpl.3-node template file.
