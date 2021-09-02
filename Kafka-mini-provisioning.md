@@ -27,7 +27,7 @@ cortx:
       - TMPL_KAFKA_SERVER1_FQDN:TMPL_KAFKA_SERVER1_PORT
       - TMPL_KAFKA_SERVER2_FQDN:TMPL_KAFKA_SERVER2_PORT
 ```
-* cortx>software>kafka>servers ==> Is the list of kafka_servers:port. Port is optional, if not passed, default Kafka port `9092` is used.
+* `cortx>software>kafka>servers` ==> Is the list of kafka_servers:port. Port is optional, if not passed, default Kafka port `9092` is used.
 
 ### Post Install
 `/opt/seagate/cortx/utils/bin/kafka_setup post_install --config yaml:///tmp/kafka_miniprovisioning_tmpl`
