@@ -95,7 +95,12 @@ Run this cmd individually on all 3 nodes.
 
 ### Init:
 
-Start Elasticsearch service.
+Run this cmd individually on all 3 nodes. 
+```
+/opt/seagate/cortx/utils/bin/elasticsearch_setup init --config yaml:///opt/seagate/cortx/utils/conf/elasticsearch/elasticsearch.init.tmpl
+```
+
+### Start Elasticsearch service.
 
 ```
 systemctl enable elasticsearch.service
