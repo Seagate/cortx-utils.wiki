@@ -93,7 +93,9 @@ cluster:
 ```
 
 
-### Start Elasticsearch service.
+### Init
+
+Start Elasticsearch service.
 
 ```
 systemctl enable elasticsearch.service
