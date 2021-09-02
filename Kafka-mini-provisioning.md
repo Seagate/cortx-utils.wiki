@@ -1,4 +1,3 @@
-# Kafka mini-provisioning
 ## Pre-Requisites:
 ### 1. Kafka
 Download the Kafka rpm using the command and install it in all the nodes
