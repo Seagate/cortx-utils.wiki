@@ -42,7 +42,7 @@ cortx:
   software:
     openldap:
       base_dn: "dc=seagate,dc=com"
-       root:
+      root:
         user: "admin"
         secret: "gAAAAABgiBKtyL7Y0QUvbsNeaJRvh7ihTq9EQDCiZlGkO2k2doSEepB0-dYFPM3V12NyjagS3oCU5YcO6JPBTe5pEMaTKbVPDg=="
 
