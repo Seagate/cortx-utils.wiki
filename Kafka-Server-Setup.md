@@ -55,7 +55,7 @@ log.flush.offset.checkpoint.interval.ms=1
 
 Configure below to indicate log directory for kafka broker
 ```
-log.dirs=/var/log/kafka
+log.dirs=/var/local/data/kafka
 ```
 
 
@@ -126,7 +126,7 @@ broker.id=0
 
 Define a directory for storing of log files
 ```
-log.dirs=/var/log/kafka
+log.dirs=/var/local/data/kafka
 ```
 
 To form a cluster of 3 nodes, add a comma separated list of node and port addresses in the zookeeper.connect parameter so that if a zookeeper instance fails, the node will automatically try to connect to the next available address
