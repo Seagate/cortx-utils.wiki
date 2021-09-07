@@ -19,6 +19,10 @@ Get the rpm.<BR>
 
 #### Post Install (on all nodes)
 * Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.post_install.tmpl.3-node) and store the filled in value /tmp/utils.post_install.tmpl.3-node
+> * `server_node>TMPL_MACHINE_ID` ==> This indicates the unique machine ID of the local system.
+> * `server_node>TMPL_MACHINE_ID>hostname` ==> This indicates the hostname of the local system.
+> * `server_node>TMPL_MACHINE_ID>name` ==> This indicates the name of node eg. srvnode-1, srvnode-2, etc.
+
 * Run config command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.post_install.tmpl.3-node`
 
