@@ -68,7 +68,7 @@ server_node:
   8efd697708a8f7e428d3fd520c180795:
     network:
       data:
-        private_fqdn: ssc-vm-g2-rhev4-0959.colo.seagate.com
+        private_fqdn: srvnode-1.data.private
         private_interfaces:
         - eth0
     roles:
@@ -89,7 +89,7 @@ server_node:
   8efd697708a8f7e428d3fd520c180795:
     network:
       data:
-        private_fqdn: ssc-vm-g2-rhev4-0959.colo.seagate.com
+        private_fqdn: srvnode-1.data.private
         private_interfaces:
         - eth0
     roles:
@@ -97,7 +97,7 @@ server_node:
   8efd697708a8f7e428d3fd520c180795:
     network:
       data:
-        private_fqdn: ssc-vm-g2-rhev4-0827.colo.seagate.com
+        private_fqdn: srvnode-2.data.private
         private_interfaces:
         - eth0
     roles:
@@ -105,7 +105,7 @@ server_node:
   8efd697708a8f7e428d3fd520c180795:
     network:
       data:
-        private_fqdn: ssc-vm-3137.colo.seagate.com
+        private_fqdn: srvnode-3.data.private
         private_interfaces:
         - eth0
     roles:
