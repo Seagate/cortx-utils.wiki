@@ -15,6 +15,13 @@ Follow the instructions on all the 3 nodes.
    OR
 
    Follow instructions till the installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md).
+3. **Install Consul**
+   ```sh
+   wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
+   tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
+   cd centos-7.9.2009-2.0.0-latest/commons/consul/consul_1.9.1/
+   yum install ./consul-1.9.1-1.x86_64.rpm -y
+   ```
 
 
 ## Provisioning
