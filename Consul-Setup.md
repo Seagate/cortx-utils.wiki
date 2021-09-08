@@ -1,6 +1,7 @@
-Follow the instructions on all the 3 nodes.
-## Prerequisites
-1. **Install Consul**
+***
+## Pre-Requisites
+For 3 node provisioning, perform the instructions on all 3 nodes.
+1. **Install Consul rpm**
    ```sh
    wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
    tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
@@ -9,187 +10,86 @@ Follow the instructions on all the 3 nodes.
    ```
 
 2. **Install cortx-py-utils**
-   ```
-   wget http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh
-   sh install-cortx-prereq.sh
-   pkg_url="http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.9.2009/last_successful_prod/cortx_iso/"
-   yum install -y $pkg_url/$(curl -s $pkg_url | grep cortx-py-utils | cut -d'"' -f2)
-   ```
-   OR
 
-   Follow instructions till the installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md).
+   Follow [cortx-py-utils installtion guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md) till installation stage.
 
-## Provisioning
+***
+## Mini Provisioning
 - For 3-node provisioning perform each step on every node
 
-- You can refer the updated template and sample config file for each stage [here](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/setup/consul/templates).
-
 ### Post_Install
-Create configuration file for Post_Install stage as shown in `/opt/seagate/cortx/utils/conf/consul.post_install.tmpl` and replace the template values with real values.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.post_install
-# No keys required for post_install
-```
-</details>
-
-```sh
-/opt/seagate/cortx/utils/bin/consul_setup post_install --config yaml:///tmp/consul.post_install
-```
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.post_install.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.post_install.tmpl) & save it as `/tmp/consul.post_install`.
+- Run the post_install command
+  ```sh
+  /opt/seagate/cortx/utils/bin/consul_setup post_install --config yaml:///tmp/consul.post_install
+  ```
 
 ### Prepare
-Create configuration file for Prepare stage as presented at `/opt/seagate/cortx/utils/conf/consul.prepare.tmpl` and replace the template values with real.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.prepare
-# No keys required for prepare
-```
-</details>
-
-```
-/opt/seagate/cortx/utils/bin/consul_setup prepare --config yaml:///tmp/consul.prepare
-```
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.prepare.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.prepare.tmpl) & save it as `/tmp/consul.prepare`.
+- Run the prepare command
+  ```sh
+  /opt/seagate/cortx/utils/bin/consul_setup prepare --config yaml:///tmp/consul.prepare
+  ```
 
 ### Config
-Create configuration file for Config stage as shown in `/opt/seagate/cortx/utils/conf/consul.config.tmpl.1-node` or `/opt/seagate/cortx/utils/conf/consul.config.tmpl.3-node` and replace the template values with real ones.
+- Replace template values with real from the file 
+  - for 1 node: `/opt/seagate/cortx/utils/conf/consul.config.tmpl.1-node` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.config.tmpl.1-node) & save it as `/tmp/consul.config.1-node`.
+  - for 3 node: `/opt/seagate/cortx/utils/conf/consul.config.tmpl.3-node` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.config.tmpl.3-node) & save it as `/tmp/consul.config.3-node`.
+  ```smalltalk
+  TMPL_CONSUL_CONF_PATH => local dir path where consul configuartions will be store, eg: /opt/consul/conf
+  TMPL_CONSUL_DATA_PATH => local dir path where consul data will be stored, eg: /opt/consul/data
+  TMPL_DATA_PRIVATE_FQDN => private FQDN of the local machine, eg: srvnode-1.data.private
+  TMPL_DATA_PRIVATE_INTERFACE => private network interface name, eg: eth0, enp175s0f1
+  ```
 
-<details><summary>Sample Configuration file for 1-node setup</summary>
-
-```yaml
-## /tmp/consul.config.1-node
-cortx:
- software:
-   consul:
-     config_path: /opt/consul/conf
-     data_path: /opt/consul/data
-server_node:
-  8efd697708a8f7e428d3fd520c180795:
-    network:
-      data:
-        private_fqdn: srvnode-1.data.private
-        private_interfaces:
-        - eth0
-    roles:
-      - consul_server 
-```
-</details>
-
-<details><summary>Sample Configuration file for 3-node setup</summary>
-
-```yaml
-## /tmp/consul.config.3-node
-cortx:
- software:
-   consul:
-     config_path: /opt/consul/conf
-     data_path: /opt/consul/data
-server_node:
-  8efd697708a8f7e428d3fd520c180795:
-    network:
-      data:
-        private_fqdn: srvnode-1.data.private
-        private_interfaces:
-        - eth0
-    roles:
-      - consul_server 
-  8efd697708a8f7e428d3fd520c180795:
-    network:
-      data:
-        private_fqdn: srvnode-2.data.private
-        private_interfaces:
-        - eth0
-    roles:
-      - consul_server 
-  8efd697708a8f7e428d3fd520c180795:
-    network:
-      data:
-        private_fqdn: srvnode-3.data.private
-        private_interfaces:
-        - eth0
-    roles:
-      - consul_server 
-```
-</details>
-
-```
-/opt/seagate/cortx/utils/bin/consul_setup config --config yaml:///tmp/consul.config.3-node
-```
+- Run the config command
+  - 1 node:
+    ```sh
+    /opt/seagate/cortx/utils/bin/consul_setup config --config yaml:///tmp/consul.config.1-node
+    ```
+  - 3 node:
+    ```sh
+    /opt/seagate/cortx/utils/bin/consul_setup config --config yaml:///tmp/consul.config.3-node
+    ```
 
 ### Init
-Create configuration file for Init stage as presented at `/opt/seagate/cortx/utils/conf/consul.init.tmpl` and replace the template values with real.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.init
-# No keys required for init
-```
-</details>
-
-```sh
-/opt/seagate/cortx/utils/bin/consul_setup init --config yaml:///tmp/consul.init
-```
-_Now, The consul should be up and running on all 3 nodes_
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.init.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.init.tmpl) & save it as `/tmp/consul.init`.
+- Run the init command
+  ```sh
+  /opt/seagate/cortx/utils/bin/consul_setup init --config yaml:///tmp/consul.init
+  ```
+ _Now, The consul should be up and running on all 3 nodes_
 
 
 ### Test (Optional)
-Install the cortx-py-utils-test rpm as described [here](https://github.com/Seagate/cortx-utils/blob/main/py-utils/test/README.md).
-
-Create configuration file for Test as presented at `/opt/seagate/cortx/utils/conf/consul.test.tmpl` and replace the template values with real.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.test
-# No keys required for test
-```
-</details>
-
-```sh
-/opt/seagate/cortx/utils/bin/consul_setup test --config yaml:///tmp/consul.test
-```
+- Install the cortx-py-utils-test rpm as described in the [guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/test/README.md).
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.test.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.test.tmpl) & save it as `/tmp/consul.test`.
+- Run the test command
+  ```sh
+  /opt/seagate/cortx/utils/bin/consul_setup test --config yaml:///tmp/consul.test
+  ```
 
 ### Reset
-Create configuration file for Reset stage as presented at `/opt/seagate/cortx/utils/conf/consul.reset.tmpl` and replace the template values with real.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.reset
-# No keys required for reset
-```
-</details>
-
-```sh
-/opt/seagate/cortx/utils/bin/consul_setup reset --config yaml:///tmp/consul.reset
-```
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.reset.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.reset.tmpl) & save it as `/tmp/consul.reset`.
+- Run the reset command
+  ```sh
+  /opt/seagate/cortx/utils/bin/consul_setup reset --config yaml:///tmp/consul.reset
+  ```
 
 ### Cleanup
-Create configuration file for Cleanup stage as per template present at `/opt/seagate/cortx/utils/conf/consul.cleanup.tmpl.1-node` or `/opt/seagate/cortx/utils/conf/consul.cleanup.tmpl.3-node` and replace the template values with real.
-
-<details><summary>Sample Configuration file for 1 Node or 3 node setup</summary>
-
-```yaml
-# /tmp/consul.cleanup
-cortx:
-  software:
-    consul:
-      config_path: /opt/consul/conf
-      data_path: /opt/consul/data
-```
-</details>
-
-1. **Normal**: 
+- Replace template values with real from the file `/opt/seagate/cortx/utils/conf/consul.cleanup.tmpl` or [template-file](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.cleanup.tmpl.1-node) & save it as `/tmp/consul.cleanup`.
+  ```smalltalk
+  TMPL_CONSUL_CONF_PATH => local dir path where consul configuartions will be store, eg: /opt/consul/conf
+  TMPL_CONSUL_DATA_PATH => local dir path where consul data will be stored, eg: /opt/consul/data
+  ```
+- Run the cleanup command
+  - **Normal**: 
     configurations done till and excluding post_install stage will be undone/removed.
-   ```sh
-   /opt/seagate/cortx/utils/bin/consul_setup cleanup --config yaml:///tmp/consul.cleanup
-   ```
-2. **Pre-Factory**:
+    ```sh
+    /opt/seagate/cortx/utils/bin/consul_setup cleanup --config yaml:///tmp/consul.cleanup
+    ```
+  - **Pre-Factory**:
     configurations done till and including post_install stage will be undone/removed.
-   ```sh
-   /opt/seagate/cortx/utils/bin/consul_setup cleanup --config yaml:///tmp/consul.cleanup --pre-factory
-   ```
+    ```sh
+    /opt/seagate/cortx/utils/bin/consul_setup cleanup --config yaml:///tmp/consul.cleanup --pre-factory
+    ```
