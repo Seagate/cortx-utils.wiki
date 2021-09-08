@@ -1,31 +1,36 @@
 **Note: Follow below steps on all 3 nodes.**
 
-## Install cortx-utils rpm
+***
 
-Follow installation steps till installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
+## Pre-Requisites:
+1. **Install Elastic-Search rpms**
+   ```sh
+   wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
+   tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
+   cd centos-7.9.2009-2.0.0-latest/commons/elasticsearch/
+   yum install -y *.rpm
+   ```
+2. **Install cortx-utils rpm**
 
-## Execute cortx-prereq script to install required packages.
+   Follow installation steps till installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md)
 
-```
-wget http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh
-sh install-cortx-prereq.sh
-```
+3. **Add private-ip and node-name of all nodes in /etc/hosts file.**
 
-## Add private-ip and node-name of all nodes in /etc/hosts file.
+   For single node setup
+   ```
+   192.168.95.231  srvnode-1
+   ```
 
-For single node setup
-```
-192.168.95.231  srvnode-1
-```
+   For 3 node setup
+   ```
+   192.168.95.231  srvnode-1
+   192.168.95.232  srvnode-2
+   192.168.95.233  srvnode-3
+   ```
 
-For 3 node setup
-```
-192.168.95.231  srvnode-1
-192.168.95.232  srvnode-2
-192.168.95.233  srvnode-3
-```
+***
 
-# Provisioning
+## Mini Provisioning
 
 ### Post Install:
 
