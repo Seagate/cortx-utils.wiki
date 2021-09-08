@@ -8,7 +8,7 @@
    wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
    tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
    cd centos-7.9.2009-2.0.0-latest/commons/elasticsearch/
-   yum install -y *.rpm
+   yum install -y *.rpm java-1.8.0-openjdk-headless
    ```
 2. **Install cortx-utils rpm**
 
