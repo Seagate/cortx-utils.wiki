@@ -1,21 +1,6 @@
 Follow the instructions on all the 3 nodes.
 ## Prerequisites
-1. **Install cortx-prereq rpm**
-
-   This rpm includes **Consul rpm** as well as all the dependencies for cortx-py-utils
-   ```sh
-   wget http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh
-   sh install-cortx-prereq.sh
-   ```
-2. **Install cortx-py-utils**
-   ```
-   pkg_url="http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.9.2009/last_successful_prod/cortx_iso/"
-   yum install -y $pkg_url/$(curl -s $pkg_url | grep cortx-py-utils | cut -d'"' -f2)
-   ```
-   OR
-
-   Follow instructions till the installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md).
-3. **Install Consul**
+1. **Install Consul**
    ```sh
    wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
    tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
@@ -23,6 +8,16 @@ Follow the instructions on all the 3 nodes.
    yum install ./consul-1.9.1-1.x86_64.rpm -y
    ```
 
+2. **Install cortx-py-utils**
+   ```
+   wget http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh
+   sh install-cortx-prereq.sh
+   pkg_url="http://cortx-storage.colo.seagate.com/releases/cortx/github/main/centos-7.9.2009/last_successful_prod/cortx_iso/"
+   yum install -y $pkg_url/$(curl -s $pkg_url | grep cortx-py-utils | cut -d'"' -f2)
+   ```
+   OR
+
+   Follow instructions till the installation of cortx-py-utils from [utils-build-guide](https://github.com/Seagate/cortx-utils/blob/main/py-utils/README.md).
 
 ## Provisioning
 - For 3-node provisioning perform each step on every node
