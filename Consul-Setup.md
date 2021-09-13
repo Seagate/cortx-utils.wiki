@@ -40,8 +40,11 @@ For 3 node provisioning, perform the instructions on all 3 nodes.
   TMPL_CONSUL_DATA_PATH => local dir path where consul data will be stored, eg: /opt/consul/data
   TMPL_DATA_PRIVATE_FQDN => private FQDN of the local machine, eg: srvnode-1.data.private
   TMPL_DATA_PRIVATE_INTERFACE => private network interface name, eg: eth0, enp175s0f1
+  TMPL_CONSUL_SERVER => add "consul_server" if the node is consul server else keep the array empty.
   ```
-
+- Sample Config Files:
+  - [1 node](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.config.tmpl.1-node.sample)
+  - [3 node](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.config.tmpl.3-node.sample)
 - Run the config command
   - 1 node:
     ```sh
@@ -82,6 +85,9 @@ For 3 node provisioning, perform the instructions on all 3 nodes.
   TMPL_CONSUL_CONF_PATH => local dir path where consul configuartions will be store, eg: /opt/consul/conf
   TMPL_CONSUL_DATA_PATH => local dir path where consul data will be stored, eg: /opt/consul/data
   ```
+- Sample Cleanup Configuration Files:
+  - [1 node](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.cleanup.tmpl.1-node.sample)
+  - [3 node](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/utils/setup/consul/templates/consul.cleanup.tmpl.3-node.sample)
 - Run the cleanup command
   - **Normal**: 
     configurations done till and excluding post_install stage will be undone/removed.
