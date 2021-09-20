@@ -6,7 +6,7 @@ For 3 node provisioning, perform the instructions on all 3 nodes.
    wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.9.2009-1.0.0-0.tar.gz
    tar -xvf third-party-centos-7.9.2009-1.0.0-0.tar.gz
    cd centos-7.9.2009-2.0.0-latest/commons/consul/consul_1.9.1/
-   yum install ./consul-1.9.1-1.x86_64.rpm -y
+   sudo yum install ./consul-1.9.1-1.x86_64.rpm -y
    ```
 
 2. **Install cortx-py-utils**
