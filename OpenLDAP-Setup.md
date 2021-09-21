@@ -3,12 +3,11 @@ Follow installation steps till installation of cortx-py-utils from [utils-build-
 
 
 
-# Install below rpm's :
-Run these cmds individually on all 3 nodes to set symas repo and then install it :
-
-`wget -q https://repo.symas.com/configs/SOFL/rhel7/sofl.repo -O /etc/yum.repos.d/sofl.repo`
-
-`yum install -y symas-openldap symas-openldap-servers symas-openldap-clients openldap-devel python36-ldap`
+# Pre-Requisites:
+Install third-party packages
+    >
+    >`curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`
+    >
 
 
 # Start slapd services :
