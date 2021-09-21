@@ -4,12 +4,10 @@ Follow installation steps till installation of cortx-py-utils from [utils-build-
 
 
 # Pre-Requisites:
+
 Install third-party packages
-    >
-    >`curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`
-    >
-
-
+  `curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`
+  
 # Start slapd services :
 `systemctl start slapd`
 
