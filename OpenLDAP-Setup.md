@@ -9,7 +9,7 @@ Install third-party packages
   `curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`
   
 # Start slapd services :
-`systemctl start slapd`
+`/usr/sbin/slapd  -F /etc/openldap/slapd.d -u ldap -h 'ldapi:/// ldap:///'`
 
 Note : logs are dumped at - `/var/log/cortx/utils/openldap/OpenldapProvisioning.log`
 
