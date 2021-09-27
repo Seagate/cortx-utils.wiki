@@ -253,7 +253,6 @@ Below is Sample template file format
 cortx:
   software:
     openldap:
-      base_dn: "dc=seagate,dc=com"
       install_dir: "/etc"
       data_dir: "/var/lib/ldap"
 ```
