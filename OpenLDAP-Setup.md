@@ -248,6 +248,15 @@ To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup reset --config "yam
 
 ## Cleanup
 
+Below is Sample template file format 
+```json
+cortx:
+  software:
+    openldap:
+      base_dn: "dc=seagate,dc=com"
+      install_dir: "/etc"
+      data_dir: "/var/lib/ldap"
+```
 Run this cmd individually on all 3 nodes.
 To run, execute `/opt/seagate/cortx/utils/bin/openldap_setup cleanup --config "yaml:///opt/seagate/cortx/utils/conf/openldap.cleanup.tmpl"`
 
