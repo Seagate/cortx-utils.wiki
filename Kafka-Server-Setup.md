@@ -7,6 +7,8 @@ Preferred way is to get the kafka rpm from below location & install the same. Th
 
 ``` sh
 wget https://github.com/Seagate/cortx/releases/download/third-party-deps-1.0.0-0/third-party-centos-7.8.2003-1.0.0-0.tar.gz
+```
+```
 tar -xvf third-party-centos-7.8.2003-1.0.0-0.tar.gz
 cd centos-7.8.2003-2.0.0-*/commons/kafka
 yum install kafka-2.13_2.7.0-el7.x86_64.rpm
