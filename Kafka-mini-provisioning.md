@@ -38,5 +38,8 @@ cortx:
 `/opt/seagate/cortx/utils/bin/kafka_setup init --config yaml:///tmp/kafka_miniprovisioning_tmpl`
 ### Test
 `/opt/seagate/cortx/utils/bin/kafka_setup test --config yaml:///tmp/kafka_miniprovisioning_tmpl`
+### Cleanup
+`/opt/seagate/cortx/utils/bin/kafka_setup cleanup --config yaml:///tmp/kafka_miniprovisioning_tmpl`
+
 ### Reset
 `/opt/seagate/cortx/utils/bin/kafka_setup reset --config yaml:///tmp/kafka_miniprovisioning_tmpl`
