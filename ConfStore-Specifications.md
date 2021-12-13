@@ -157,6 +157,18 @@ def my_callback(index):
     Conf.load(index, ‘json:///etc/sspl.conf’)
 ```
 
+### Search Key
+
+Search key API use to Search for given key and value under a parent node. Returns list of keys that matched the criteria (i.e. has given value)
+
+**Example:**
+```
+from cortx.utils.conf_store import Conf
+
+Conf.load('index', conf_file)
+keys = Conf.search('index', 'parent_key', 'key_to_search', 'value_to_search')
+```
+
 ### Using ConfStore CLI
 For programs other than python, ConfStore can be used in the CLI form. Below are the example commands
 
