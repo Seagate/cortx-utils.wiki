@@ -15,18 +15,24 @@ Get the rpm.<BR>
 `#yum install -y cortx-py-utils-2.0.0-90_8b3c613.noarch.rpm`  <== RPM name would be different
 
 # Mini Provisioning steps
+* Edit [this template](https://github.com/rohit-k-dwivedi/cortx-utils/blob/EOS-27344/py-utils/src/setup/templates/utils.miniprovisioning.tmpl) with required keys for respective phase and store the filled in value /tmp/utils.miniprovisioning.tmpl.1-node
 
 #### Post Install
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.post_install.tmpl.1-node) and store the filled in value /tmp/utils.post_install.tmpl.1-node
+* Update these values for Post Install
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
 > * `node>TMPL_MACHINE_ID` ==> This indicates the unique machine ID of the local system.
 > * `node>TMPL_MACHINE_ID>hostname` ==> This indicates the hostname of the local system.
 > * `node>TMPL_MACHINE_ID>name` ==> This indicates the name of node eg. srvnode-1, srvnode-2, etc.
 
-* Run config command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.post_install.tmpl.1-node`
+* Run post install command<BR>
+* Update these values for Config
+`/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`
 
 #### Config 
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.config.tmpl.1-node) and store the filled in value /tmp/utils.config.tmpl.1-node
+* Update these values for Config
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
 > * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
 > * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 > * `node>TMPL_MACHINE_ID` ==> This indicates the unique machine ID of the local system.
@@ -35,36 +41,49 @@ Get the rpm.<BR>
 > * `node>TMPL_MACHINE_ID>node_id` ==> A numeric string  value that indicates node ID (UUID)
 
 * Run config command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.1-node`<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`<BR>
 NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 
 #### Init 
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.init.tmpl.1-node) and store the filled in value /tmp/utils.init.tmpl.1-node
-
+* Update these values for Init
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
+> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run init command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.1-node`<BR>
+`/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`<BR>
 
 #### Test
-
+* Update these values for Test
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
 * Run the test command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup test --plan sanity`
+`/opt/seagate/cortx/utils/bin/utils_setup test yaml:///tmp/utils.miniprovisioning.tmpl.1-node --plan sanity`
 
 * In test phase, with sanity as a plan argument, it will run the sanity test cases present in py-utils-test. 
 > refer [Procedure to run tests](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/test_framework)
 
 #### Reset
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.reset.tmpl.1-node) and store the filled in value /tmp/utils.reset.tmpl.1-node
+* Update these values for Reset
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
+> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run the reset command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.reset.tmpl.1-node`
+`/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`
 
 * In reset phase:
 > *  It deletes all messages from all message_types from node.
 > *  Clears all log files from '/var/log/cortx/utils/' directory.
 
 #### Cleanup
-* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.cleanup.tmpl.1-node) and store the filled in value /tmp/utils.cleanup.tmpl.1-node
+* Update these values for Config
+> * `cortx>common>storage>log` ==> This indicates log path
+> * `cortx>common>storage>local` ==> This indicates local storage path
+> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run the cleanup command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.cleanup.tmpl.1-node`
+`/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`
 
 * In cleanup phase:
 > *  It deletes all message_types from node
