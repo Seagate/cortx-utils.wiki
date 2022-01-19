@@ -58,7 +58,7 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 > * `cortx>common>storage>log` ==> This indicates log path
 > * `cortx>common>storage>local` ==> This indicates local storage path
 * Run the test command<BR>
-`/opt/seagate/cortx/utils/bin/utils_setup test yaml:///tmp/utils.miniprovisioning.tmpl.1-node --plan sanity`
+`/opt/seagate/cortx/utils/bin/utils_setup test --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node --plan sanity`
 
 * In test phase, with sanity as a plan argument, it will run the sanity test cases present in py-utils-test. 
 > refer [Procedure to run tests](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/test_framework)
