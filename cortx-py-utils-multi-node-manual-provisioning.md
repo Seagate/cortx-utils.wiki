@@ -16,6 +16,8 @@ Get the rpm.<BR>
 `#yum install -y cortx-py-utils-2.0.0-90_8b3c613.noarch.rpm`  <== RPM name would be different
 
 # Mini Provisioning steps
+* Edit [this template](https://github.com/Seagate/cortx-utils/blob/main/py-utils/src/setup/templates/utils.miniprovisioning.tmpl) with required keys for respective phase and store the filled in value /tmp/utils.miniprovisioning.tmpl.1-node
+
 #### Post Install
 * Update these values for Post Install
 > * `cortx>common>storage>log` ==> This indicates log path
