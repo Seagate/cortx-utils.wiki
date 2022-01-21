@@ -33,8 +33,8 @@ Get the rpm.<BR>
 * Update these values for Config
 > * `cortx>common>storage>log` ==> This indicates log path
 > * `cortx>common>storage>local` ==> This indicates local storage path
-> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
-> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
+> * `cortx>utils>message_bus_backend` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>external>kafka>endpoints` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 > * `node>TMPL_MACHINE_ID` ==> This indicates the unique machine ID of the local system.
 > * `node>TMPL_MACHINE_ID>site_id` ==> A numeric string value identifies a single data center site.
 > * `node>TMPL_MACHINE_ID>rack_id` ==> A numeric string  value that identifies a single Rack in a single site.
@@ -48,8 +48,8 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 * Update these values for Init
 > * `cortx>common>storage>log` ==> This indicates log path
 > * `cortx>common>storage>local` ==> This indicates local storage path
-> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
-> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
+> * `cortx>utils>message_bus_backend` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>external>kafka>endpoints` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run init command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`<BR>
 
@@ -67,8 +67,8 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 * Update these values for Reset
 > * `cortx>common>storage>log` ==> This indicates log path
 > * `cortx>common>storage>local` ==> This indicates local storage path
-> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
-> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
+> * `cortx>utils>message_bus_backend` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>external>kafka>endpoints` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run the reset command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup reset --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`
 
@@ -80,8 +80,8 @@ NOTE: Config creates /etc/cortx/message_bus.conf and /etc/cortx/cluster.conf
 * Update these values for Config
 > * `cortx>common>storage>log` ==> This indicates log path
 > * `cortx>common>storage>local` ==> This indicates local storage path
-> * `cortx>software>common>message_bus_type` ==> This indicates message bus type. Currently only "kafka" is supported.
-> * `cortx>software>kafka>servers` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
+> * `cortx>utils>message_bus_backend` ==> This indicates message bus type. Currently only "kafka" is supported.
+> * `cortx>external>kafka>endpoints` ==> This key holds an array of values. Each value is of type "server-FQDN":"port". Port is optional.
 * Run the cleanup command<BR>
 `/opt/seagate/cortx/utils/bin/utils_setup cleanup --config yaml:///tmp/utils.miniprovisioning.tmpl.1-node`
 
