@@ -25,6 +25,11 @@ A common utils framework which includes common modules across components
 ```bash
 sudo yum install -y gcc rpm-build python36 python36-pip python36-devel python36-setuptools openssl-devel libffi-devel python36-dbus
 ```
+For Rocky Linux, use
+```bash
+sudo yum install -y gcc rpm-build  openssl-devel libffi-devel python36 python3-pip python3-devel python3-setuptools python3-dbus
+```
+
 
 ## Clone
 ```
